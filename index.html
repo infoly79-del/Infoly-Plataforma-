@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="pt-AO">
 <head>
 <meta charset="utf-8">
@@ -22,7 +22,6 @@
     --brand:#0B192E;--brand-ink:#DBEAFE;--accent:#1E40AF;--accent-ink:#EFF6FF;--err:#FF8A80;color-scheme:dark
   }
 }
-/* Tema preto intenso e azul escuro quando a conta está iniciada */
 body.in{
   --bg:#020305;--surface:#070A10;--ink:#EEF2FF;--muted:#7F8AA8;--line:#111B2E;
   --brand:#081324;--brand-ink:#DBEAFE;--accent:#173566;--accent-ink:#E0F2FE;--err:#FF8A80;
@@ -146,7 +145,6 @@ select.t{width:100%;border:1.5px solid var(--line);background:var(--bg);border-r
 .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
 .opt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;cursor:pointer;font-weight:500}
 .legal{max-width:760px;padding:40px 20px 64px}.legal h1{font-size:34px;margin-bottom:16px}.legal h2{font-size:20px;margin:26px 0 6px}.legal p{color:var(--muted);margin:0 0 10px}
-.draft{background:#09162B;color:#DBEAFE;border:1px solid #1E3A8A;padding:8px 12px;border-radius:8px;font-size:14px;margin-bottom:18px}
 details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:700;cursor:pointer}details p{color:var(--muted);margin:8px 0 0}
 .inn{display:none}
 body.in .inn{display:inline-flex}
@@ -217,19 +215,66 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 .codes input{width:46px;height:56px;text-align:center;font:700 24px "Bricolage Grotesque",sans-serif;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
 .codes input:focus{border-color:#1E40AF;outline:none}
 .ok-ico{width:56px;height:56px;border-radius:50%;background:#173566;color:#E0F2FE;border:1px solid #2563EB;display:grid;place-items:center;font-size:28px;margin:0 auto 14px}
+
+/* Seletor de perfil (Aluno / Comprador vs Criador) */
+.role-box{margin-top:18px;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.role-label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.role-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.role-btn{border:1.5px solid var(--line);background:var(--bg);color:var(--muted);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:700;cursor:pointer;text-align:center;transition:border-color .15s,background .15s,color .15s}
+.role-btn.on{background:var(--brand);color:var(--brand-ink);border-color:#2563EB}
+.role-hint{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+
+/* Formato exclusivo para telefone (<= 820px), mantendo desktop intacto acima de 820px */
 @media (max-width:900px){
   nav{display:none}.menu{display:inline-flex}
   nav.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:14px;margin:0;padding:16px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
 }
 @media (max-width:820px){
-  .plans{grid-template-columns:1fr}.ch{flex-wrap:wrap}.hero,.split{grid-template-columns:1fr;gap:28px}.hero{padding:36px 0}
-  .steps,.grid{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}
-  .app{grid-template-columns:1fr}.side{display:none;position:static}
-  body.more .side{display:flex;flex-direction:column;position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:0;right:0;bottom:0;overflow-y:auto;background:var(--bg);z-index:28;padding:12px 20px calc(90px + env(safe-area-inset-bottom,0px));border-radius:0}
-  body.in .tabs{display:flex}.app{padding-bottom:96px}.page{padding-bottom:96px}
+  .wrap{padding:0 18px}
+  .bar{gap:10px;min-height:60px}
+  .logo{font-size:20px}
+  .hdr-actions{gap:8px}
+  .hdr-actions .btn{padding:8px 12px;font-size:13.5px}
+  #v-inicio .sec,
+  #v-inicio .mock,
+  #v-inicio .pay,
+  #v-inicio .wrap > .cta{display:none}
+  .hero{grid-template-columns:1fr;gap:18px;padding:28px 0 24px;align-items:stretch}
+  .hero h1{font-size:32px;line-height:1.12;text-align:left}
+  .hero p{font-size:15.5px;line-height:1.5;max-width:none;margin:12px 0 18px;text-align:left}
+  .hero .row{display:grid;grid-template-columns:1fr;gap:10px;width:100%}
+  .hero .row .btn.big{width:100%;padding:13px 16px;font-size:15px}
+  .role-box{margin-top:14px;padding:12px;border-radius:12px}
+  .role-opts{grid-template-columns:1fr 1fr;gap:8px}
+  .role-btn{padding:10px 8px;font-size:13px}
+  .role-hint{font-size:12.5px;margin-top:8px}
+  .auth{margin:24px auto;padding:0 18px}
+  .box{padding:18px;border-radius:14px}
+  footer{padding:24px 0 24px;font-size:13px}
+  .fg{grid-template-columns:1fr 1fr;gap:18px}
+  .fg > div:first-child{grid-column:1 / -1}
+  footer h4{margin:0 0 6px;font-size:14px}
+  .fg a,.fg span{margin:4px 0}
+  .fb{margin-top:18px;padding-top:14px;font-size:12px}
+
+  /* Dentro da plataforma no telefone: limpo, sem excesso de scroll e com acesso direto */
+  body.in .wa{display:none}
+  body.in .bell.inn{display:none}
+  body.in #logout-top{display:none}
+  .app{grid-template-columns:1fr;gap:14px;padding:16px 18px 88px}
+  .side{display:none;position:static}
+  body.more .side{display:flex;flex-direction:column;position:fixed;top:calc(60px + env(safe-area-inset-top,0px));left:0;right:0;bottom:0;overflow-y:auto;background:var(--bg);z-index:28;padding:12px 18px calc(88px + env(safe-area-inset-bottom,0px));border-radius:0}
+  body.in .tabs{display:flex}
+  .page{padding:20px 18px 88px}
+  .pane h1,.page h1{font-size:25px}
+  .lead{margin:0 0 14px;font-size:14.5px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px}
+  .stat{padding:12px 14px;border-radius:12px}
+  .stat b{font-size:19px}
+  .two,.grid,.plans,.steps{grid-template-columns:1fr;gap:12px}
+  .ch{padding:10px 0;gap:8px;flex-wrap:wrap}
+  .packs{grid-template-columns:1fr;gap:10px}
   input.t,select.t,textarea.t{font-size:16px}
-  .wa{bottom:calc(82px + env(safe-area-inset-bottom,0px));padding:10px 14px;font-size:13px}
-  .stats{grid-template-columns:1fr 1fr}.packs{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -269,9 +314,20 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 <div class="wrap">
 <div class="hero">
 <div>
-<h1>Transforma o que sabes num produto que vende.</h1>
-<p>Cria cursos em vídeo e e-books com ajuda da inteligência artificial e recebe em kwanzas, pelos métodos que os teus alunos já usam.</p>
-<div class="row"><a class="btn a big" href="#cadastro">Criar conta grátis</a><a class="btn s big" href="#entrar">Já tenho conta</a></div>
+<h1 id="hero-title">Transforma o que sabes num produto que vende.</h1>
+<p id="hero-sub">Cria cursos em vídeo e e-books com ajuda da inteligência artificial e recebe em kwanzas, pelos métodos que os teus alunos já usam.</p>
+<div class="row">
+  <a class="btn a big" id="hero-cta-primary" href="#cadastro">Criar conta grátis</a>
+  <a class="btn s big" id="hero-cta-secondary" href="#entrar">Já tenho conta</a>
+</div>
+<div class="role-box" aria-label="Escolher perfil na Infoly">
+  <span class="role-label">Como queres usar a Infoly?</span>
+  <div class="role-opts">
+    <button class="role-btn on" id="role-creator" type="button">Sou criador de produto</button>
+    <button class="role-btn" id="role-buyer" type="button">Sou aluno / comprador</button>
+  </div>
+  <p class="role-hint" id="role-hint">Criador: cria cursos ou e-books com IA e levanta por IBAN.</p>
+</div>
 <div class="pay"><span>Multicaixa Express</span><span>Transferência por IBAN</span><span>Referência</span><span>QR Code</span></div>
 </div>
 <div class="mock" aria-label="Exemplo de e-book a ser criado pela IA">
@@ -336,7 +392,7 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 </div></div></div>
 
 <div class="view" id="v-cadastro"><div class="auth"><div class="box">
-<h1>Criar conta</h1><p class="s">Faz a tua inscrição para desbloquear a loja, pesquisa, cursos, IA e levantamentos por IBAN.</p>
+<h1>Criar conta</h1><p class="s" id="reg-sub">Faz a tua inscrição para desbloquear a loja, pesquisa, cursos, IA e levantamentos por IBAN.</p>
 <form id="f-reg" novalidate>
 <label for="rn">Nome completo</label><input class="t" id="rn" autocomplete="name">
 <label for="re">E-mail</label><input class="t" id="re" type="email" autocomplete="email" placeholder="nome@email.com">
@@ -581,7 +637,7 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 </div></div></div>
 </main>
 
-<footer><div class="wrap"><div class="fg"><div><a class="logo" href="#inicio"><i></i>Infoly</a><p>Plataforma angolana para vender cursos em vídeo e e-books, com IA e levantamentos por IBAN.</p></div>
+<footer><div class="wrap"><div class="fg"><div><a class="logo" href="#inicio"><i></i>Infoly</a><p>Plataforma angolana para vender e aprender com cursos e e-books em kwanzas.</p></div>
 <div><h4>Plataforma</h4><a href="#inicio" data-go="como">Como funciona</a><a href="#inicio" data-go="sec-produtos">Destaques</a><a href="#inicio" data-go="ia">Criar com IA</a><a href="#cadastro">Fazer inscrição</a></div>
 <div><h4>Ajuda e legal</h4><a href="#ajuda">Perguntas frequentes</a><a href="#termos">Termos de uso</a><a href="#privacidade">Política de privacidade</a><a href="#reembolso">Política de reembolsos</a></div>
 <div><h4>Contacto</h4><span><a href="mailto:infoly79@gmail.com">infoly79@gmail.com</a></span><span><a href="https://wa.me/244943299977" target="_blank" rel="noopener">WhatsApp: 943 299 977</a></span><span>Angola</span></div></div>
@@ -601,6 +657,37 @@ function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catc
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function parseKz(str){var n=Number(String(str||"").replace(/[^\d]/g,""));return isNaN(n)?0:n}
 function fmtKz(num){return Number(num||0).toLocaleString("pt-PT")+" Kz"}
+
+/* Escolha de perfil: criador vs aluno/comprador */
+var selectedRole=ld("infoly_role","creator");
+function applyRole(role){
+  selectedRole=(role==="buyer")?"buyer":"creator";
+  sv("infoly_role",selectedRole);
+  var bCr=document.getElementById("role-creator");
+  var bBy=document.getElementById("role-buyer");
+  var ht=document.getElementById("hero-title");
+  var hs=document.getElementById("hero-sub");
+  var hint=document.getElementById("role-hint");
+  var regSub=document.getElementById("reg-sub");
+  if(bCr)bCr.classList.toggle("on",selectedRole==="creator");
+  if(bBy)bBy.classList.toggle("on",selectedRole==="buyer");
+  if(selectedRole==="buyer"){
+    if(ht)ht.textContent="Aprende com cursos e e-books feitos para ti.";
+    if(hs)hs.textContent="Acede a formações práticas e e-books em kwanzas, com pagamento rápido e acesso na tua conta.";
+    if(hint)hint.textContent="Aluno / Comprador: entra na conta para explorar cursos, e-books e as tuas compras.";
+    if(regSub)regSub.textContent="Cria a tua conta de aluno ou comprador para aceder aos cursos, loja e compras.";
+  }else{
+    if(ht)ht.textContent="Transforma o que sabes num produto que vende.";
+    if(hs)hs.textContent="Cria cursos em vídeo e e-books com ajuda da inteligência artificial e recebe em kwanzas, pelos métodos que os teus alunos já usam.";
+    if(hint)hint.textContent="Criador: cria cursos ou e-books com IA e levanta por IBAN.";
+    if(regSub)regSub.textContent="Faz a tua inscrição para desbloquear a loja, pesquisa, cursos, IA e levantamentos por IBAN.";
+  }
+}
+var rcBtn=document.getElementById("role-creator");
+var rbBtn=document.getElementById("role-buyer");
+if(rcBtn)rcBtn.addEventListener("click",function(){applyRole("creator")});
+if(rbBtn)rbBtn.addEventListener("click",function(){applyRole("buyer")});
+applyRole(selectedRole);
 
 var logged=!!ld("infoly_logged",0);
 var codes=document.getElementById("codes");
@@ -692,12 +779,13 @@ if(n.length<3){er.textContent="Escreve o teu nome completo.";return}
 if(!ok(m)){er.textContent="Escreve um e-mail válido.";return}
 if(p.length<8){er.textContent="A palavra-passe precisa de pelo menos 8 caracteres.";return}
 er.textContent="";email=m;document.getElementById("mail").textContent=m;
+var tipoPerfil=selectedRole==="buyer"?"comprador":"produtor";
 if(sb){
-var r=await sb.auth.signUp({email:m,password:p,options:{data:{nome:n}}});
+var r=await sb.auth.signUp({email:m,password:p,options:{data:{nome:n,perfil:tipoPerfil}}});
 if(r.error){er.textContent=r.error.message||"Erro ao criar conta.";return}
 if(r.data&&r.data.user){
 currentUser=r.data.user;
-try{await sb.from("perfis").upsert({id:r.data.user.id,nome:n,email:m,tipo:"produtor"})}catch(err){}
+try{await sb.from("perfis").upsert({id:r.data.user.id,nome:n,email:m,tipo:tipoPerfil})}catch(err){}
 if(r.data.session){setAuth(true);location.hash="painel";return}
 }
 }
@@ -1018,4 +1106,12 @@ document.querySelectorAll("form.demo").forEach(function(f){f.addEventListener("s
 })();
 </script>
 </body>
-</html>
+</html>"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+assert html_content.strip().startswith("<!DOCTYPE html>")
+assert html_content.strip().endswith("</html>")
+assert "role-creator" in html_content and "role-buyer" in html_content
+print("Pronto")
