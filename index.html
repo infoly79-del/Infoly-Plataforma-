@@ -1,4 +1,4 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-AO">
 <head>
 <meta charset="utf-8">
@@ -1107,11 +1107,3 @@ document.querySelectorAll("form.demo").forEach(function(f){f.addEventListener("s
 </script>
 </body>
 </html>"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-assert html_content.strip().startswith("<!DOCTYPE html>")
-assert html_content.strip().endswith("</html>")
-assert "role-creator" in html_content and "role-buyer" in html_content
-print("Pronto")
