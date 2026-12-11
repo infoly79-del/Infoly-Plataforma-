@@ -297,13 +297,11 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
   <a class="btn s inn" id="logout-top" href="#inicio">Sair</a>
   <button class="bell inn" id="bell" type="button" aria-label="Notificações">
     <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-    <span class="dot">3</span>
+    <span class="dot" id="bell-dot" hidden>0</span>
   </button>
   <div class="notif" id="notif" hidden>
     <div class="ch-main"><span class="ch-title">Notificações da conta</span></div>
-    <div class="ch"><i class="ic">💸</i><div class="ch-main"><span class="ch-title">Nova venda: Guia de tráfego pago</span><span class="ch-sub">Há 2 horas</span></div></div>
-    <div class="ch"><i class="ic">✅</i><div class="ch-main"><span class="ch-title">O teu produto foi aprovado</span><span class="ch-sub">Ontem</span></div></div>
-    <div class="ch"><i class="ic">🔥</i><div class="ch-main"><span class="ch-title">3 novos produtos para ti</span><span class="ch-sub">Ontem</span></div></div>
+    <div id="hdr-notif-list"><p class="note" style="margin:8px 0 0">Sem notificações por enquanto.</p></div>
     <p class="note" style="margin:8px 0 0"><a href="#notificacoes">Ver todas</a></p>
   </div>
 </div>
@@ -422,7 +420,7 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 <label for="ic">Número de capítulos</label><select class="t" id="ic"><option>4</option><option selected>6</option><option>8</option></select>
 <label for="ix">Tom do texto</label><select class="t" id="ix"><option>Simples e direto</option><option>Profissional</option><option>Descontraído</option></select>
 <p class="err" id="e-ia" role="alert"></p><button class="btn p" type="submit">Gerar estrutura</button>
-<p class="note">Custo: 300 Kz por e-book, descontado do teu saldo.</p><p class="note">Saldo: 3 créditos. Hoje: 0 de 3 gerações usadas (limite diário). A IA só funciona para criar e-books.</p></form>
+<p class="note">Custo: 300 Kz por e-book, descontado do teu saldo.</p><p class="note" id="ia-saldo-info">Saldo: <span id="ia-creditos-txt">0 créditos</span>. Hoje: <span id="ia-hoje-txt">0 de 0 gerações usadas</span>. A IA só funciona para criar e-books.</p></form>
 <div class="box"><h3>Estrutura sugerida</h3><p class="s" id="ia-empty" style="color:var(--muted)">Preenche o formulário para ver a estrutura aqui.</p><div id="ia-list"></div></div></div></div></div>
 
 <div class="view" id="v-pagar"><div class="wrap page"><h1>Finalizar compra</h1><p class="lead">Regista o teu pedido e avança para o pagamento em kwanzas.</p>
@@ -433,8 +431,8 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 <div id="ph"><label for="pn">Número de telemóvel</label><input class="t" id="pn" inputmode="numeric" placeholder="9XX XXX XXX"></div>
 <label for="cnome">O teu nome</label><input class="t" id="cnome" placeholder="Nome completo do comprador">
 <label for="cemail">O teu e-mail</label><input class="t" id="cemail" type="email" placeholder="comprador@email.com">
-<p class="err" id="e-pay" role="alert"></p><button class="btn a big" id="pay" type="button">Pagar <span id="pi-b">5.000 Kz</span></button><p class="note" id="pay-out" role="status"></p><p class="note"><a href="#obrigado">Confirmar pagamento</a></p></div>
-<div class="box"><h3>Resumo</h3><div class="ch"><div class="ch-main"><span class="ch-title" id="pi-n">Guia de tráfego pago</span></div><div class="ch-actions"><span id="pi-p">5.000 Kz</span></div></div><div class="ch"><div class="ch-main"><span class="ch-title">Total</span></div><div class="ch-actions"><b id="pi-t">5.000 Kz</b></div></div><p class="note">Acesso imediato depois da confirmação do pagamento. Reembolsos conforme a política de reembolsos.</p></div></div></div></div>
+<p class="err" id="e-pay" role="alert"></p><button class="btn a big" id="pay" type="button">Pagar <span id="pi-b">0 Kz</span></button><p class="note" id="pay-out" role="status"></p><p class="note"><a href="#obrigado">Confirmar pagamento</a></p></div>
+<div class="box"><h3>Resumo</h3><div class="ch"><div class="ch-main"><span class="ch-title" id="pi-n">Seleciona um produto</span></div><div class="ch-actions"><span id="pi-p">0 Kz</span></div></div><div class="ch"><div class="ch-main"><span class="ch-title">Total</span></div><div class="ch-actions"><b id="pi-t">0 Kz</b></div></div><p class="note">Acesso imediato depois da confirmação do pagamento. Reembolsos conforme a política de reembolsos.</p></div></div></div></div>
 
 <div class="view" id="v-termos"><div class="wrap legal"><h1>Termos de uso</h1>
 <h2>1. Aceitação</h2><p>Ao criar conta ou comprar na plataforma, aceitas estes termos. Se não concordares, não uses o serviço.</p>
@@ -487,29 +485,21 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 </aside>
 <div class="app-main">
 <section class="pane" id="p-painel"><h1>Visão geral</h1><p class="lead">Acompanha o teu resumo na Infoly.</p><p><button class="btn s sm" type="button" id="obopen">Ver apresentação da Infoly</button></p>
-<div class="stats"><div class="stat"><small>Vendas do mês</small><b id="st-vendas">45.000 Kz</b></div><div class="stat"><small>Pedidos</small><b id="st-pedidos">9</b></div><div class="stat"><small>Saldo disponível</small><b>38.250 Kz</b></div><div class="stat"><small>Créditos de IA</small><b>3</b></div></div>
+<div class="stats"><div class="stat"><small>Vendas do mês</small><b id="st-vendas">0 Kz</b></div><div class="stat"><small>Pedidos</small><b id="st-pedidos">0</b></div><div class="stat"><small>Saldo disponível</small><b id="st-saldo">0 Kz</b></div><div class="stat"><small>Créditos de IA</small><b id="st-creditos">0</b></div></div>
 <div class="two">
 <div class="box"><h3>Primeiros passos</h3>
-<div class="ch"><div class="ch-main"><span class="ch-title">Confirmar o e-mail</span></div><div class="ch-actions"><span class="tag ok">Feito</span></div></div>
+<div class="ch"><div class="ch-main"><span class="ch-title">Confirmar o e-mail</span></div><div class="ch-actions"><span class="tag ok" id="step-email-tag">Ativo</span></div></div>
 <div class="ch"><div class="ch-main"><span class="ch-title">Criar o primeiro produto</span></div><div class="ch-actions"><a class="btn s sm" href="#novo">Começar</a></div></div>
 <div class="ch"><div class="ch-main"><span class="ch-title">Adicionar IBAN para levantamento</span></div><div class="ch-actions"><a class="btn s sm" href="#carteira">Abrir</a></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">Enviar para aprovação</span></div><div class="ch-actions"><span class="tag">Pendente</span></div></div>
+<div class="ch"><div class="ch-main"><span class="ch-title">Enviar para aprovação</span></div><div class="ch-actions"><span class="tag" id="step-aprov-tag">Por iniciar</span></div></div>
 </div>
 <div class="box"><h3>Últimas vendas</h3>
-<div id="ultimas-vendas">
-<div class="ch"><div class="ch-main"><span class="ch-title">Marketing digital do zero</span></div><div class="ch-actions"><span class="ch-sub">15.000 Kz</span></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">Guia de tráfego pago</span></div><div class="ch-actions"><span class="ch-sub">5.000 Kz</span></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">Guia de tráfego pago</span></div><div class="ch-actions"><span class="ch-sub">5.000 Kz</span></div></div>
-</div>
+<div id="ultimas-vendas"><p class="note" style="margin:0">Ainda não tens vendas registadas.</p></div>
 <p class="note"><a href="#vendas">Ver todas as vendas</a></p></div>
 </div></section>
 
 <section class="pane" id="p-produtos"><h1>Meus produtos</h1><p class="lead">Só os produtos aprovados aparecem na loja.</p><p><a class="btn p" href="#novo">Novo produto</a></p>
-<div class="box" id="meus-produtos-lista">
-<div class="ch"><i class="ic">🎬</i><div class="ch-main"><span class="ch-title">Marketing digital do zero</span><span class="ch-sub">Curso em vídeo · Marketing digital · 15.000 Kz · 5 vendas</span></div><div class="ch-actions"><span class="tag ok">Aprovado</span><a class="btn s sm" href="#novo">Editar</a></div></div>
-<div class="ch"><i class="ic">📘</i><div class="ch-main"><span class="ch-title">Guia de tráfego pago</span><span class="ch-sub">E-book · Marketing digital · 5.000 Kz · 4 vendas</span></div><div class="ch-actions"><span class="tag wait">Em revisão</span><a class="btn s sm" href="#novo">Editar</a></div></div>
-<div class="ch"><i class="ic">📸</i><div class="ch-main"><span class="ch-title">Fotografia com o telemóvel</span><span class="ch-sub">Curso em vídeo · Design e fotografia · 12.000 Kz · 0 vendas</span></div><div class="ch-actions"><span class="tag">Rascunho</span><a class="btn s sm" href="#novo">Editar</a></div></div>
-</div></section>
+<div class="box" id="meus-produtos-lista"><p class="note" style="margin:0">Ainda não criaste nenhum produto.</p></div></section>
 
 <section class="pane" id="p-novo"><h1>Novo produto</h1><p class="lead">Preenche os dados e guarda na plataforma.</p>
 <form class="box" id="f-novo-prod">
@@ -529,15 +519,10 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 <button class="btn p" type="submit">Publicar / Enviar produto</button><p class="note out-msg" role="status"></p></form></section>
 
 <section class="pane" id="p-vendas"><h1>Vendas</h1><p class="lead">Acompanha os pedidos registados na plataforma.</p>
-<div class="box" id="vendas-lista">
-<div class="ch"><div class="ch-main"><span class="ch-title">Marketing digital do zero</span><span class="ch-sub">Hoje · Multicaixa Express</span></div><div class="ch-actions"><span class="ch-sub">15.000 Kz</span><span class="tag ok">Pago</span></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">Guia de tráfego pago</span><span class="ch-sub">Ontem · Referência</span></div><div class="ch-actions"><span class="ch-sub">5.000 Kz</span><span class="tag ok">Pago</span></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">Guia de tráfego pago</span><span class="ch-sub">Ontem · Referência</span></div><div class="ch-actions"><span class="ch-sub">5.000 Kz</span><span class="tag wait">Aguarda pagamento</span></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">Marketing digital do zero</span><span class="ch-sub">Há 3 dias · QR Code</span></div><div class="ch-actions"><span class="ch-sub">15.000 Kz</span><span class="tag ok">Pago</span></div></div>
-</div></section>
+<div class="box" id="vendas-lista"><p class="note" style="margin:0">Ainda não existem vendas na tua conta.</p></div></section>
 
 <section class="pane" id="p-carteira"><h1>Carteira e créditos</h1><p class="lead">Levanta o teu saldo por transferência bancária (IBAN) e gere os créditos de IA.</p>
-<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><small>Disponível</small><b>38.250 Kz</b></div><div class="stat"><small>A liberar</small><b>5.000 Kz</b></div><div class="stat"><small>Créditos de IA</small><b>3</b></div></div>
+<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><small>Disponível</small><b id="wal-disp">0 Kz</b></div><div class="stat"><small>A liberar</small><b id="wal-lib">0 Kz</b></div><div class="stat"><small>Créditos de IA</small><b id="wal-cred">0</b></div></div>
 <div class="two">
 <form class="box" id="f-levantamento">
   <h3>Levantamento por transferência (IBAN)</h3>
@@ -553,19 +538,16 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 </div></section>
 
 <section class="pane" id="p-biblioteca"><h1>Minhas compras</h1><p class="lead">Os produtos que compraste ficam sempre aqui.</p>
-<div class="grid" style="grid-template-columns:repeat(2,1fr)"><article class="card"><div class="cover c3">Fotografia com o telemóvel</div><div class="b"><span class="tag">Curso em vídeo, 40% concluído</span><a class="btn p sm" href="#ler">Continuar</a></div></article><article class="card"><div class="cover c2">Guia de tráfego pago</div><div class="b"><span class="tag">E-book</span><a class="btn p sm" href="#ler">Ler agora</a></div></article></div></section>
+<div class="grid" style="grid-template-columns:repeat(2,1fr)" id="minhas-compras-lista"><div class="box"><p class="note" style="margin:0">Ainda não compraste nenhum curso ou e-book.</p></div></div></section>
 
 <section class="pane" id="p-cursos"><h1>Cursos Infoly</h1><p class="lead">O marketing digital dividido em 5 cursos. Em cada aula fazes um projeto, e no fim tens um projeto real feito por ti.</p><div class="grid lg" id="cl"></div></section>
 <section class="pane" id="p-leads"><h1>Leads</h1><div id="leads-body"></div></section>
-<section class="pane" id="p-convidar"><h1>Convidar amigos</h1><p class="lead">O melhor marketing é o boca a boca. Convida e ganha.</p><div class="box"><h3>O teu código de convite</h3><div class="codebox" id="code">INFOLY-A1B2C3</div><div class="row"><button class="btn s" type="button" id="cpy">Copiar código</button><a class="btn a" id="cwa" href="#convidar" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></div><p class="note" id="cmsg" role="status"></p><p class="note">Por cada amigo que comprar o primeiro curso, ganhas 1 crédito de IA e o teu amigo tem 10% de desconto.</p></div></section>
+<section class="pane" id="p-convidar"><h1>Convidar amigos</h1><p class="lead">O melhor marketing é o boca a boca. Convida e ganha.</p><div class="box"><h3>O teu código de convite</h3><div class="codebox" id="code">INFOLY-NOVO</div><div class="row"><button class="btn s" type="button" id="cpy">Copiar código</button><a class="btn a" id="cwa" href="#convidar" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></div><p class="note" id="cmsg" role="status"></p><p class="note">Por cada amigo que comprar o primeiro curso, ganhas 1 crédito de IA e o teu amigo tem 10% de desconto.</p></div></section>
 
 <section class="pane" id="p-notificacoes"><h1>Notificações e interesses</h1><p class="lead">O que acontece na tua conta e o que queres receber.</p>
 <div class="two">
 <div class="box"><h3>Recentes</h3>
-<div class="ch"><i class="ic">💸</i><div class="ch-main"><span class="ch-title">Nova venda: Guia de tráfego pago</span><span class="ch-sub">Há 2 horas</span></div></div>
-<div class="ch"><i class="ic">✅</i><div class="ch-main"><span class="ch-title">O teu produto foi aprovado</span><span class="ch-sub">Ontem</span></div></div>
-<div class="ch"><i class="ic">🔥</i><div class="ch-main"><span class="ch-title">3 novos produtos de Marketing digital para ti</span><span class="ch-sub">Ontem</span></div></div>
-<div class="ch"><i class="ic">⏳</i><div class="ch-main"><span class="ch-title">Pagamento por referência a aguardar</span><span class="ch-sub">Há 2 dias</span></div></div>
+<div id="recent-notif-list"><p class="note" style="margin:0">Ainda não tens notificações. Elas aparecem aqui conforme a atividade da tua conta.</p></div>
 </div>
 <form class="box demo" data-msg="Preferências guardadas."><h3>Como queres ser avisado</h3><label class="opt"><input type="checkbox" checked> Dentro da plataforma (sino)</label><label class="opt"><input type="checkbox" checked> E-mail</label><label class="opt"><input type="checkbox"> WhatsApp</label><label class="opt"><input type="checkbox" checked> Recomendações com base nos meus interesses</label><p class="note">Só enviamos e-mails ou WhatsApp se aceitares, e podes cancelar quando quiseres.</p><button class="btn p" type="submit">Guardar</button><p class="note out-msg" role="status"></p></form>
 </div>
@@ -595,31 +577,23 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 </form></section>
 
 <section class="pane" id="p-admin"><h1>Aprovações</h1><p class="lead">Área de administração. Revê cada produto antes de ir para a loja.</p>
-<div class="box" id="adm">
-<div class="ch"><div class="ch-main"><span class="ch-title">Guia de tráfego pago</span><span class="ch-sub">E-book · 5.000 Kz · por Criador</span></div><div class="ch-actions"><button class="btn p sm" type="button" data-a="Aprovado">Aprovar</button><button class="btn s sm" type="button" data-a="Recusado">Recusar</button></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">Fotografia com o telemóvel</span><span class="ch-sub">Curso em vídeo · 12.000 Kz · por Criador</span></div><div class="ch-actions"><button class="btn p sm" type="button" data-a="Aprovado">Aprovar</button><button class="btn s sm" type="button" data-a="Recusado">Recusar</button></div></div>
-</div>
+<div class="box" id="adm"><p class="note" style="margin:0">Sem produtos pendentes de aprovação no momento.</p></div>
 <h3 style="margin-top:22px">Critérios de qualidade</h3><ul class="ticks" style="margin-top:10px"><li>Conteúdo original e útil</li><li>Sem copiar obras de terceiros</li><li>Texto revisto, sem erros graves</li><li>Descrição que corresponde ao produto</li></ul></section>
 </div></div></div>
 
 <div class="view" id="v-produto"><div class="wrap page"><p class="note" style="margin:0 0 10px"><a href="#loja">← Voltar à loja</a></p>
-<div class="two"><div><span class="tag" id="pd-kind">E-book</span><h1 id="pd-title" style="margin-top:10px">Guia de Tráfego Pago para Iniciantes</h1><p class="lead" id="pd-desc">Aprende a criar e medir os teus primeiros anúncios, passo a passo, mesmo sem experiência.</p>
-<h3>O que vais aprender</h3><ul class="ticks" id="pd-bullets" style="margin:12px 0 22px"><li>Como funcionam os anúncios online</li><li>Escolher o público certo</li><li>Criar o primeiro anúncio</li><li>Medir resultados e melhorar</li></ul><h3 style="margin-top:18px">Palavras-chave</h3><div class="row" id="pd-tags" style="gap:6px;margin:8px 0 14px"><span class="tag">tráfego pago</span><span class="tag">anúncios</span><span class="tag">facebook ads</span><span class="tag">instagram</span><span class="tag">campanhas</span></div><p class="note">Criador Infoly.</p></div>
-<div class="box"><div class="cover c2" id="pd-cover" style="border-radius:10px;margin-bottom:14px">Guia de tráfego pago</div><b id="pd-price" style="font:800 30px 'Bricolage Grotesque',sans-serif">5.000 Kz</b><a class="btn a big" id="pd-buy" href="#pagar" data-it="Guia de tráfego pago|5.000 Kz" style="margin-top:14px;display:flex">Comprar agora</a><ul class="ticks" style="margin-top:16px;font-size:14px"><li>Acesso imediato depois do pagamento</li><li>Multicaixa Express, referência ou QR Code</li><li>Reembolso conforme a política</li></ul></div></div></div></div>
+<div class="two"><div><span class="tag" id="pd-kind">Produto</span><h1 id="pd-title" style="margin-top:10px">Seleciona um produto</h1><p class="lead" id="pd-desc">Escolhe um curso ou e-book na loja para ver os detalhes.</p>
+<h3>O que vais aprender</h3><ul class="ticks" id="pd-bullets" style="margin:12px 0 22px"></ul><h3 style="margin-top:18px">Palavras-chave</h3><div class="row" id="pd-tags" style="gap:6px;margin:8px 0 14px"></div><p class="note">Criador Infoly.</p></div>
+<div class="box"><div class="cover c2" id="pd-cover" style="border-radius:10px;margin-bottom:14px">Infoly</div><b id="pd-price" style="font:800 30px 'Bricolage Grotesque',sans-serif">0 Kz</b><a class="btn a big" id="pd-buy" href="#pagar" data-it="" style="margin-top:14px;display:flex">Comprar agora</a><ul class="ticks" style="margin-top:16px;font-size:14px"><li>Acesso imediato depois do pagamento</li><li>Multicaixa Express, referência ou QR Code</li><li>Reembolso conforme a política</li></ul></div></div></div></div>
 
 <div class="view" id="v-recuperar"><div class="auth"><div class="box"><h1>Recuperar palavra-passe</h1><p class="s">Escreve o teu e-mail e enviamos um link para criares uma nova.</p>
 <form id="f-rec" novalidate><label for="rce">E-mail</label><input class="t" id="rce" type="email" autocomplete="email"><button class="btn p" type="submit">Enviar link</button><p class="note out-msg" role="status"></p></form><p class="alt"><a href="#entrar">Voltar a entrar</a></p></div></div></div>
 
 <div class="view" id="v-obrigado"><div class="auth"><div class="box" style="text-align:center"><div class="ok-ico" aria-hidden="true">✓</div><h1>Pagamento confirmado</h1><p class="s">Obrigado pela compra. O acesso já está libertado.</p><a class="btn a" href="#ler">Aceder ao produto</a><p class="alt"><a href="#biblioteca">Ver minhas compras</a></p></div></div></div>
 
-<div class="view" id="v-ler"><div class="wrap page"><p class="note" style="margin:0 0 10px"><a href="#biblioteca">← Minhas compras</a></p><h1>Guia de Tráfego Pago para Iniciantes</h1><p class="lead">Leitor de e-book. Nos cursos em vídeo, aqui aparece o vídeo da aula.</p>
-<div class="two"><div class="box"><h3>Capítulos</h3>
-<div class="ch"><div class="ch-main"><span class="ch-title">1. Como funcionam os anúncios</span></div><div class="ch-actions"><span class="tag ok">Lido</span></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">2. Escolher o público certo</span></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">3. Criar o primeiro anúncio</span></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">4. Medir resultados</span></div></div>
-</div>
-<div class="box"><h2 style="font-size:24px;margin-bottom:10px">1. Como funcionam os anúncios</h2><p style="color:var(--muted)">Aqui o aluno lê o capítulo do e-book, avança para o seguinte e a plataforma guarda o progresso.</p><div class="row" style="margin-top:16px"><button class="btn s sm" type="button">Anterior</button><button class="btn p sm" type="button">Seguinte</button></div></div></div></div></div>
+<div class="view" id="v-ler"><div class="wrap page"><p class="note" style="margin:0 0 10px"><a href="#biblioteca">← Minhas compras</a></p><h1>Leitor de conteúdo</h1><p class="lead">Leitor de e-book e aulas. Os capítulos e o progresso aparecem conforme a tua atividade.</p>
+<div class="two"><div class="box"><h3>Capítulos</h3><p class="note" style="margin:0">Nenhum capítulo carregado ainda.</p></div>
+<div class="box"><h2 style="font-size:24px;margin-bottom:10px">Conteúdo</h2><p style="color:var(--muted)">Seleciona um produto em Minhas compras para começar.</p><div class="row" style="margin-top:16px"><button class="btn s sm" type="button">Anterior</button><button class="btn p sm" type="button">Seguinte</button></div></div></div></div></div>
 
 <div class="view" id="v-loja"><div class="wrap page"><h1>Loja e pesquisa de produtos</h1><p class="lead">Pesquisa e filtra cursos em vídeo e e-books disponíveis na tua conta.</p>
 <input class="t" id="q" type="search" list="sug" placeholder="Pesquisar produto por título ou palavra-chave" aria-label="Pesquisar produtos"><datalist id="sug"><option value="marketing digital"><option value="tráfego pago"><option value="vender no WhatsApp"><option value="fotografia"><option value="finanças pessoais"><option value="inteligência artificial"><option value="inglês"><option value="receitas"></datalist>
@@ -650,13 +624,162 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 var SUPABASE_URL="https://hmgxefvwaiwowsrwhqws.supabase.co";
 var SUPABASE_KEY="sb_publishable_UsMRiEWWVijn5zeqdc_5NA_2OTVWgwz";
 var sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
-var currentUser=null,selectedProductId=null,selectedProductPriceNum=5000;
+var currentUser=null,selectedProductId=null,selectedProductPriceNum=0;
 
 var views=["inicio","entrar","cadastro","confirmar","pronto","criar","pagar","termos","privacidade","reembolso","ajuda","produto","recuperar","obrigado","ler","loja","aula"],email="";
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function parseKz(str){var n=Number(String(str||"").replace(/[^\d]/g,""));return isNaN(n)?0:n}
 function fmtKz(num){return Number(num||0).toLocaleString("pt-PT")+" Kz"}
+
+/* Estado dinâmico da conta: começa a zero e atualiza conforme o movimento */
+var accountActivity=ld("infoly_activity",{notifications:[],vendas:[],compras:[],creditos:0,iaGeracoesHoje:0,iaLimiteDiario:3});
+function saveActivity(){sv("infoly_activity",accountActivity)}
+function pushNotif(icon,title,sub){
+  if(!Array.isArray(accountActivity.notifications))accountActivity.notifications=[];
+  accountActivity.notifications.unshift({icon:icon||"🔔",title:title,sub:sub||"Agora",unread:true});
+  saveActivity();
+  renderNotifications();
+}
+function renderNotifications(){
+  var list=Array.isArray(accountActivity.notifications)?accountActivity.notifications:[];
+  var unread=list.filter(function(n){return n.unread}).length;
+  var dot=document.getElementById("bell-dot");
+  if(dot){
+    dot.textContent=String(unread);
+    dot.hidden=unread<=0;
+  }
+  var hdrList=document.getElementById("hdr-notif-list");
+  if(hdrList){
+    hdrList.innerHTML="";
+    if(!list.length){
+      var emptyHdr=document.createElement("p");
+      emptyHdr.className="note";
+      emptyHdr.style.margin="8px 0 0";
+      emptyHdr.textContent="Sem notificações por enquanto.";
+      hdrList.appendChild(emptyHdr);
+    }else{
+      list.slice(0,4).forEach(function(n){
+        var row=document.createElement("div");row.className="ch";
+        var ic=document.createElement("i");ic.className="ic";ic.textContent=n.icon||"🔔";
+        var main=document.createElement("div");main.className="ch-main";
+        var t=document.createElement("span");t.className="ch-title";t.textContent=n.title;
+        var s=document.createElement("span");s.className="ch-sub";s.textContent=n.sub||"Agora";
+        main.appendChild(t);main.appendChild(s);
+        row.appendChild(ic);row.appendChild(main);
+        hdrList.appendChild(row);
+      });
+    }
+  }
+  var recList=document.getElementById("recent-notif-list");
+  if(recList){
+    recList.innerHTML="";
+    if(!list.length){
+      var emptyRec=document.createElement("p");
+      emptyRec.className="note";
+      emptyRec.style.margin="0";
+      emptyRec.textContent="Ainda não tens notificações. Elas aparecem aqui conforme a atividade da tua conta.";
+      recList.appendChild(emptyRec);
+    }else{
+      list.forEach(function(n){
+        var row=document.createElement("div");row.className="ch";
+        var ic=document.createElement("i");ic.className="ic";ic.textContent=n.icon||"🔔";
+        var main=document.createElement("div");main.className="ch-main";
+        var t=document.createElement("span");t.className="ch-title";t.textContent=n.title;
+        var s=document.createElement("span");s.className="ch-sub";s.textContent=n.sub||"Agora";
+        main.appendChild(t);main.appendChild(s);
+        row.appendChild(ic);row.appendChild(main);
+        recList.appendChild(row);
+      });
+    }
+  }
+}
+
+function renderWalletAndStats(){
+  var vendasArr=Array.isArray(accountActivity.vendas)?accountActivity.vendas:[];
+  var comprasArr=Array.isArray(accountActivity.compras)?accountActivity.compras:[];
+  var totalBruto=vendasArr.reduce(function(acc,v){return acc+Number(v.valor_kz||0)},0);
+  var saldoLiquido=Math.round(totalBruto*0.9);
+  var creditos=Number(accountActivity.creditos||0);
+  var hojeUsados=Number(accountActivity.iaGeracoesHoje||0);
+  var limiteDiario=Number(accountActivity.iaLimiteDiario||3);
+
+  var stV=document.getElementById("st-vendas");if(stV)stV.textContent=fmtKz(totalBruto);
+  var stP=document.getElementById("st-pedidos");if(stP)stP.textContent=String(vendasArr.length);
+  var stS=document.getElementById("st-saldo");if(stS)stS.textContent=fmtKz(saldoLiquido);
+  var stC=document.getElementById("st-creditos");if(stC)stC.textContent=String(creditos);
+
+  var wDisp=document.getElementById("wal-disp");if(wDisp)wDisp.textContent=fmtKz(saldoLiquido);
+  var wLib=document.getElementById("wal-lib");if(wLib)wLib.textContent=fmtKz(0);
+  var wCred=document.getElementById("wal-cred");if(wCred)wCred.textContent=String(creditos);
+
+  var iaCredTxt=document.getElementById("ia-creditos-txt");if(iaCredTxt)iaCredTxt.textContent=creditos+(creditos===1?" crédito":" créditos");
+  var iaHojeTxt=document.getElementById("ia-hoje-txt");if(iaHojeTxt)iaHojeTxt.textContent=hojeUsados+" de "+limiteDiario+" gerações usadas (limite diário)";
+
+  var ult=document.getElementById("ultimas-vendas");
+  if(ult){
+    ult.innerHTML="";
+    if(!vendasArr.length){
+      var pEmpty=document.createElement("p");pEmpty.className="note";pEmpty.style.margin="0";pEmpty.textContent="Ainda não tens vendas registadas.";
+      ult.appendChild(pEmpty);
+    }else{
+      vendasArr.slice(0,3).forEach(function(v){
+        var ch=document.createElement("div");ch.className="ch";
+        var main=document.createElement("div");main.className="ch-main";
+        var spanT=document.createElement("span");spanT.className="ch-title";spanT.textContent=v.produto_titulo||v.comprador_nome||v.comprador_email||"Pedido";
+        main.appendChild(spanT);
+        var acts=document.createElement("div");acts.className="ch-actions";
+        var spanP=document.createElement("span");spanP.className="ch-sub";spanP.textContent=fmtKz(v.valor_kz);
+        acts.appendChild(spanP);
+        ch.appendChild(main);ch.appendChild(acts);
+        ult.appendChild(ch);
+      });
+    }
+  }
+
+  var vLista=document.getElementById("vendas-lista");
+  if(vLista){
+    vLista.innerHTML="";
+    if(!vendasArr.length){
+      var pV=document.createElement("p");pV.className="note";pV.style.margin="0";pV.textContent="Ainda não existem vendas na tua conta.";
+      vLista.appendChild(pV);
+    }else{
+      vendasArr.forEach(function(v){
+        var ch=document.createElement("div");ch.className="ch";
+        var main=document.createElement("div");main.className="ch-main";
+        var spanT=document.createElement("span");spanT.className="ch-title";spanT.textContent=(v.produto_titulo||v.comprador_nome||"Comprador")+(v.comprador_email?" ("+v.comprador_email+")":"");
+        var spanS=document.createElement("span");spanS.className="ch-sub";spanS.textContent="Método: "+(v.metodo_pagamento||"multicaixa_express");
+        main.appendChild(spanT);main.appendChild(spanS);
+        var acts=document.createElement("div");acts.className="ch-actions";
+        var spanP=document.createElement("span");spanP.className="ch-sub";spanP.textContent=fmtKz(v.valor_kz);
+        var spanSt=document.createElement("span");spanSt.className="tag "+(v.status==="pago"?"ok":"wait");spanSt.textContent=v.status||"pendente";
+        acts.appendChild(spanP);acts.appendChild(spanSt);
+        ch.appendChild(main);ch.appendChild(acts);
+        vLista.appendChild(ch);
+      });
+    }
+  }
+
+  var bib=document.getElementById("minhas-compras-lista");
+  if(bib){
+    bib.innerHTML="";
+    if(!comprasArr.length){
+      var bx=document.createElement("div");bx.className="box";
+      var pB=document.createElement("p");pB.className="note";pB.style.margin="0";pB.textContent="Ainda não compraste nenhum curso ou e-book.";
+      bx.appendChild(pB);bib.appendChild(bx);
+    }else{
+      comprasArr.forEach(function(item,idx){
+        var art=document.createElement("article");art.className="card";
+        var cov=document.createElement("div");cov.className="cover c"+((idx%3)+1);cov.textContent=item.titulo;
+        var body=document.createElement("div");body.className="b";
+        var tg=document.createElement("span");tg.className="tag ok";tg.textContent="Adquirido";
+        var lnk=document.createElement("a");lnk.className="btn p sm";lnk.href="#ler";lnk.textContent="Abrir";
+        body.appendChild(tg);body.appendChild(lnk);art.appendChild(cov);art.appendChild(body);
+        bib.appendChild(art);
+      });
+    }
+  }
+}
 
 /* Escolha de perfil: criador vs aluno/comprador */
 var selectedRole=ld("infoly_role","creator");
@@ -813,7 +936,17 @@ msg.textContent="Se o e-mail existir, enviámos um link para criares nova palavr
 document.getElementById("f-ia").addEventListener("submit",function(e){e.preventDefault();
 var t=document.getElementById("it").value.trim(),p=document.getElementById("ip").value.trim(),n=+document.getElementById("ic").value,er=document.getElementById("e-ia");
 if(t.length<4){er.textContent="Escreve o tema do e-book.";return}
+var credAtual=Number(accountActivity.creditos||0);
+var hojeUsados=Number(accountActivity.iaGeracoesHoje||0);
+var limiteDiario=Number(accountActivity.iaLimiteDiario||3);
+if(credAtual<=0){er.textContent="Não tens créditos de IA disponíveis. Compra créditos na secção Carteira e créditos.";return}
+if(hojeUsados>=limiteDiario){er.textContent="Atingiste o limite diário de gerações com IA.";return}
 er.textContent="";
+accountActivity.creditos=credAtual-1;
+accountActivity.iaGeracoesHoje=hojeUsados+1;
+saveActivity();
+renderWalletAndStats();
+pushNotif("✨","Estrutura de e-book gerada: "+t,"Hoje");
 var base=["Introdução: porque "+t+" importa","Os erros mais comuns","Primeiros passos","Como aplicar na prática","Exemplos reais em Angola","Ferramentas úteis","Como medir resultados","Plano de ação para os próximos 30 dias"];
 var L=document.getElementById("ia-list");L.innerHTML="";
 for(var i=0;i<n;i++){
@@ -837,7 +970,8 @@ var nome=document.getElementById("cnome").value.trim()||(currentUser&&currentUse
 var mail=document.getElementById("cemail").value.trim()||(currentUser&&currentUser.email)||email||"cliente@infoly.ao";
 if(m==="multicaixa_express"&&tel.replace(/\D/g,"").length!==9){er.textContent="Escreve um número de telemóvel com 9 dígitos.";return}
 er.textContent="";
-var valor=selectedProductPriceNum||parseKz(document.getElementById("pi-t").textContent)||5000;
+var valor=selectedProductPriceNum||parseKz(document.getElementById("pi-t").textContent)||0;
+var tituloItem=document.getElementById("pi-n").textContent||"Produto Infoly";
 if(sb){
 try{
 await sb.from("vendas").insert({
@@ -852,6 +986,23 @@ status:"pendente"
 await loadRemoteVendas();
 }catch(err){}
 }
+accountActivity.vendas.unshift({
+  produto_titulo:tituloItem,
+  comprador_nome:nome,
+  comprador_email:mail,
+  valor_kz:valor,
+  metodo_pagamento:m,
+  status:"pendente"
+});
+if(tituloItem.indexOf("Créditos de IA:")===0){
+  var matchCred=tituloItem.match(/(\d+)\s*crédito/);
+  if(matchCred)accountActivity.creditos=Number(accountActivity.creditos||0)+Number(matchCred[1]);
+}else{
+  accountActivity.compras.unshift({titulo:tituloItem,preco:fmtKz(valor)});
+}
+saveActivity();
+renderWalletAndStats();
+pushNotif("💳","Pedido registado: "+tituloItem,"Valor: "+fmtKz(valor));
 o.textContent=(m==="multicaixa_express"?"Pedido registado. Confirma o pagamento no Multicaixa Express do teu telemóvel.":m==="referencia"?"Referência gerada: entidade 00000, referência 000 000 000. Paga no ATM ou no Multicaixa Express.":"Escaneia o QR Code no Multicaixa Express.")+" Pedido gravado na Infoly."});
 
 document.getElementById("f-levantamento").addEventListener("submit",function(e){
@@ -862,27 +1013,18 @@ var iban=document.getElementById("wi").value.trim();
 if(val<=0){er.textContent="Indica um valor válido em kwanzas para levantar por IBAN.";msg.textContent="";return}
 if(iban.length<12){er.textContent="Escreve o IBAN completo para receber a transferência.";msg.textContent="";return}
 er.textContent="";
+pushNotif("🏦","Pedido de levantamento por IBAN: "+fmtKz(val),"Destino: "+iban);
 msg.textContent="Pedido de levantamento por transferência bancária (IBAN "+iban+") registado no valor de "+fmtKz(val)+".";
 });
 
 var nav=document.getElementById("nav");document.getElementById("menu").addEventListener("click",function(){nav.classList.toggle("open")});nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open")})});
 
 var CATS=[["Marketing digital","📣"],["Negócios e empreendedorismo","💼"],["Finanças pessoais","💰"],["Tecnologia e IA","🤖"],["Design e fotografia","🎨"],["Educação e idiomas","🎓"],["Saúde e bem-estar","🧘"],["Culinária e estilo de vida","🍳"]];
-var P=[
-{id:null,t:"Marketing digital do zero",c:0,k:"Curso em vídeo",p:"15.000 Kz",i:"🎬",v:1,d:1,desc:"Domina os fundamentos do marketing digital em Angola e cria a tua presença online do zero.",bullets:["Estruturar o teu perfil e oferta para vender online","Criar conteúdo que atrai seguidores interessados","Converter seguidores em clientes reais","Medir o que funciona e escalar"]},
-{id:null,t:"Guia de tráfego pago",c:0,k:"E-book",p:"5.000 Kz",i:"📘",v:0,d:0,desc:"Aprende a criar e medir os teus primeiros anúncios, passo a passo, mesmo sem experiência.",bullets:["Como funcionam os anúncios online","Escolher o público certo","Criar o primeiro anúncio","Medir resultados e melhorar"]},
-{id:null,t:"Fotografia com o telemóvel",c:4,k:"Curso em vídeo",p:"12.000 Kz",i:"📸",v:1,d:0,desc:"Tira fotos profissionais de produtos e retratos usando apenas o telemóvel e luz natural.",bullets:["Configurar a câmara do telemóvel corretamente","Aproveitar luz natural e cenários simples","Composição e enquadramento para redes sociais","Edição rápida gratuita no telemóvel"]},
-{id:null,t:"Como vender no WhatsApp",c:1,k:"E-book",p:"3.500 Kz",i:"💬",v:0,d:0,desc:"Transforma o teu WhatsApp numa máquina de atendimento e fecho de vendas todos os dias.",bullets:["Organizar o WhatsApp Business e catálogo","Scripts de atendimento que não parecem robô","Como lidar com objeções de preço","Pós-venda para fazer o cliente voltar"]},
-{id:null,t:"Orçamento pessoal em kwanzas",c:2,k:"E-book",p:"2.500 Kz",i:"💰",v:1,d:0,desc:"Organiza o teu salário, corta gastos invisíveis e cria a tua reserva financeira em kwanzas.",bullets:["Mapear entradas e saídas sem complicação","Método prático para poupar todos os meses","Sair de dívidas e evitar armadilhas","Primeiros passos para fazer o dinheiro render"]},
-{id:null,t:"Criar conteúdo com IA",c:3,k:"Curso em vídeo",p:"9.000 Kz",i:"🤖",v:0,d:0,desc:"Usa ferramentas de inteligência artificial para ter ideias, roteiros e textos em minutos.",bullets:["Comandos certos para obter respostas úteis","Criar calendário de publicações em 15 minutos","Adaptar textos para Instagram, TikTok e WhatsApp","Manter a tua voz própria sem parecer genérico"]},
-{id:null,t:"Inglês para o trabalho",c:5,k:"Curso em vídeo",p:"8.000 Kz",i:"🎓",v:0,d:0,desc:"Vocabulário e expressões práticas para reuniões, entrevistas e e-mails profissionais.",bullets:["Apresentar-te com confiança em entrevistas","Escrever e-mails claros e profissionais","Vocabulário essencial de escritório e negócios","Treino de compreensão auditiva no dia a dia"]},
-{id:null,t:"Receitas angolanas práticas",c:7,k:"E-book",p:"2.000 Kz",i:"🍳",v:1,d:0,desc:"Pratos tradicionais e modernos explicados passo a passo para o dia a dia ou para vender.",bullets:["Ingredientes e medidas exatas sem desperdício","Pratos clássicos angolanos simplificados","Opções rápidas para marmitas e encomendas","Dicas de conservação e apresentação"]}
-];
-var W={"Marketing digital do zero":"marketing digital, anúncios, redes sociais, vender online, iniciantes","Guia de tráfego pago":"tráfego pago, anúncios, facebook ads, instagram, campanhas","Fotografia com o telemóvel":"fotografia, telemóvel, fotos, edição, instagram","Como vender no WhatsApp":"whatsapp, vendas, clientes, negócio, atendimento","Orçamento pessoal em kwanzas":"finanças pessoais, poupar, dinheiro, orçamento, kwanzas","Criar conteúdo com IA":"inteligência artificial, chatgpt, conteúdo, redes sociais","Inglês para o trabalho":"inglês, idiomas, emprego, entrevista, trabalho","Receitas angolanas práticas":"receitas, cozinha, comida angolana, culinária"};
-P.forEach(function(x){x.w=W[x.t]||""});
+var P=[];
 
 function showProduct(title){
-var x=P.filter(function(item){return item.t===title})[0]||P[1];
+var x=P.filter(function(item){return item.t===title})[0]||P[0];
+if(!x)return;
 selectedProductId=x.id||null;
 selectedProductPriceNum=parseKz(x.p);
 document.getElementById("pd-kind").textContent=x.k;
@@ -891,7 +1033,7 @@ document.getElementById("pd-desc").textContent=x.desc;
 document.getElementById("pd-price").textContent=x.p;
 var cv=document.getElementById("pd-cover");cv.textContent=x.t;cv.className="cover c"+((Math.max(0,P.indexOf(x))%3)+1);
 var buy=document.getElementById("pd-buy");buy.setAttribute("data-it",x.t+"|"+x.p);
-var ul=document.getElementById("pd-bullets");ul.innerHTML="";x.bullets.forEach(function(b){var li=document.createElement("li");li.textContent=b;ul.appendChild(li)});
+var ul=document.getElementById("pd-bullets");ul.innerHTML="";(x.bullets||[]).forEach(function(b){var li=document.createElement("li");li.textContent=b;ul.appendChild(li)});
 var tg=document.getElementById("pd-tags");tg.innerHTML="";(x.w||"").split(",").forEach(function(w){var t=w.trim();if(t){var s=document.createElement("span");s.className="tag";s.textContent=t;tg.appendChild(s)}});
 }
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#produto"]');if(!a)return;var pt=a.getAttribute("data-prod");if(pt)showProduct(pt)});
@@ -901,7 +1043,7 @@ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cl
 function draw(){var q=document.getElementById("q").value.toLowerCase().trim(),g=document.getElementById("lg");g.innerHTML="";
 var L=P.filter(function(x){return(cat<0||x.c===cat)&&hay(x).indexOf(q)>=0}).sort(function(a,b){return(b.d*2+b.v)-(a.d*2+a.v)});
 L.forEach(function(x,n){g.appendChild(card(x,n))});
-document.getElementById("lg-empty").textContent=L.length?"":"Nenhum produto encontrado."}
+document.getElementById("lg-empty").textContent=L.length?"":"Nenhum produto publicado ainda na loja.";}
 function chips(){var c=document.getElementById("chips");c.innerHTML="";[["Todas",""]].concat(CATS).forEach(function(x,i){var k=i-1,b=el("button","chip"+(cat===k?" on":""),(x[1]?x[1]+" ":"")+x[0]);b.type="button";b.addEventListener("click",function(){cat=k;if(k>=0)addInt(k);chips();draw()});c.appendChild(b)})}
 document.getElementById("q").addEventListener("input",draw);
 var INT=ld("infoly_int",{}),ALR=ld("infoly_alr",[]),MY=ld("infoly_my",[]);
@@ -912,7 +1054,7 @@ async function loadRemoteProdutos(){
 if(!sb)return;
 try{
 var r=await sb.from("produtos").select("*").order("criado_em",{ascending:false});
-if(r.error||!Array.isArray(r.data)||!r.data.length)return;
+if(r.error||!Array.isArray(r.data))return;
 var meuLista=document.getElementById("meus-produtos-lista");
 if(meuLista&&currentUser){
 var meus=r.data.filter(function(item){return item.produtor_id===currentUser.id});
@@ -931,10 +1073,12 @@ meuLista.appendChild(row);
 });
 }
 }
-var existentes={};P.forEach(function(x){existentes[x.t]=1});
+P=[];
+var existentes={};
 r.data.filter(function(item){return item.ativo!==false}).forEach(function(item){
 if(existentes[item.titulo])return;
-P.unshift({
+existentes[item.titulo]=1;
+P.push({
 id:item.id,
 t:item.titulo,
 c:0,
@@ -957,34 +1101,18 @@ if(!sb||!currentUser)return;
 try{
 var r=await sb.from("vendas").select("*").order("criado_em",{ascending:false}).limit(10);
 if(r.error||!Array.isArray(r.data)||!r.data.length)return;
-var totalKz=r.data.reduce(function(acc,v){return acc+Number(v.valor_kz||0)},0);
-var stV=document.getElementById("st-vendas");if(stV)stV.textContent=fmtKz(totalKz);
-var stP=document.getElementById("st-pedidos");if(stP)stP.textContent=String(r.data.length);
-var ult=document.getElementById("ultimas-vendas");
-if(ult){
-ult.innerHTML="";
-r.data.slice(0,3).forEach(function(v){
-var ch=el("div","ch");
-var main=el("div","ch-main");main.appendChild(el("span","ch-title",v.comprador_nome||v.comprador_email||"Pedido"));
-var acts=el("div","ch-actions");acts.appendChild(el("span","ch-sub",fmtKz(v.valor_kz)));
-ch.appendChild(main);ch.appendChild(acts);
-ult.appendChild(ch);
+accountActivity.vendas=r.data.map(function(v){
+  return {
+    produto_titulo:v.produto_titulo||v.comprador_nome||v.comprador_email||"Pedido",
+    comprador_nome:v.comprador_nome,
+    comprador_email:v.comprador_email,
+    valor_kz:v.valor_kz,
+    metodo_pagamento:v.metodo_pagamento,
+    status:v.status
+  };
 });
-}
-var vLista=document.getElementById("vendas-lista");
-if(vLista){
-vLista.innerHTML="";
-r.data.forEach(function(v){
-var ch=el("div","ch");
-var main=el("div","ch-main");
-main.appendChild(el("span","ch-title",(v.comprador_nome||"Comprador")+" ("+(v.comprador_email||"")+")"));
-main.appendChild(el("span","ch-sub","Método: "+(v.metodo_pagamento||"multicaixa_express")));
-var acts=el("div","ch-actions");acts.appendChild(el("span","ch-sub",fmtKz(v.valor_kz)));
-acts.appendChild(el("span","tag "+(v.status==="pago"?"ok":"wait"),v.status||"pendente"));
-ch.appendChild(main);ch.appendChild(acts);
-vLista.appendChild(ch);
-});
-}
+saveActivity();
+renderWalletAndStats();
 }catch(e){}
 }
 
@@ -998,6 +1126,7 @@ var preco=parseKz(document.getElementById("np").value);
 var url=document.getElementById("nurl").value.trim();
 if(!titulo){er.textContent="Escreve o título do produto.";return}
 er.textContent="";
+pushNotif("📦","Produto registado: "+titulo,fmtKz(preco||0));
 if(sb&&currentUser){
 var insR=await sb.from("produtos").insert({
 produtor_id:currentUser.id,
@@ -1012,7 +1141,20 @@ if(insR.error){er.textContent=insR.error.message||"Erro ao guardar produto.";ret
 await loadRemoteProdutos();
 msg.textContent="Produto guardado no Supabase e adicionado à Infoly!";
 }else{
-msg.textContent="Produto registado no painel (entra com a tua conta para gravar no Supabase).";
+var meuLista=document.getElementById("meus-produtos-lista");
+if(meuLista){
+if(meuLista.querySelector(".note"))meuLista.innerHTML="";
+var row=el("div","ch");
+var ic=el("i","ic",tipo==="ebook"?"📘":"🎬");
+var main=el("div","ch-main");
+main.appendChild(el("span","ch-title",titulo));
+main.appendChild(el("span","ch-sub",(tipo==="ebook"?"E-book":"Curso em vídeo")+" · "+fmtKz(preco||0)));
+var acts=el("div","ch-actions");
+acts.appendChild(el("span","tag ok","Ativo"));
+row.appendChild(ic);row.appendChild(main);row.appendChild(acts);
+meuLista.appendChild(row);
+}
+msg.textContent="Produto registado no painel.";
 }
 });
 
@@ -1053,6 +1195,8 @@ document.querySelectorAll("#tabs a,#more").forEach(function(a){var k=a.id==="mor
 function tabs(){document.body.classList.remove("more");document.querySelectorAll("#tabs a").forEach(function(a){a.classList.toggle("act",a.getAttribute("href")===location.hash)})}
 document.getElementById("more").addEventListener("click",function(){document.body.classList.toggle("more")});
 window.addEventListener("hashchange",tabs);tabs();
+renderNotifications();
+renderWalletAndStats();
 route();
 syncUserState();
 
@@ -1076,29 +1220,41 @@ function aula(){var L=document.getElementById("alist");L.innerHTML="";LS.forEach
 document.getElementById("aprog").style.width=(PR/5*100)+"%";document.getElementById("atxt").textContent=PR+" de 5 aulas concluídas";
 var m=document.getElementById("amain");m.innerHTML="";var x=LS[cu];var h2=el("h2","","Aula "+(cu+1)+": "+x[0]);h2.style.fontSize="22px";h2.style.marginBottom="12px";m.appendChild(h2);m.appendChild(el("div","vid","▶ Vídeo da aula"));
 var pb=el("div","box");pb.style.margin="16px 0 0";pb.appendChild(el("h3","","Projeto da aula"));var pp=el("p","",x[1]);pp.style.color="var(--muted)";pb.appendChild(pp);
-if(cu<PR){pb.appendChild(el("span","tag ok","Projeto já entregue"))}else{var t=el("textarea","t");t.placeholder="Escreve aqui o teu projeto ou cola o link";var ck=el("label","opt");var cb=document.createElement("input");cb.type="checkbox";ck.appendChild(cb);ck.appendChild(document.createTextNode(" Confirmo que fiz o projeto"));var er=el("p","err");var bt=el("button","btn p","Enviar projeto e avançar");bt.type="button";bt.addEventListener("click",function(){if(t.value.trim().length<10){er.textContent="Descreve o teu projeto com mais detalhe.";return}if(!cb.checked){er.textContent="Confirma que fizeste o projeto.";return}PR=Math.max(PR,cu+1);sv("infoly_pr",PR);if(PR>=5)sv("infoly_done",1);cu=Math.min(PR,4);aula();leads();if(PR>=5)document.getElementById("atxt").textContent="Parabéns! Terminaste o curso. Os teus leads estão no painel Leads."});var fb=el("button","btn s sm","Pedir feedback à IA (1 crédito)");fb.type="button";fb.style.marginLeft="8px";fb.addEventListener("click",function(){er.textContent="A IA avalia o teu projeto e sugere melhorias."});pb.appendChild(t);pb.appendChild(ck);pb.appendChild(er);pb.appendChild(bt);pb.appendChild(fb)}
+if(cu<PR){pb.appendChild(el("span","tag ok","Projeto já entregue"))}else{var t=el("textarea","t");t.placeholder="Escreve aqui o teu projeto ou cola o link";var ck=el("label","opt");var cb=document.createElement("input");cb.type="checkbox";ck.appendChild(cb);ck.appendChild(document.createTextNode(" Confirmo que fiz o projeto"));var er=el("p","err");var bt=el("button","btn p","Enviar projeto e avançar");bt.type="button";bt.addEventListener("click",function(){if(t.value.trim().length<10){er.textContent="Descreve o teu projeto com mais detalhe.";return}if(!cb.checked){er.textContent="Confirma que fizeste o projeto.";return}PR=Math.max(PR,cu+1);sv("infoly_pr",PR);if(PR>=5)sv("infoly_done",1);cu=Math.min(PR,4);aula();leads();pushNotif("✅","Projeto entregue na Aula "+(cu||PR),"Progresso atualizado");if(PR>=5)document.getElementById("atxt").textContent="Parabéns! Terminaste o curso. Os teus leads estão no painel Leads."});var fb=el("button","btn s sm","Pedir feedback à IA (1 crédito)");fb.type="button";fb.style.marginLeft="8px";fb.addEventListener("click",function(){er.textContent="A IA avalia o teu projeto e sugere melhorias."});pb.appendChild(t);pb.appendChild(ck);pb.appendChild(er);pb.appendChild(bt);pb.appendChild(fb)}
 m.appendChild(pb);var rs=el("button","btn s sm","Reiniciar progresso");rs.type="button";rs.style.marginTop="14px";rs.addEventListener("click",function(){PR=0;cu=0;sv("infoly_pr",0);sv("infoly_done",0);aula();leads()});m.appendChild(rs)}
 
-var LD=[["Maria S.","Quer vender roupa online","Anúncio Meta","Novo"],["João P.","Quer aprender a vender no WhatsApp","Influenciador","Novo"],["Ana C.","Tem uma loja e quer mais clientes","Aplicativo de streaming","Contactado"],["Carlos M.","Quer lançar um curso","Anúncio Meta","Vendeu"]];
+var LD=[];
 function leads(){var b=document.getElementById("leads-body");b.innerHTML="";
-if(!ld("infoly_done",0)){var bx=el("div","box");bx.appendChild(el("h3","","Ainda bloqueado"));var q=el("p","","Os leads ficam disponíveis quando concluíres um curso oficial da Infoly. Completa todos os projetos para os desbloquear.");q.style.color="var(--muted)";bx.appendChild(q);var a=el("a","btn p","Continuar curso");a.href="#aula";bx.appendChild(a);var d=el("button","btn s sm","Concluir curso (teste)");d.type="button";d.style.marginLeft="8px";d.addEventListener("click",function(){sv("infoly_done",1);leads()});bx.appendChild(d);b.appendChild(bx);return}
+if(!ld("infoly_done",0)){var bx=el("div","box");bx.appendChild(el("h3","","Ainda bloqueado"));var q=el("p","","Os leads ficam disponíveis quando concluíres um curso oficial da Infoly. Completa todos os projetos para os desbloquear.");q.style.color="var(--muted)";bx.appendChild(q);var a=el("a","btn p","Continuar curso");a.href="#aula";bx.appendChild(a);b.appendChild(bx);return}
 b.appendChild(el("p","lead","Contactos de pessoas interessadas, enviados pela Infoly. Um lead não garante venda: a venda depende de ti."));
-var st=el("div","stats");st.style.gridTemplateColumns="repeat(3,1fr)";[["Leads recebidos","4"],["Vendas","1"],["Parte da Infoly (30%)","1.500 Kz"]].forEach(function(s){var c=el("div","stat");c.appendChild(el("small","",s[0]));c.appendChild(el("b","",s[1]));st.appendChild(c)});b.appendChild(st);
-var bx2=el("div","box");LD.forEach(function(l){var r=el("div","ch"),main=el("div","ch-main");main.appendChild(el("span","ch-title",l[0]));main.appendChild(el("span","ch-sub",l[1]+", origem: "+l[2]));var acts=el("div","ch-actions");acts.appendChild(el("span","tag"+(l[3]==="Vendeu"?" ok":l[3]==="Novo"?" hl":""),l[3]));if(l[3]!=="Vendeu"){var w=el("a","btn s sm","Contactar");w.href="https://wa.me/";w.target="_blank";w.rel="noopener";acts.appendChild(w)}r.appendChild(main);r.appendChild(acts);bx2.appendChild(r)});b.appendChild(bx2);
+var st=el("div","stats");st.style.gridTemplateColumns="repeat(3,1fr)";[["Leads recebidos",String(LD.length)],["Vendas","0"],["Parte da Infoly (30%)","0 Kz"]].forEach(function(s){var c=el("div","stat");c.appendChild(el("small","",s[0]));c.appendChild(el("b","",s[1]));st.appendChild(c)});b.appendChild(st);
+var bx2=el("div","box");
+if(!LD.length){var pEmptyL=el("p","note","Nenhum lead atribuído ainda.");pEmptyL.style.margin="0";bx2.appendChild(pEmptyL)}
+LD.forEach(function(l){var r=el("div","ch"),main=el("div","ch-main");main.appendChild(el("span","ch-title",l[0]));main.appendChild(el("span","ch-sub",l[1]+", origem: "+l[2]));var acts=el("div","ch-actions");acts.appendChild(el("span","tag"+(l[3]==="Vendeu"?" ok":l[3]==="Novo"?" hl":""),l[3]));if(l[3]!=="Vendeu"){var w=el("a","btn s sm","Contactar");w.href="https://wa.me/";w.target="_blank";w.rel="noopener";acts.appendChild(w)}r.appendChild(main);r.appendChild(acts);bx2.appendChild(r)});b.appendChild(bx2);
 b.appendChild(el("p","note","Regra: as vendas de leads da Infoly têm de passar pelo checkout da Infoly. Tu ficas com 70% e a Infoly com 30%."))}
 aula();leads();window.addEventListener("hashchange",leads);
 
 function setItem(n,p){selectedProductPriceNum=parseKz(p);document.getElementById("pi-n").textContent=n;["pi-p","pi-t","pi-b"].forEach(function(i){document.getElementById(i).textContent=p})}
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#pagar"]');if(!a)return;selectedProductId=null;var pl=a.closest(".plan"),pk=a.closest(".pack");if(a.getAttribute("data-it")){var s=a.getAttribute("data-it").split("|");setItem(s[0],s[1])}else if(pl)setItem("Selo "+pl.querySelector("h3").textContent,pl.querySelector(".pr").firstChild.textContent.trim());else if(pk)setItem("Créditos de IA: "+pk.querySelector("b").textContent,pk.querySelector("span").textContent);else setItem("Guia de tráfego pago","5.000 Kz")});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#pagar"]');if(!a)return;selectedProductId=null;var pl=a.closest(".plan"),pk=a.closest(".pack");if(a.getAttribute("data-it")){var s=a.getAttribute("data-it").split("|");setItem(s[0],s[1])}else if(pl)setItem("Selo "+pl.querySelector("h3").textContent,pl.querySelector(".pr").firstChild.textContent.trim());else if(pk)setItem("Créditos de IA: "+pk.querySelector("b").textContent,pk.querySelector("span").textContent);else setItem("Produto Infoly","0 Kz")});
 
 document.getElementById("cpy").addEventListener("click",function(){var m=document.getElementById("cmsg");try{navigator.clipboard.writeText(document.getElementById("code").textContent).then(function(){m.textContent="Código copiado."},function(){m.textContent="Copia o código manualmente."})}catch(e){m.textContent="Copia o código manualmente."}});
-document.getElementById("cwa").href="https://wa.me/?text="+encodeURIComponent("Estou a aprender marketing digital na Infoly. Usa o meu código de convite: INFOLY-A1B2C3");
+document.getElementById("cwa").href="https://wa.me/?text="+encodeURIComponent("Estou a aprender marketing digital na Infoly. Usa o meu código de convite: INFOLY-NOVO");
 
 function slug(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 function seo(){var t=document.getElementById("nn").value.trim(),d=document.getElementById("nd").value.trim();document.getElementById("seot").textContent=(t||"Título do teu produto")+" | Infoly";document.getElementById("seou").textContent="…/produto/"+(slug(t)||"titulo-do-teu-produto");document.getElementById("seod").textContent=d?d.slice(0,150):"A tua descrição aparece aqui."}
 ["nn","nd","nk"].forEach(function(i){document.getElementById(i).addEventListener("input",seo)});
 
-var bell=document.getElementById("bell"),nt=document.getElementById("notif");bell.addEventListener("click",function(e){e.stopPropagation();nt.hidden=!nt.hidden});document.addEventListener("click",function(e){if(!nt.contains(e.target))nt.hidden=true});window.addEventListener("hashchange",function(){nt.hidden=true});
+var bell=document.getElementById("bell"),nt=document.getElementById("notif");
+bell.addEventListener("click",function(e){
+  e.stopPropagation();
+  nt.hidden=!nt.hidden;
+  if(!nt.hidden&&Array.isArray(accountActivity.notifications)){
+    accountActivity.notifications.forEach(function(n){n.unread=false});
+    saveActivity();
+    renderNotifications();
+  }
+});
+document.addEventListener("click",function(e){if(!nt.contains(e.target))nt.hidden=true});window.addEventListener("hashchange",function(){nt.hidden=true});
 
 document.querySelectorAll("#adm button").forEach(function(b){b.addEventListener("click",function(){var r=b.closest(".ch");r.querySelectorAll("button").forEach(function(x){x.remove()});var t=document.createElement("span");t.className="tag"+(b.getAttribute("data-a")==="Aprovado"?" ok":"");t.textContent=b.getAttribute("data-a");r.appendChild(t)})});
 
@@ -1106,4 +1262,4 @@ document.querySelectorAll("form.demo").forEach(function(f){f.addEventListener("s
 })();
 </script>
 </body>
-</html>"""
+</html>
