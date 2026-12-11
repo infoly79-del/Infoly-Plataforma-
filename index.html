@@ -391,6 +391,15 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 
 <div class="view" id="v-cadastro"><div class="auth"><div class="box">
 <h1>Criar conta</h1><p class="s" id="reg-sub">Faz a tua inscrição para desbloquear a loja, pesquisa, cursos, IA e levantamentos por IBAN.</p>
+<div class="role-box" style="margin-top:0;margin-bottom:14px" aria-label="Tipo de conta">
+  <span class="role-label">Tipo de conta</span>
+  <div class="role-opts">
+    <button class="role-btn on" id="reg-role-creator" type="button">Produtor</button>
+    <button class="role-btn" id="reg-role-buyer" type="button">Comprador / Aluno</button>
+  </div>
+  <p class="role-hint" id="reg-role-hint">Produtor: cria produtos, acompanha vendas e levanta por IBAN.</p>
+  <p class="note" style="margin:8px 0 0"><a href="#perfil-slides" id="reopen-slides">Ver slides explicativos</a></p>
+</div>
 <form id="f-reg" novalidate>
 <label for="rn">Nome completo</label><input class="t" id="rn" autocomplete="name">
 <label for="re">E-mail</label><input class="t" id="re" type="email" autocomplete="email" placeholder="nome@email.com">
@@ -401,16 +410,31 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 <p class="alt">Já tens conta? <a href="#entrar">Entrar</a></p>
 </div></div></div>
 
-<div class="view" id="v-confirmar"><div class="auth"><div class="box">
-<h1>Confirma o teu e-mail</h1>
-<p class="s">Enviámos um código ou link de confirmação para <b id="mail">o teu e-mail</b>.</p>
-<form id="f-code" novalidate>
-<div class="codes" id="codes"></div>
-<p class="err" id="e-code" role="alert" style="text-align:center"></p>
-<button class="btn p" type="submit">Confirmar e-mail</button>
-</form>
-<p class="alt">Não recebeste? <a href="#confirmar" id="resend">Reenviar código</a></p>
-<p class="alt" style="font-size:13px">Verifica também a caixa de spam ou confirma pelo link no e-mail.</p>
+<div class="view" id="v-perfil-slides"><div class="auth" style="max-width:520px"><div class="box">
+<span class="tag hl" id="sl-badge" style="margin-bottom:10px">Guia rápido · Slide <span id="sl-num">1</span> de 3</span>
+<h1 id="sl-title">Como funciona a conta de Produtor?</h1>
+<p class="s" id="sl-sub">Cria cursos ou e-books (com apoio de IA), vende em kwanzas e levanta por IBAN.</p>
+<div class="ch" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:10px 0 14px">
+  <i class="ic" id="sl-ico">🎬</i>
+  <div class="ch-main">
+    <span class="ch-title" id="sl-main-line">Cria, publica e recebe com comissão de 10% por venda.</span>
+    <span class="ch-sub" id="sl-detail-line">Ideal para quem quer ensinar ou lançar produtos digitais em Angola.</span>
+  </div>
+</div>
+<div class="role-box" style="margin-top:0">
+  <span class="role-label">Escolhe o tipo de conta que vais criar</span>
+  <div class="role-opts">
+    <button class="role-btn on" id="sl-role-creator" type="button">Conta Produtor</button>
+    <button class="role-btn" id="sl-role-buyer" type="button">Conta Comprador / Aluno</button>
+  </div>
+  <p class="role-hint" id="sl-role-hint">Produtor: painel de produtos, vendas, IA e levantamentos por IBAN.</p>
+</div>
+<div class="dots" id="sl-dots" style="margin:14px 0"><i></i><i></i><i></i></div>
+<div class="row" style="justify-content:space-between">
+  <button class="btn s" type="button" id="sl-prev">Anterior</button>
+  <button class="btn s" type="button" id="sl-next">Próximo slide</button>
+  <button class="btn p" type="button" id="sl-go-form" style="flex:1">Continuar para criar conta</button>
+</div>
 </div></div></div>
 
 <div class="view" id="v-criar"><div class="wrap page"><p class="note" style="margin:0 0 10px"><a href="#painel">← Voltar ao painel</a></p><h1>Criar e-book com IA</h1><p class="lead">Diz o tema e a IA sugere a estrutura. Depois escreves e editas cada capítulo.</p>
@@ -626,7 +650,7 @@ var SUPABASE_KEY="sb_publishable_UsMRiEWWVijn5zeqdc_5NA_2OTVWgwz";
 var sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 var currentUser=null,selectedProductId=null,selectedProductPriceNum=0;
 
-var views=["inicio","entrar","cadastro","confirmar","pronto","criar","pagar","termos","privacidade","reembolso","ajuda","produto","recuperar","obrigado","ler","loja","aula"],email="";
+var views=["inicio","entrar","cadastro","perfil-slides","pronto","criar","pagar","termos","privacidade","reembolso","ajuda","produto","recuperar","obrigado","ler","loja","aula"],email="",slidesShownOnce=false;
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function parseKz(str){var n=Number(String(str||"").replace(/[^\d]/g,""));return isNaN(n)?0:n}
@@ -781,45 +805,103 @@ function renderWalletAndStats(){
   }
 }
 
-/* Escolha de perfil: criador vs aluno/comprador */
+/* Escolha de perfil: criador (produtor) vs aluno/comprador */
 var selectedRole=ld("infoly_role","creator");
+var SLIDES=[
+  {
+    ico:"🎬",
+    title:"Conta Produtor: cria e vende",
+    sub:"Cria cursos em vídeo ou e-books (com apoio de IA), vende em kwanzas e levanta por IBAN.",
+    main:"Publica produtos, acompanha vendas e gere créditos de IA.",
+    detail:"Comissão de 10% por venda · Levantamento por transferência bancária (IBAN).",
+    hint:"Produtor: painel de produtos, vendas, IA e levantamentos por IBAN."
+  },
+  {
+    ico:"🎓",
+    title:"Conta Comprador / Aluno: aprende e evolui",
+    sub:"Explora a loja, compra cursos ou e-books em kwanzas e acompanha as tuas compras.",
+    main:"Acesso rápido aos conteúdos adquiridos e aos cursos da plataforma.",
+    detail:"Pagamento por Multicaixa Express, referência ou QR Code em kwanzas.",
+    hint:"Comprador / Aluno: foco em cursos, loja e as tuas compras."
+  },
+  {
+    ico:"⚡",
+    title:"Cria a tua conta sem códigos por e-mail",
+    sub:"Escolhe o teu perfil (Produtor ou Comprador) e conclui o registo direto.",
+    main:"Podes alternar o perfil selecionado antes de concluir a inscrição.",
+    detail:"Sem envio de códigos de confirmação por e-mail.",
+    hint:"Tudo pronto para avançar para o formulário de criação de conta."
+  }
+];
+var slideIdx=0;
+function renderSlides(){
+  var s=SLIDES[slideIdx]||SLIDES[0];
+  var sn=document.getElementById("sl-num");if(sn)sn.textContent=String(slideIdx+1);
+  var st=document.getElementById("sl-title");if(st)st.textContent=s.title;
+  var ss=document.getElementById("sl-sub");if(ss)ss.textContent=s.sub;
+  var si=document.getElementById("sl-ico");if(si)si.textContent=s.ico;
+  var sm=document.getElementById("sl-main-line");if(sm)sm.textContent=s.main;
+  var sd=document.getElementById("sl-detail-line");if(sd)sd.textContent=s.detail;
+  var prev=document.getElementById("sl-prev");if(prev)prev.disabled=slideIdx<=0;
+  var nxt=document.getElementById("sl-next");if(nxt)nxt.style.display=slideIdx<SLIDES.length-1?"inline-flex":"none";
+  document.querySelectorAll("#sl-dots i").forEach(function(d,i){d.classList.toggle("on",i===slideIdx)});
+}
 function applyRole(role){
   selectedRole=(role==="buyer")?"buyer":"creator";
   sv("infoly_role",selectedRole);
-  var bCr=document.getElementById("role-creator");
-  var bBy=document.getElementById("role-buyer");
+  var isBuyer=selectedRole==="buyer";
+  ["role-creator","sl-role-creator","reg-role-creator"].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.toggle("on",!isBuyer)});
+  ["role-buyer","sl-role-buyer","reg-role-buyer"].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.toggle("on",isBuyer)});
   var ht=document.getElementById("hero-title");
   var hs=document.getElementById("hero-sub");
   var hint=document.getElementById("role-hint");
+  var slHint=document.getElementById("sl-role-hint");
+  var regHint=document.getElementById("reg-role-hint");
   var regSub=document.getElementById("reg-sub");
-  if(bCr)bCr.classList.toggle("on",selectedRole==="creator");
-  if(bBy)bBy.classList.toggle("on",selectedRole==="buyer");
-  if(selectedRole==="buyer"){
+  if(isBuyer){
     if(ht)ht.textContent="Aprende com cursos e e-books feitos para ti.";
     if(hs)hs.textContent="Acede a formações práticas e e-books em kwanzas, com pagamento rápido e acesso na tua conta.";
-    if(hint)hint.textContent="Aluno / Comprador: entra na conta para explorar cursos, e-books e as tuas compras.";
-    if(regSub)regSub.textContent="Cria a tua conta de aluno ou comprador para aceder aos cursos, loja e compras.";
+    if(hint)hint.textContent="Comprador / Aluno: entra na conta para explorar cursos, e-books e as tuas compras.";
+    if(slHint)slHint.textContent="Comprador / Aluno: foco em cursos, loja e as tuas compras.";
+    if(regHint)regHint.textContent="Comprador / Aluno: explora cursos, loja e acompanha as tuas compras.";
+    if(regSub)regSub.textContent="Cria a tua conta de comprador ou aluno para aceder aos cursos, loja e compras.";
   }else{
     if(ht)ht.textContent="Transforma o que sabes num produto que vende.";
     if(hs)hs.textContent="Cria cursos em vídeo e e-books com ajuda da inteligência artificial e recebe em kwanzas, pelos métodos que os teus alunos já usam.";
-    if(hint)hint.textContent="Criador: cria cursos ou e-books com IA e levanta por IBAN.";
-    if(regSub)regSub.textContent="Faz a tua inscrição para desbloquear a loja, pesquisa, cursos, IA e levantamentos por IBAN.";
+    if(hint)hint.textContent="Produtor: cria cursos ou e-books com IA e levanta por IBAN.";
+    if(slHint)slHint.textContent="Produtor: painel de produtos, vendas, IA e levantamentos por IBAN.";
+    if(regHint)regHint.textContent="Produtor: cria produtos, acompanha vendas e levanta por IBAN.";
+    if(regSub)regSub.textContent="Faz a tua inscrição como produtor para criar produtos, usar a IA e levantar por IBAN.";
   }
 }
-var rcBtn=document.getElementById("role-creator");
-var rbBtn=document.getElementById("role-buyer");
-if(rcBtn)rcBtn.addEventListener("click",function(){applyRole("creator")});
-if(rbBtn)rbBtn.addEventListener("click",function(){applyRole("buyer")});
+[["role-creator","creator"],["sl-role-creator","creator"],["reg-role-creator","creator"],["role-buyer","buyer"],["sl-role-buyer","buyer"],["reg-role-buyer","buyer"]].forEach(function(pair){
+  var b=document.getElementById(pair[0]);
+  if(b)b.addEventListener("click",function(){applyRole(pair[1])});
+});
+var slPrev=document.getElementById("sl-prev");
+var slNext=document.getElementById("sl-next");
+var slGoForm=document.getElementById("sl-go-form");
+var reopenSlides=document.getElementById("reopen-slides");
+if(slPrev)slPrev.addEventListener("click",function(){if(slideIdx>0){slideIdx--;renderSlides()}});
+if(slNext)slNext.addEventListener("click",function(){if(slideIdx<SLIDES.length-1){slideIdx++;renderSlides()}});
+if(slGoForm)slGoForm.addEventListener("click",function(){slidesShownOnce=true;location.hash="cadastro"});
+if(reopenSlides)reopenSlides.addEventListener("click",function(e){e.preventDefault();slideIdx=0;renderSlides();location.hash="perfil-slides"});
+renderSlides();
 applyRole(selectedRole);
 
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest('a[href="#cadastro"]');
+  if(!a||logged)return;
+  if(!slidesShownOnce){
+    e.preventDefault();
+    slidesShownOnce=true;
+    slideIdx=0;
+    renderSlides();
+    location.hash="perfil-slides";
+  }
+});
+
 var logged=!!ld("infoly_logged",0);
-var codes=document.getElementById("codes");
-for(var i=0;i<6;i++){var x=document.createElement("input");x.inputMode="numeric";x.maxLength=1;x.setAttribute("aria-label","Dígito "+(i+1));codes.appendChild(x)}
-var ins=codes.querySelectorAll("input");
-ins.forEach(function(el,i){
-el.addEventListener("input",function(){el.value=el.value.replace(/\D/g,"");if(el.value&&ins[i+1])ins[i+1].focus()});
-el.addEventListener("keydown",function(e){if(e.key==="Backspace"&&!el.value&&ins[i-1])ins[i-1].focus()});
-el.addEventListener("paste",function(e){var t=(e.clipboardData.getData("text")||"").replace(/\D/g,"").slice(0,6);if(!t)return;e.preventDefault();t.split("").forEach(function(c,k){ins[k].value=c});(ins[t.length]||ins[5]).focus()})});
 
 function setAuth(on){
   logged=!!on;
@@ -855,7 +937,7 @@ function route(){
 var app=["painel","produtos","novo","vendas","carteira","biblioteca","conta","admin","verificacao","notificacoes","cursos","leads","convidar"];
 var h=location.hash.replace("#","");
 if(views.indexOf(h)<0&&app.indexOf(h)<0)h="inicio";
-if(h==="confirmar"&&!email)h="cadastro";
+if(h==="perfil-slides")renderSlides();
 var isApp=app.indexOf(h)>=0;
 var needsSession=isApp||h==="criar"||h==="obrigado"||h==="ler"||h==="aula"||h==="loja"||h==="produto"||h==="pagar";
 if(needsSession&&!logged){
@@ -901,31 +983,21 @@ var n=document.getElementById("rn").value.trim(),m=document.getElementById("re")
 if(n.length<3){er.textContent="Escreve o teu nome completo.";return}
 if(!ok(m)){er.textContent="Escreve um e-mail válido.";return}
 if(p.length<8){er.textContent="A palavra-passe precisa de pelo menos 8 caracteres.";return}
-er.textContent="";email=m;document.getElementById("mail").textContent=m;
+er.textContent="";email=m;
 var tipoPerfil=selectedRole==="buyer"?"comprador":"produtor";
+accountActivity={notifications:[],vendas:[],compras:[],creditos:0,iaGeracoesHoje:0,iaLimiteDiario:3};
+saveActivity();
+renderNotifications();
+renderWalletAndStats();
 if(sb){
 var r=await sb.auth.signUp({email:m,password:p,options:{data:{nome:n,perfil:tipoPerfil}}});
 if(r.error){er.textContent=r.error.message||"Erro ao criar conta.";return}
 if(r.data&&r.data.user){
 currentUser=r.data.user;
 try{await sb.from("perfis").upsert({id:r.data.user.id,nome:n,email:m,tipo:tipoPerfil})}catch(err){}
-if(r.data.session){setAuth(true);location.hash="painel";return}
 }
-}
-ins.forEach(function(i){i.value=""});location.hash="confirmar";setTimeout(function(){ins[0].focus()},50)});
-
-document.getElementById("f-code").addEventListener("submit",async function(e){e.preventDefault();
-var c=Array.prototype.map.call(ins,function(i){return i.value}).join(""),er=document.getElementById("e-code");
-if(c.length<6){er.textContent="Escreve os 6 dígitos do código.";return}
-er.textContent="";
-if(sb&&email){
-try{var vr=await sb.auth.verifyOtp({email:email,token:c,type:"signup"});if(vr&&vr.data&&vr.data.user)currentUser=vr.data.user}catch(err){}
 }
 setAuth(true);location.hash="painel"});
-
-document.getElementById("resend").addEventListener("click",async function(e){e.preventDefault();
-if(sb&&email){try{await sb.auth.resend({type:"signup",email:email})}catch(err){}}
-document.getElementById("e-code").textContent="Código reenviado. Verifica a caixa de entrada."});
 
 document.getElementById("f-rec").addEventListener("submit",async function(e){e.preventDefault();
 var m=document.getElementById("rce").value.trim(),msg=this.querySelector(".out-msg");
@@ -1038,7 +1110,7 @@ var tg=document.getElementById("pd-tags");tg.innerHTML="";(x.w||"").split(",").f
 }
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#produto"]');if(!a)return;var pt=a.getAttribute("data-prod");if(pt)showProduct(pt)});
 
-var cat=-1;function hay(x){return(x.t+" "+(x.w||"")+" "+CATS[x.c][0]).toLowerCase()}
+var cat=-1;function hay(x){var cName=(CATS[x.c]&&CATS[x.c][0])||"";return(x.t+" "+(x.w||"")+" "+cName).toLowerCase()}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
 function draw(){var q=document.getElementById("q").value.toLowerCase().trim(),g=document.getElementById("lg");g.innerHTML="";
 var L=P.filter(function(x){return(cat<0||x.c===cat)&&hay(x).indexOf(q)>=0}).sort(function(a,b){return(b.d*2+b.v)-(a.d*2+a.v)});
@@ -1220,7 +1292,7 @@ function aula(){var L=document.getElementById("alist");L.innerHTML="";LS.forEach
 document.getElementById("aprog").style.width=(PR/5*100)+"%";document.getElementById("atxt").textContent=PR+" de 5 aulas concluídas";
 var m=document.getElementById("amain");m.innerHTML="";var x=LS[cu];var h2=el("h2","","Aula "+(cu+1)+": "+x[0]);h2.style.fontSize="22px";h2.style.marginBottom="12px";m.appendChild(h2);m.appendChild(el("div","vid","▶ Vídeo da aula"));
 var pb=el("div","box");pb.style.margin="16px 0 0";pb.appendChild(el("h3","","Projeto da aula"));var pp=el("p","",x[1]);pp.style.color="var(--muted)";pb.appendChild(pp);
-if(cu<PR){pb.appendChild(el("span","tag ok","Projeto já entregue"))}else{var t=el("textarea","t");t.placeholder="Escreve aqui o teu projeto ou cola o link";var ck=el("label","opt");var cb=document.createElement("input");cb.type="checkbox";ck.appendChild(cb);ck.appendChild(document.createTextNode(" Confirmo que fiz o projeto"));var er=el("p","err");var bt=el("button","btn p","Enviar projeto e avançar");bt.type="button";bt.addEventListener("click",function(){if(t.value.trim().length<10){er.textContent="Descreve o teu projeto com mais detalhe.";return}if(!cb.checked){er.textContent="Confirma que fizeste o projeto.";return}PR=Math.max(PR,cu+1);sv("infoly_pr",PR);if(PR>=5)sv("infoly_done",1);cu=Math.min(PR,4);aula();leads();pushNotif("✅","Projeto entregue na Aula "+(cu||PR),"Progresso atualizado");if(PR>=5)document.getElementById("atxt").textContent="Parabéns! Terminaste o curso. Os teus leads estão no painel Leads."});var fb=el("button","btn s sm","Pedir feedback à IA (1 crédito)");fb.type="button";fb.style.marginLeft="8px";fb.addEventListener("click",function(){er.textContent="A IA avalia o teu projeto e sugere melhorias."});pb.appendChild(t);pb.appendChild(ck);pb.appendChild(er);pb.appendChild(bt);pb.appendChild(fb)}
+if(cu<PR){pb.appendChild(el("span","tag ok","Projeto já entregue"))}else{var t=el("textarea","t");t.placeholder="Escreve aqui o teu projeto ou cola o link";var ck=el("label","opt");var cb=document.createElement("input");cb.type="checkbox";ck.appendChild(cb);ck.appendChild(document.createTextNode(" Confirmo que fiz o projeto"));var er=el("p","err");var bt=el("button","btn p","Enviar projeto e avançar");bt.type="button";bt.addEventListener("click",function(){if(t.value.trim().length<10){er.textContent="Descreve o teu projeto com mais detalhe.";return}if(!cb.checked){er.textContent="Confirma que fizeste o projeto.";return}PR=Math.max(PR,cu+1);sv("infoly_pr",PR);if(PR>=5)sv("infoly_done",1);cu=Math.min(PR,4);aula();leads();pushNotif("✅","Projeto entregue na Aula "+PR,"Progresso atualizado");if(PR>=5)document.getElementById("atxt").textContent="Parabéns! Terminaste o curso. Os teus leads estão no painel Leads."});var fb=el("button","btn s sm","Pedir feedback à IA (1 crédito)");fb.type="button";fb.style.marginLeft="8px";fb.addEventListener("click",function(){er.textContent="A IA avalia o teu projeto e sugere melhorias."});pb.appendChild(t);pb.appendChild(ck);pb.appendChild(er);pb.appendChild(bt);pb.appendChild(fb)}
 m.appendChild(pb);var rs=el("button","btn s sm","Reiniciar progresso");rs.type="button";rs.style.marginTop="14px";rs.addEventListener("click",function(){PR=0;cu=0;sv("infoly_pr",0);sv("infoly_done",0);aula();leads()});m.appendChild(rs)}
 
 var LD=[];
