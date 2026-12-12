@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_code = r'''<!DOCTYPE html>
 <html lang="pt-AO">
 <head>
 <meta charset="utf-8">
@@ -211,12 +211,9 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 .err{color:var(--err);font-size:14px;min-height:20px;margin:10px 0 0}
 .auth .btn{width:100%;margin-top:14px}
 .alt{text-align:center;margin:18px 0 0;font-size:15px;color:var(--muted)}
-.codes{display:flex;gap:8px;justify-content:center;margin:20px 0 6px}
-.codes input{width:46px;height:56px;text-align:center;font:700 24px "Bricolage Grotesque",sans-serif;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
-.codes input:focus{border-color:#1E40AF;outline:none}
 .ok-ico{width:56px;height:56px;border-radius:50%;background:#173566;color:#E0F2FE;border:1px solid #2563EB;display:grid;place-items:center;font-size:28px;margin:0 auto 14px}
 
-/* Seletor de perfil (Aluno / Comprador vs Criador) */
+/* Seletor de perfil (Aluno / Comprador vs Produtor) */
 .role-box{margin-top:18px;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
 .role-label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .role-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -374,7 +371,7 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 <li>Créditos de IA só quando os usares</li>
 </ul></div></section>
 
-<div class="wrap"><div class="cta"><h2>Pronto para lançar o teu primeiro produto?</h2><p>Faz a tua inscrição na conta, confirma o e-mail e acede a todas as ferramentas da Infoly.</p><a class="btn a big" href="#cadastro">Criar conta grátis</a></div></div>
+<div class="wrap"><div class="cta"><h2>Pronto para lançar o teu primeiro produto?</h2><p>Faz a tua inscrição na conta e acede a todas as ferramentas da Infoly.</p><a class="btn a big" href="#cadastro">Criar conta grátis</a></div></div>
 </div>
 
 <div class="view" id="v-entrar"><div class="auth"><div class="box">
@@ -455,7 +452,7 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 <div id="ph"><label for="pn">Número de telemóvel</label><input class="t" id="pn" inputmode="numeric" placeholder="9XX XXX XXX"></div>
 <label for="cnome">O teu nome</label><input class="t" id="cnome" placeholder="Nome completo do comprador">
 <label for="cemail">O teu e-mail</label><input class="t" id="cemail" type="email" placeholder="comprador@email.com">
-<p class="err" id="e-pay" role="alert"></p><button class="btn a big" id="pay" type="button">Pagar <span id="pi-b">0 Kz</span></button><p class="note" id="pay-out" role="status"></p><p class="note"><a href="#obrigado">Confirmar pagamento</a></p></div>
+<p class="err" id="e-pay" role="alert"></p><button class="btn a big" id="pay" type="button">Pagar <span id="pi-b">0 Kz</span></button><p class="note" id="pay-out" role="status"></p><p class="note"><a href="#obrigado" id="confirm-pay-link">Confirmar pagamento</a></p></div>
 <div class="box"><h3>Resumo</h3><div class="ch"><div class="ch-main"><span class="ch-title" id="pi-n">Seleciona um produto</span></div><div class="ch-actions"><span id="pi-p">0 Kz</span></div></div><div class="ch"><div class="ch-main"><span class="ch-title">Total</span></div><div class="ch-actions"><b id="pi-t">0 Kz</b></div></div><p class="note">Acesso imediato depois da confirmação do pagamento. Reembolsos conforme a política de reembolsos.</p></div></div></div></div>
 
 <div class="view" id="v-termos"><div class="wrap legal"><h1>Termos de uso</h1>
@@ -508,11 +505,11 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
   <a id="logout-side" href="#inicio">Sair</a>
 </aside>
 <div class="app-main">
-<section class="pane" id="p-painel"><h1>Visão geral</h1><p class="lead">Acompanha o teu resumo na Infoly.</p><p><button class="btn s sm" type="button" id="obopen">Ver apresentação da Infoly</button></p>
+<section class="pane" id="p-painel"><h1>Visão geral</h1><p class="lead">Acompanha o teu resumo na Infoly. <span class="tag hl" id="painel-role-badge">Perfil: Produtor</span></p><p><button class="btn s sm" type="button" id="obopen">Ver apresentação da Infoly</button></p>
 <div class="stats"><div class="stat"><small>Vendas do mês</small><b id="st-vendas">0 Kz</b></div><div class="stat"><small>Pedidos</small><b id="st-pedidos">0</b></div><div class="stat"><small>Saldo disponível</small><b id="st-saldo">0 Kz</b></div><div class="stat"><small>Créditos de IA</small><b id="st-creditos">0</b></div></div>
 <div class="two">
 <div class="box"><h3>Primeiros passos</h3>
-<div class="ch"><div class="ch-main"><span class="ch-title">Confirmar o e-mail</span></div><div class="ch-actions"><span class="tag ok" id="step-email-tag">Ativo</span></div></div>
+<div class="ch"><div class="ch-main"><span class="ch-title">Conta criada e ativa</span></div><div class="ch-actions"><span class="tag ok" id="step-email-tag">Ativo</span></div></div>
 <div class="ch"><div class="ch-main"><span class="ch-title">Criar o primeiro produto</span></div><div class="ch-actions"><a class="btn s sm" href="#novo">Começar</a></div></div>
 <div class="ch"><div class="ch-main"><span class="ch-title">Adicionar IBAN para levantamento</span></div><div class="ch-actions"><a class="btn s sm" href="#carteira">Abrir</a></div></div>
 <div class="ch"><div class="ch-main"><span class="ch-title">Enviar para aprovação</span></div><div class="ch-actions"><span class="tag" id="step-aprov-tag">Por iniciar</span></div></div>
@@ -528,7 +525,7 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 <section class="pane" id="p-novo"><h1>Novo produto</h1><p class="lead">Preenche os dados e guarda na plataforma.</p>
 <form class="box" id="f-novo-prod">
 <label for="nt">Tipo de produto</label><select class="t" id="nt"><option value="curso">Curso em vídeo</option><option value="ebook">E-book</option></select>
-<label for="ng">Categoria</label><select class="t" id="ng"><option>📣 Marketing digital</option><option>💼 Negócios e empreendedorismo</option><option>💰 Finanças pessoais</option><option>🤖 Tecnologia e IA</option><option>🎨 Design e fotografia</option><option>🎓 Educação e idiomas</option><option>🧘 Saúde e bem-estar</option><option>🍳 Culinária e estilo de vida</option></select>
+<label for="ng">Categoria</label><select class="t" id="ng"><option value="0">📣 Marketing digital</option><option value="1">💼 Negócios e empreendedorismo</option><option value="2">💰 Finanças pessoais</option><option value="3">🤖 Tecnologia e IA</option><option value="4">🎨 Design e fotografia</option><option value="5">🎓 Educação e idiomas</option><option value="6">🧘 Saúde e bem-estar</option><option value="7">🍳 Culinária e estilo de vida</option></select>
 <label for="nn">Título</label><input class="t" id="nn" required>
 <label for="nd">Descrição</label><textarea class="t" id="nd"></textarea>
 <label for="nk">Palavras-chave (separadas por vírgula)</label><input class="t" id="nk" placeholder="Ex.: marketing digital, anúncios, vender online">
@@ -615,9 +612,9 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 
 <div class="view" id="v-obrigado"><div class="auth"><div class="box" style="text-align:center"><div class="ok-ico" aria-hidden="true">✓</div><h1>Pagamento confirmado</h1><p class="s">Obrigado pela compra. O acesso já está libertado.</p><a class="btn a" href="#ler">Aceder ao produto</a><p class="alt"><a href="#biblioteca">Ver minhas compras</a></p></div></div></div>
 
-<div class="view" id="v-ler"><div class="wrap page"><p class="note" style="margin:0 0 10px"><a href="#biblioteca">← Minhas compras</a></p><h1>Leitor de conteúdo</h1><p class="lead">Leitor de e-book e aulas. Os capítulos e o progresso aparecem conforme a tua atividade.</p>
-<div class="two"><div class="box"><h3>Capítulos</h3><p class="note" style="margin:0">Nenhum capítulo carregado ainda.</p></div>
-<div class="box"><h2 style="font-size:24px;margin-bottom:10px">Conteúdo</h2><p style="color:var(--muted)">Seleciona um produto em Minhas compras para começar.</p><div class="row" style="margin-top:16px"><button class="btn s sm" type="button">Anterior</button><button class="btn p sm" type="button">Seguinte</button></div></div></div></div></div>
+<div class="view" id="v-ler"><div class="wrap page"><p class="note" style="margin:0 0 10px"><a href="#biblioteca">← Minhas compras</a></p><h1 id="ler-title">Leitor de conteúdo</h1><p class="lead">Leitor de e-book e aulas. Os capítulos e o progresso aparecem conforme a tua atividade.</p>
+<div class="two"><div class="box"><h3>Capítulos</h3><div id="ler-caps"><p class="note" style="margin:0">Nenhum capítulo carregado ainda.</p></div></div>
+<div class="box"><h2 id="ler-cap-title" style="font-size:24px;margin-bottom:10px">Conteúdo</h2><p id="ler-cap-body" style="color:var(--muted)">Seleciona um produto em Minhas compras para começar.</p><div class="row" style="margin-top:16px"><button class="btn s sm" id="ler-prev" type="button">Anterior</button><button class="btn p sm" id="ler-next" type="button">Seguinte</button></div></div></div></div></div>
 
 <div class="view" id="v-loja"><div class="wrap page"><h1>Loja e pesquisa de produtos</h1><p class="lead">Pesquisa e filtra cursos em vídeo e e-books disponíveis na tua conta.</p>
 <input class="t" id="q" type="search" list="sug" placeholder="Pesquisar produto por título ou palavra-chave" aria-label="Pesquisar produtos"><datalist id="sug"><option value="marketing digital"><option value="tráfego pago"><option value="vender no WhatsApp"><option value="fotografia"><option value="finanças pessoais"><option value="inteligência artificial"><option value="inglês"><option value="receitas"></datalist>
@@ -648,13 +645,33 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 var SUPABASE_URL="https://hmgxefvwaiwowsrwhqws.supabase.co";
 var SUPABASE_KEY="sb_publishable_UsMRiEWWVijn5zeqdc_5NA_2OTVWgwz";
 var sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
-var currentUser=null,selectedProductId=null,selectedProductPriceNum=0;
+var currentUser=null,selectedProductId=null,selectedProductPriceNum=0,lastOrderPaid=false;
 
 var views=["inicio","entrar","cadastro","perfil-slides","pronto","criar","pagar","termos","privacidade","reembolso","ajuda","produto","recuperar","obrigado","ler","loja","aula"],email="",slidesShownOnce=false;
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function parseKz(str){var n=Number(String(str||"").replace(/[^\d]/g,""));return isNaN(n)?0:n}
 function fmtKz(num){return Number(num||0).toLocaleString("pt-PT")+" Kz"}
+
+/* Armazenamento e validação de contas criadas */
+var logged=!!ld("infoly_logged",0);
+var accounts=ld("infoly_accounts",[]);
+var activeAccountEmail=ld("infoly_active_email","");
+function saveAccounts(){sv("infoly_accounts",accounts)}
+function upsertLocalAccount(acc){
+  if(!acc||!acc.email)return;
+  var em=acc.email.toLowerCase().trim();
+  var idx=-1;
+  for(var i=0;i<accounts.length;i++){if((accounts[i].email||"").toLowerCase()===em){idx=i;break}}
+  if(idx>=0)accounts[idx]=Object.assign({},accounts[idx],acc,{email:em});
+  else accounts.push(Object.assign({},acc,{email:em}));
+  saveAccounts();
+}
+function findLocalAccount(em){
+  var target=(em||"").toLowerCase().trim();
+  for(var i=0;i<accounts.length;i++){if((accounts[i].email||"").toLowerCase()===target)return accounts[i]}
+  return null;
+}
 
 /* Estado dinâmico da conta: começa a zero e atualiza conforme o movimento */
 var accountActivity=ld("infoly_activity",{notifications:[],vendas:[],compras:[],creditos:0,iaGeracoesHoje:0,iaLimiteDiario:3});
@@ -719,11 +736,67 @@ function renderNotifications(){
   }
 }
 
+function getSaldoLiquido(){
+  var vendasArr=Array.isArray(accountActivity.vendas)?accountActivity.vendas:[];
+  var totalBruto=vendasArr.reduce(function(acc,v){return acc+Number(v.valor_kz||0)},0);
+  var levantado=Number(accountActivity.totalLevantado||0);
+  return Math.max(0,Math.round(totalBruto*0.9)-levantado);
+}
+
+var lerChapterIdx=0;
+var lerCurrentItem=null;
+function openReader(item){
+  lerCurrentItem=item||{titulo:"Conteúdo adquirido"};
+  lerChapterIdx=0;
+  renderReader();
+}
+function renderReader(){
+  var lt=document.getElementById("ler-title");
+  var lc=document.getElementById("ler-caps");
+  var lct=document.getElementById("ler-cap-title");
+  var lcb=document.getElementById("ler-cap-body");
+  if(!lt||!lc||!lct||!lcb)return;
+  if(!lerCurrentItem){
+    var comprasArr=Array.isArray(accountActivity.compras)?accountActivity.compras:[];
+    if(comprasArr.length)lerCurrentItem=comprasArr[0];
+  }
+  if(!lerCurrentItem){
+    lt.textContent="Leitor de conteúdo";
+    lc.innerHTML='<p class="note" style="margin:0">Nenhum capítulo carregado ainda.</p>';
+    lct.textContent="Conteúdo";
+    lcb.textContent="Seleciona um produto em Minhas compras para começar.";
+    return;
+  }
+  var caps=[
+    {t:"1. Introdução e visão geral",b:"Bem-vindo a "+lerCurrentItem.titulo+". Neste primeiro módulo vais estruturar os passos essenciais para aplicar o conteúdo na prática."},
+    {t:"2. Implementação passo a passo",b:"Aplica os conceitos principais de "+lerCurrentItem.titulo+" com foco em resultados consistentes em kwanzas."},
+    {t:"3. Checklist e próximos passos",b:"Revê o teu progresso, valida cada entrega e conclui o teu plano de ação."}
+  ];
+  if(lerChapterIdx<0)lerChapterIdx=0;
+  if(lerChapterIdx>=caps.length)lerChapterIdx=caps.length-1;
+  lt.textContent=lerCurrentItem.titulo;
+  lc.innerHTML="";
+  caps.forEach(function(c,idx){
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="les"+(idx===lerChapterIdx?" cur":"");
+    b.textContent=c.t;
+    b.addEventListener("click",function(){lerChapterIdx=idx;renderReader()});
+    lc.appendChild(b);
+  });
+  lct.textContent=caps[lerChapterIdx].t;
+  lcb.textContent=caps[lerChapterIdx].b;
+}
+var lerPrev=document.getElementById("ler-prev");
+var lerNext=document.getElementById("ler-next");
+if(lerPrev)lerPrev.addEventListener("click",function(){if(lerChapterIdx>0){lerChapterIdx--;renderReader()}});
+if(lerNext)lerNext.addEventListener("click",function(){lerChapterIdx++;renderReader()});
+
 function renderWalletAndStats(){
   var vendasArr=Array.isArray(accountActivity.vendas)?accountActivity.vendas:[];
   var comprasArr=Array.isArray(accountActivity.compras)?accountActivity.compras:[];
   var totalBruto=vendasArr.reduce(function(acc,v){return acc+Number(v.valor_kz||0)},0);
-  var saldoLiquido=Math.round(totalBruto*0.9);
+  var saldoLiquido=getSaldoLiquido();
   var creditos=Number(accountActivity.creditos||0);
   var hojeUsados=Number(accountActivity.iaGeracoesHoje||0);
   var limiteDiario=Number(accountActivity.iaLimiteDiario||3);
@@ -798,6 +871,7 @@ function renderWalletAndStats(){
         var body=document.createElement("div");body.className="b";
         var tg=document.createElement("span");tg.className="tag ok";tg.textContent="Adquirido";
         var lnk=document.createElement("a");lnk.className="btn p sm";lnk.href="#ler";lnk.textContent="Abrir";
+        lnk.addEventListener("click",function(){openReader(item)});
         body.appendChild(tg);body.appendChild(lnk);art.appendChild(cov);art.appendChild(body);
         bib.appendChild(art);
       });
@@ -858,6 +932,7 @@ function applyRole(role){
   var slHint=document.getElementById("sl-role-hint");
   var regHint=document.getElementById("reg-role-hint");
   var regSub=document.getElementById("reg-sub");
+  var pBadge=document.getElementById("painel-role-badge");
   if(isBuyer){
     if(ht)ht.textContent="Aprende com cursos e e-books feitos para ti.";
     if(hs)hs.textContent="Acede a formações práticas e e-books em kwanzas, com pagamento rápido e acesso na tua conta.";
@@ -865,6 +940,7 @@ function applyRole(role){
     if(slHint)slHint.textContent="Comprador / Aluno: foco em cursos, loja e as tuas compras.";
     if(regHint)regHint.textContent="Comprador / Aluno: explora cursos, loja e acompanha as tuas compras.";
     if(regSub)regSub.textContent="Cria a tua conta de comprador ou aluno para aceder aos cursos, loja e compras.";
+    if(pBadge)pBadge.textContent="Perfil: Comprador / Aluno";
   }else{
     if(ht)ht.textContent="Transforma o que sabes num produto que vende.";
     if(hs)hs.textContent="Cria cursos em vídeo e e-books com ajuda da inteligência artificial e recebe em kwanzas, pelos métodos que os teus alunos já usam.";
@@ -872,6 +948,7 @@ function applyRole(role){
     if(slHint)slHint.textContent="Produtor: painel de produtos, vendas, IA e levantamentos por IBAN.";
     if(regHint)regHint.textContent="Produtor: cria produtos, acompanha vendas e levanta por IBAN.";
     if(regSub)regSub.textContent="Faz a tua inscrição como produtor para criar produtos, usar a IA e levantar por IBAN.";
+    if(pBadge)pBadge.textContent="Perfil: Produtor";
   }
 }
 [["role-creator","creator"],["sl-role-creator","creator"],["reg-role-creator","creator"],["role-buyer","buyer"],["sl-role-buyer","buyer"],["reg-role-buyer","buyer"]].forEach(function(pair){
@@ -901,8 +978,6 @@ document.addEventListener("click",function(e){
   }
 });
 
-var logged=!!ld("infoly_logged",0);
-
 function setAuth(on){
   logged=!!on;
   sv("infoly_logged",logged?1:0);
@@ -914,19 +989,38 @@ function setAuth(on){
   }
 }
 
+function hydrateAccountFields(em){
+  var acc=findLocalAccount(em||activeAccountEmail);
+  if(!acc)return;
+  var ce=document.getElementById("ce");if(ce&&!ce.value)ce.value=acc.email||"";
+  var cn=document.getElementById("cn");if(cn&&!cn.value&&acc.nome)cn.value=acc.nome;
+  var cp=document.getElementById("cp");if(cp&&!cp.value&&acc.telefone)cp.value=acc.telefone;
+  var ciban=document.getElementById("ciban");if(ciban&&!ciban.value&&acc.iban)ciban.value=acc.iban;
+  if(acc.role)applyRole(acc.role);
+}
+
 async function syncUserState(){
-if(!sb)return;
+if(logged&&activeAccountEmail)hydrateAccountFields(activeAccountEmail);
+if(!sb){setAuth(logged);return;}
 try{
 var res=await sb.auth.getUser();
 currentUser=res&&res.data?res.data.user:null;
 if(currentUser){
 setAuth(true);
+activeAccountEmail=currentUser.email||activeAccountEmail;
+sv("infoly_active_email",activeAccountEmail);
 var ce=document.getElementById("ce");if(ce&&!ce.value)ce.value=currentUser.email||"";
 var cn=document.getElementById("cn");if(cn&&!cn.value&&currentUser.user_metadata&&currentUser.user_metadata.nome)cn.value=currentUser.user_metadata.nome;
+if(currentUser.user_metadata&&currentUser.user_metadata.perfil){
+  applyRole(currentUser.user_metadata.perfil==="comprador"?"buyer":"creator");
+}
 await loadRemoteProdutos();
 await loadRemoteVendas();
-}else{
+}else if(!logged){
 setAuth(false);
+}else{
+setAuth(true);
+await loadRemoteProdutos();
 }
 }catch(e){
 setAuth(logged);
@@ -936,8 +1030,10 @@ setAuth(logged);
 function route(){
 var app=["painel","produtos","novo","vendas","carteira","biblioteca","conta","admin","verificacao","notificacoes","cursos","leads","convidar"];
 var h=location.hash.replace("#","");
-if(views.indexOf(h)<0&&app.indexOf(h)<0)h="inicio";
+if(views.indexOf(h)<0&&app.indexOf(h)<0)h=logged?"painel":"inicio";
+if(logged&&h==="inicio")h="painel";
 if(h==="perfil-slides")renderSlides();
+if(h==="ler")renderReader();
 var isApp=app.indexOf(h)>=0;
 var needsSession=isApp||h==="criar"||h==="obrigado"||h==="ler"||h==="aula"||h==="loja"||h==="produto"||h==="pagar";
 if(needsSession&&!logged){
@@ -954,9 +1050,20 @@ window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);
 
-["logout-top","logout-side"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",async function(e){e.preventDefault();if(sb){try{await sb.auth.signOut()}catch(err){}}currentUser=null;setAuth(false);if(location.hash==="#inicio")route();else location.hash="inicio"})});
+/* Logótipo principal Infoli leva para o painel quando já tem conta iniciada */
+document.querySelectorAll("a.logo").forEach(function(logo){
+  logo.addEventListener("click",function(e){
+    if(logged){
+      e.preventDefault();
+      if(location.hash==="#painel")route();
+      else location.hash="painel";
+    }
+  });
+});
 
-document.querySelectorAll("[data-go]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var id=a.getAttribute("data-go");if(location.hash!=="#inicio"&&location.hash!==""){location.hash="inicio"}
+["logout-top","logout-side"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",async function(e){e.preventDefault();if(sb){try{await sb.auth.signOut()}catch(err){}}currentUser=null;activeAccountEmail="";sv("infoly_active_email","");setAuth(false);if(location.hash==="#inicio")route();else location.hash="inicio"})});
+
+document.querySelectorAll("[data-go]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var id=a.getAttribute("data-go");if(logged){setAuth(false)}if(location.hash!=="#inicio"&&location.hash!==""){location.hash="inicio"}
 setTimeout(function(){var t=document.getElementById(id);if(t)t.scrollIntoView({behavior:"smooth"})},30)})});
 
 var ok=function(s){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)};
@@ -966,16 +1073,29 @@ var m=document.getElementById("le").value.trim(),p=document.getElementById("lp")
 if(!ok(m)){er.textContent="Escreve um e-mail válido.";return}
 if(!p){er.textContent="Escreve a tua palavra-passe.";return}
 er.textContent="";
+var sbOk=false;
 if(sb){
 var r=await sb.auth.signInWithPassword({email:m,password:p});
-if(r.error){er.textContent=r.error.message||"Erro ao entrar.";return}
+if(!r.error&&r.data&&r.data.user){
+sbOk=true;
 currentUser=r.data.user;
-if(currentUser){
-try{await sb.from("perfis").upsert({id:currentUser.id,email:currentUser.email,nome:(currentUser.user_metadata&&currentUser.user_metadata.nome)||m.split("@")[0]})}catch(err){}
+var metaNome=(currentUser.user_metadata&&currentUser.user_metadata.nome)||m.split("@")[0];
+var metaPerfil=(currentUser.user_metadata&&currentUser.user_metadata.perfil)||"produtor";
+upsertLocalAccount({nome:metaNome,email:m,password:p,perfil:metaPerfil,role:metaPerfil==="comprador"?"buyer":"creator"});
+try{await sb.from("perfis").upsert({id:currentUser.id,email:currentUser.email,nome:metaNome})}catch(err){}
 }
+}
+if(!sbOk){
+var acc=findLocalAccount(m);
+if(!acc){er.textContent="Não existe nenhuma conta registada com este e-mail. Cria conta primeiro.";return}
+if(acc.password!==p){er.textContent="Palavra-passe incorreta para esta conta.";return}
+}
+email=m;
+activeAccountEmail=m.toLowerCase().trim();
+sv("infoly_active_email",activeAccountEmail);
+hydrateAccountFields(activeAccountEmail);
 await loadRemoteProdutos();
 await loadRemoteVendas();
-}
 setAuth(true);location.hash="painel"});
 
 document.getElementById("f-reg").addEventListener("submit",async function(e){e.preventDefault();
@@ -983,9 +1103,15 @@ var n=document.getElementById("rn").value.trim(),m=document.getElementById("re")
 if(n.length<3){er.textContent="Escreve o teu nome completo.";return}
 if(!ok(m)){er.textContent="Escreve um e-mail válido.";return}
 if(p.length<8){er.textContent="A palavra-passe precisa de pelo menos 8 caracteres.";return}
+var existing=findLocalAccount(m);
+if(existing){er.textContent="Já existe uma conta registada com este e-mail. Clica em Entrar.";return}
 er.textContent="";email=m;
 var tipoPerfil=selectedRole==="buyer"?"comprador":"produtor";
-accountActivity={notifications:[],vendas:[],compras:[],creditos:0,iaGeracoesHoje:0,iaLimiteDiario:3};
+upsertLocalAccount({nome:n,email:m,password:p,perfil:tipoPerfil,role:selectedRole});
+activeAccountEmail=m.toLowerCase().trim();
+sv("infoly_active_email",activeAccountEmail);
+hydrateAccountFields(activeAccountEmail);
+accountActivity={notifications:[],vendas:[],compras:[],creditos:0,iaGeracoesHoje:0,iaLimiteDiario:3,totalLevantado:0};
 saveActivity();
 renderNotifications();
 renderWalletAndStats();
@@ -1064,27 +1190,44 @@ accountActivity.vendas.unshift({
   comprador_email:mail,
   valor_kz:valor,
   metodo_pagamento:m,
-  status:"pendente"
+  status:"pago"
 });
 if(tituloItem.indexOf("Créditos de IA:")===0){
   var matchCred=tituloItem.match(/(\d+)\s*crédito/);
   if(matchCred)accountActivity.creditos=Number(accountActivity.creditos||0)+Number(matchCred[1]);
 }else{
-  accountActivity.compras.unshift({titulo:tituloItem,preco:fmtKz(valor)});
+  var comprado={titulo:tituloItem,preco:fmtKz(valor)};
+  accountActivity.compras.unshift(comprado);
+  openReader(comprado);
 }
+lastOrderPaid=true;
 saveActivity();
 renderWalletAndStats();
 pushNotif("💳","Pedido registado: "+tituloItem,"Valor: "+fmtKz(valor));
 o.textContent=(m==="multicaixa_express"?"Pedido registado. Confirma o pagamento no Multicaixa Express do teu telemóvel.":m==="referencia"?"Referência gerada: entidade 00000, referência 000 000 000. Paga no ATM ou no Multicaixa Express.":"Escaneia o QR Code no Multicaixa Express.")+" Pedido gravado na Infoly."});
+
+var cPayLink=document.getElementById("confirm-pay-link");
+if(cPayLink)cPayLink.addEventListener("click",function(e){
+  if(!lastOrderPaid){
+    e.preventDefault();
+    var er=document.getElementById("e-pay");
+    if(er)er.textContent="Clica primeiro em Pagar para registar o pedido antes de confirmar.";
+  }
+});
 
 document.getElementById("f-levantamento").addEventListener("submit",function(e){
 e.preventDefault();
 var er=document.getElementById("e-lev"),msg=this.querySelector(".out-msg");
 var val=parseKz(document.getElementById("wv").value);
 var iban=document.getElementById("wi").value.trim();
+var disp=getSaldoLiquido();
 if(val<=0){er.textContent="Indica um valor válido em kwanzas para levantar por IBAN.";msg.textContent="";return}
+if(val>disp){er.textContent="Saldo insuficiente. O teu saldo disponível é "+fmtKz(disp)+".";msg.textContent="";return}
 if(iban.length<12){er.textContent="Escreve o IBAN completo para receber a transferência.";msg.textContent="";return}
 er.textContent="";
+accountActivity.totalLevantado=Number(accountActivity.totalLevantado||0)+val;
+saveActivity();
+renderWalletAndStats();
 pushNotif("🏦","Pedido de levantamento por IBAN: "+fmtKz(val),"Destino: "+iban);
 msg.textContent="Pedido de levantamento por transferência bancária (IBAN "+iban+") registado no valor de "+fmtKz(val)+".";
 });
@@ -1092,7 +1235,7 @@ msg.textContent="Pedido de levantamento por transferência bancária (IBAN "+iba
 var nav=document.getElementById("nav");document.getElementById("menu").addEventListener("click",function(){nav.classList.toggle("open")});nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open")})});
 
 var CATS=[["Marketing digital","📣"],["Negócios e empreendedorismo","💼"],["Finanças pessoais","💰"],["Tecnologia e IA","🤖"],["Design e fotografia","🎨"],["Educação e idiomas","🎓"],["Saúde e bem-estar","🧘"],["Culinária e estilo de vida","🍳"]];
-var P=[];
+var P=ld("infoly_local_produtos",[]);
 
 function showProduct(title){
 var x=P.filter(function(item){return item.t===title})[0]||P[0];
@@ -1119,8 +1262,28 @@ document.getElementById("lg-empty").textContent=L.length?"":"Nenhum produto publ
 function chips(){var c=document.getElementById("chips");c.innerHTML="";[["Todas",""]].concat(CATS).forEach(function(x,i){var k=i-1,b=el("button","chip"+(cat===k?" on":""),(x[1]?x[1]+" ":"")+x[0]);b.type="button";b.addEventListener("click",function(){cat=k;if(k>=0)addInt(k);chips();draw()});c.appendChild(b)})}
 document.getElementById("q").addEventListener("input",draw);
 var INT=ld("infoly_int",{}),ALR=ld("infoly_alr",[]),MY=ld("infoly_my",[]);
-function card(x,n){var a=el("article","card"),cv=el("div","cover c"+(n%3+1)),w=el("div"),b=el("div","b"),m=el("div","m");w.appendChild(el("span","big",x.i));w.appendChild(document.createTextNode(x.t));cv.appendChild(w);m.appendChild(el("span","tag",CATS[x.c][1]+" "+CATS[x.c][0]));m.appendChild(el("span","price",x.p));b.appendChild(m);var r=el("div","row");r.style.gap="6px";r.appendChild(el("span","tag",x.k));if(x.v)r.appendChild(el("span","ver","✓ Verificado"));if(x.d)r.appendChild(el("span","tag hl","Destaque"));b.appendChild(r);var l=el("a","btn s","Ver produto");l.href="#produto";l.setAttribute("data-prod",x.t);b.appendChild(l);a.appendChild(cv);a.appendChild(b);return a}
+function card(x,n){var a=el("article","card"),cv=el("div","cover c"+(n%3+1)),w=el("div"),b=el("div","b"),m=el("div","m");var cObj=CATS[x.c]||CATS[0];w.appendChild(el("span","big",x.i));w.appendChild(document.createTextNode(x.t));cv.appendChild(w);m.appendChild(el("span","tag",cObj[1]+" "+cObj[0]));m.appendChild(el("span","price",x.p));b.appendChild(m);var r=el("div","row");r.style.gap="6px";r.appendChild(el("span","tag",x.k));if(x.v)r.appendChild(el("span","ver","✓ Verificado"));if(x.d)r.appendChild(el("span","tag hl","Destaque"));b.appendChild(r);var l=el("a","btn s","Ver produto");l.href="#produto";l.setAttribute("data-prod",x.t);b.appendChild(l);a.appendChild(cv);a.appendChild(b);return a}
 chips();draw();
+
+function renderMeusProdutosLocal(){
+  var meuLista=document.getElementById("meus-produtos-lista");
+  if(!meuLista)return;
+  var localList=ld("infoly_local_produtos",[]);
+  if(!localList.length)return;
+  meuLista.innerHTML="";
+  localList.forEach(function(item){
+    var row=el("div","ch");
+    var ic=el("i","ic",item.i||"📘");
+    var main=el("div","ch-main");
+    main.appendChild(el("span","ch-title",item.t));
+    main.appendChild(el("span","ch-sub",item.k+" · "+item.p));
+    var acts=el("div","ch-actions");
+    acts.appendChild(el("span","tag ok","Ativo"));
+    row.appendChild(ic);row.appendChild(main);row.appendChild(acts);
+    meuLista.appendChild(row);
+  });
+}
+renderMeusProdutosLocal();
 
 async function loadRemoteProdutos(){
 if(!sb)return;
@@ -1145,8 +1308,10 @@ meuLista.appendChild(row);
 });
 }
 }
-P=[];
+var localSaved=ld("infoly_local_produtos",[]);
+P=localSaved.slice();
 var existentes={};
+P.forEach(function(item){existentes[item.t]=1});
 r.data.filter(function(item){return item.ativo!==false}).forEach(function(item){
 if(existentes[item.titulo])return;
 existentes[item.titulo]=1;
@@ -1191,19 +1356,40 @@ renderWalletAndStats();
 document.getElementById("f-novo-prod").addEventListener("submit",async function(e){e.preventDefault();
 var er=document.getElementById("e-novo-prod"),msg=this.querySelector(".out-msg");
 var tipo=document.getElementById("nt").value;
-var catTxt=document.getElementById("ng").value;
+var catIdx=Number(document.getElementById("ng").value)||0;
+var catObj=CATS[catIdx]||CATS[0];
 var titulo=document.getElementById("nn").value.trim();
 var desc=document.getElementById("nd").value.trim();
+var keys=document.getElementById("nk").value.trim();
 var preco=parseKz(document.getElementById("np").value);
 var url=document.getElementById("nurl").value.trim();
 if(!titulo){er.textContent="Escreve o título do produto.";return}
 er.textContent="";
+var novoItem={
+  id:"local_"+Date.now(),
+  t:titulo,
+  c:catIdx,
+  k:tipo==="ebook"?"E-book":"Curso em vídeo",
+  p:fmtKz(preco||0),
+  i:tipo==="ebook"?"📘":"🎬",
+  v:1,
+  d:0,
+  w:(keys||titulo).toLowerCase(),
+  desc:desc||(catObj[0]+" — "+titulo),
+  bullets:["Conteúdo direto ao ponto","Acesso após confirmação do pagamento"]
+};
+var localList=ld("infoly_local_produtos",[]);
+localList.unshift(novoItem);
+sv("infoly_local_produtos",localList);
+P.unshift(novoItem);
+draw();rec();
+renderMeusProdutosLocal();
 pushNotif("📦","Produto registado: "+titulo,fmtKz(preco||0));
 if(sb&&currentUser){
 var insR=await sb.from("produtos").insert({
 produtor_id:currentUser.id,
 titulo:titulo,
-descricao:desc||(catTxt+" — "+titulo),
+descricao:desc||(catObj[0]+" — "+titulo),
 tipo:tipo,
 preco_kz:preco||0,
 conteudo_url:url||null,
@@ -1213,38 +1399,32 @@ if(insR.error){er.textContent=insR.error.message||"Erro ao guardar produto.";ret
 await loadRemoteProdutos();
 msg.textContent="Produto guardado no Supabase e adicionado à Infoly!";
 }else{
-var meuLista=document.getElementById("meus-produtos-lista");
-if(meuLista){
-if(meuLista.querySelector(".note"))meuLista.innerHTML="";
-var row=el("div","ch");
-var ic=el("i","ic",tipo==="ebook"?"📘":"🎬");
-var main=el("div","ch-main");
-main.appendChild(el("span","ch-title",titulo));
-main.appendChild(el("span","ch-sub",(tipo==="ebook"?"E-book":"Curso em vídeo")+" · "+fmtKz(preco||0)));
-var acts=el("div","ch-actions");
-acts.appendChild(el("span","tag ok","Ativo"));
-row.appendChild(ic);row.appendChild(main);row.appendChild(acts);
-meuLista.appendChild(row);
-}
-msg.textContent="Produto registado no painel.";
+msg.textContent="Produto registado no painel e publicado na loja.";
 }
 });
 
 document.getElementById("f-conta").addEventListener("submit",async function(e){e.preventDefault();
 var msg=this.querySelector(".out-msg");
 var nome=document.getElementById("cn").value.trim();
+var mailField=document.getElementById("ce").value.trim();
 var tel=document.getElementById("cp").value.trim();
 var iban=document.getElementById("ciban").value.trim();
 var pass=document.getElementById("cw").value;
+var targetEmail=mailField||activeAccountEmail;
+if(targetEmail){
+  var upd={email:targetEmail,nome:nome||undefined,telefone:tel||undefined,iban:iban||undefined};
+  if(pass&&pass.length>=8)upd.password=pass;
+  upsertLocalAccount(upd);
+}
 if(iban){var wi=document.getElementById("wi");if(wi&&!wi.value)wi.value=iban}
 if(sb&&currentUser){
 try{
 await sb.from("perfis").upsert({id:currentUser.id,nome:nome||null,email:currentUser.email,telefone:tel||null});
 if(pass&&pass.length>=8)await sb.auth.updateUser({password:pass});
 msg.textContent="Alterações guardadas na tua conta.";
-}catch(err){msg.textContent="Erro ao guardar alterações.";}
+}catch(err){msg.textContent="Alterações guardadas localmente.";}
 }else{
-msg.textContent="Alterações guardadas.";
+msg.textContent="Alterações guardadas na tua conta.";
 }
 });
 
@@ -1306,13 +1486,13 @@ LD.forEach(function(l){var r=el("div","ch"),main=el("div","ch-main");main.append
 b.appendChild(el("p","note","Regra: as vendas de leads da Infoly têm de passar pelo checkout da Infoly. Tu ficas com 70% e a Infoly com 30%."))}
 aula();leads();window.addEventListener("hashchange",leads);
 
-function setItem(n,p){selectedProductPriceNum=parseKz(p);document.getElementById("pi-n").textContent=n;["pi-p","pi-t","pi-b"].forEach(function(i){document.getElementById(i).textContent=p})}
+function setItem(n,p){lastOrderPaid=false;selectedProductPriceNum=parseKz(p);document.getElementById("pi-n").textContent=n;["pi-p","pi-t","pi-b"].forEach(function(i){document.getElementById(i).textContent=p})}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#pagar"]');if(!a)return;selectedProductId=null;var pl=a.closest(".plan"),pk=a.closest(".pack");if(a.getAttribute("data-it")){var s=a.getAttribute("data-it").split("|");setItem(s[0],s[1])}else if(pl)setItem("Selo "+pl.querySelector("h3").textContent,pl.querySelector(".pr").firstChild.textContent.trim());else if(pk)setItem("Créditos de IA: "+pk.querySelector("b").textContent,pk.querySelector("span").textContent);else setItem("Produto Infoly","0 Kz")});
 
 document.getElementById("cpy").addEventListener("click",function(){var m=document.getElementById("cmsg");try{navigator.clipboard.writeText(document.getElementById("code").textContent).then(function(){m.textContent="Código copiado."},function(){m.textContent="Copia o código manualmente."})}catch(e){m.textContent="Copia o código manualmente."}});
 document.getElementById("cwa").href="https://wa.me/?text="+encodeURIComponent("Estou a aprender marketing digital na Infoly. Usa o meu código de convite: INFOLY-NOVO");
 
-function slug(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+function slug(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 function seo(){var t=document.getElementById("nn").value.trim(),d=document.getElementById("nd").value.trim();document.getElementById("seot").textContent=(t||"Título do teu produto")+" | Infoly";document.getElementById("seou").textContent="…/produto/"+(slug(t)||"titulo-do-teu-produto");document.getElementById("seod").textContent=d?d.slice(0,150):"A tua descrição aparece aqui."}
 ["nn","nd","nk"].forEach(function(i){document.getElementById(i).addEventListener("input",seo)});
 
@@ -1335,3 +1515,9 @@ document.querySelectorAll("form.demo").forEach(function(f){f.addEventListener("s
 </script>
 </body>
 </html>
+'''
+
+with open("index_2.html", "w", encoding="utf-8") as f:
+    f.write(html_code.strip() + "\n")
+
+print("Saved index_2.html successfully. Size:", len(html_code.strip()))
