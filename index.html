@@ -1,4 +1,4 @@
-html_code = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-AO">
 <head>
 <meta charset="utf-8">
@@ -221,6 +221,68 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 .role-btn.on{background:var(--brand);color:var(--brand-ink);border-color:#2563EB}
 .role-hint{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
 
+/* Gamificação: Infoly Awards, Feed ao Vivo, Ranking Público, Ligas e Placas */
+.awards-banner{
+  background:linear-gradient(135deg,#09162B 0%,#1E3A8A 100%);
+  color:#EFF6FF;
+  border:1px solid rgba(59,130,246,.35);
+  border-radius:16px;
+  padding:20px 22px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:18px
+}
+.awards-timer{display:flex;gap:8px;flex-wrap:wrap}
+.awards-unit{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:10px;
+  padding:8px 12px;
+  text-align:center;
+  min-width:60px
+}
+.awards-unit b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;line-height:1.1}
+.awards-unit span{font-size:11px;text-transform:uppercase;opacity:.85;letter-spacing:.04em}
+.live-ticker{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px
+}
+.pulse-dot{
+  width:10px;height:10px;border-radius:50%;background:#22C55E;display:inline-block;flex-shrink:0;
+  box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:igPulse 1.6s infinite
+}
+@keyframes igPulse{
+  0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}
+  70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}
+  100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}
+}
+.plaque-bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.plaque-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#1D4ED8,#F59E0B);transition:width .45s ease}
+.plaque-win{
+  margin-top:12px;padding:12px 14px;border-radius:12px;
+  background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4)
+}
+.rival-box{
+  margin-top:14px;padding:12px 14px;border-radius:12px;
+  background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35)
+}
+.ig-toast{
+  position:fixed;right:18px;bottom:74px;max-width:340px;
+  background:#09162B;color:#EFF6FF;border:1px solid #2563EB;border-left:4px solid #F59E0B;
+  border-radius:12px;padding:13px 15px;box-shadow:0 16px 34px -14px rgba(0,0,0,.8);
+  z-index:50;display:none
+}
+
 /* Formato exclusivo para telefone (<= 820px), mantendo desktop intacto acima de 820px */
 @media (max-width:900px){
   nav{display:none}.menu{display:inline-flex}
@@ -232,7 +294,7 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
   .logo{font-size:20px}
   .hdr-actions{gap:8px}
   .hdr-actions .btn{padding:8px 12px;font-size:13.5px}
-  #v-inicio .sec,
+  #v-inicio .sec:not(#sec-ranking),
   #v-inicio .mock,
   #v-inicio .pay,
   #v-inicio .wrap > .cta{display:none}
@@ -281,6 +343,7 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 <button class="menu" id="menu" type="button" aria-label="Abrir menu">☰</button>
 <nav id="nav">
   <a href="#inicio" data-go="como">Como funciona</a>
+  <a href="#inicio" data-go="sec-ranking">Ranking e Awards</a>
   <a href="#inicio" data-go="sec-produtos">Destaques</a>
   <a href="#inicio" data-go="ia">Criar com IA</a>
   <a href="#inicio" data-go="preco">Preços</a>
@@ -336,6 +399,54 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 </div>
 </div>
 </div>
+
+<!-- RANKING PÚBLICO + INFOLY AWARDS (18 DE DEZEMBRO DE 2028) -->
+<section class="sec" id="sec-ranking"><div class="wrap">
+<div class="awards-banner">
+  <div>
+    <span class="tag hl" style="margin-bottom:8px">🏆 Infoly Awards · 18 de Dezembro de 2028</span>
+    <h2 style="font-size:clamp(22px,3.2vw,30px);margin-bottom:6px">Gala Oficial dos Criadores Infoly</h2>
+    <p style="margin:0;opacity:.9;font-size:14.5px;max-width:52ch">Atinge a placa mínima de <strong>100.000 Kz</strong> em vendas antes do fim do contador para garantir qualificação e reconhecimento.</p>
+  </div>
+  <div class="awards-timer" aria-label="Contagem regressiva para o Infoly Awards">
+    <div class="awards-unit"><b id="aw-pub-d">00</b><span>Dias</span></div>
+    <div class="awards-unit"><b id="aw-pub-h">00</b><span>Horas</span></div>
+    <div class="awards-unit"><b id="aw-pub-m">00</b><span>Min</span></div>
+    <div class="awards-unit"><b id="aw-pub-s">00</b><span>Seg</span></div>
+  </div>
+</div>
+
+<div class="live-ticker" role="status" aria-live="polite">
+  <div style="display:flex;align-items:center;gap:10px;min-width:0">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    <span id="live-feed-pub" style="font-size:14px">A carregar vendas recentes na rede…</span>
+  </div>
+  <span class="tag ok">Ao vivo</span>
+</div>
+
+<div class="two">
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap">
+      <div>
+        <h3>Ranking Público de Vendas</h3>
+        <span class="ch-sub">Criadores em destaque e placas conquistadas</span>
+      </div>
+      <a class="btn p sm" href="#cadastro">Entrar no ranking</a>
+    </div>
+    <div id="public-ranking-box"></div>
+  </div>
+
+  <div class="box">
+    <h3>Como ganhar as Placas Infoly</h3>
+    <p class="note" style="margin:6px 0 14px">Cada marco de faturamento acumulado desbloqueia uma placa física oficial e sobe a tua liga.</p>
+    <div class="ch"><div class="ch-main"><span class="ch-title">🥉 Placa Bronze (Mínima)</span><span class="ch-sub">Ao atingir 100.000 Kz em vendas</span></div><div class="ch-actions"><span class="tag ok">100.000 Kz</span></div></div>
+    <div class="ch"><div class="ch-main"><span class="ch-title">🥈 Placa Prata</span><span class="ch-sub">Ao atingir 500.000 Kz em vendas</span></div><div class="ch-actions"><span class="tag">500.000 Kz</span></div></div>
+    <div class="ch"><div class="ch-main"><span class="ch-title">🥇 Placa Ouro</span><span class="ch-sub">Ao atingir 1.000.000 Kz em vendas</span></div><div class="ch-actions"><span class="tag">1.000.000 Kz</span></div></div>
+    <div class="ch"><div class="ch-main"><span class="ch-title">💎 Placa Diamante</span><span class="ch-sub">Ao atingir 5.000.000 Kz em vendas</span></div><div class="ch-actions"><span class="tag hl">5.000.000 Kz</span></div></div>
+    <a class="btn a" href="#cadastro" style="width:100%;margin-top:14px">Criar conta e começar a minha corrida</a>
+  </div>
+</div>
+</div></section>
 
 <section class="sec" id="como"><div class="wrap">
 <h2>Do zero à primeira venda</h2><p class="lead">Três passos, sem precisares de site próprio nem de conhecimentos técnicos.</p>
@@ -399,6 +510,19 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 </div>
 <form id="f-reg" novalidate>
 <label for="rn">Nome completo</label><input class="t" id="rn" autocomplete="name">
+<label for="rprov">Província (para a tua liga local)</label>
+<select class="t" id="rprov">
+  <option value="Luanda" selected>Luanda</option>
+  <option value="Benguela">Benguela</option>
+  <option value="Huambo">Huambo</option>
+  <option value="Huíla">Huíla</option>
+  <option value="Cabinda">Cabinda</option>
+  <option value="Cuanza Sul">Cuanza Sul</option>
+  <option value="Malanje">Malanje</option>
+  <option value="Uíge">Uíge</option>
+  <option value="Namibe">Namibe</option>
+  <option value="Outra">Outra província</option>
+</select>
 <label for="re">E-mail</label><input class="t" id="re" type="email" autocomplete="email" placeholder="nome@email.com">
 <label for="rp">Palavra-passe</label><input class="t" id="rp" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
 <p class="err" id="e-reg" role="alert"></p>
@@ -440,9 +564,9 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 <label for="ip">Para quem é?</label><input class="t" id="ip" placeholder="Ex.: pequenos comerciantes de Luanda">
 <label for="ic">Número de capítulos</label><select class="t" id="ic"><option>4</option><option selected>6</option><option>8</option></select>
 <label for="ix">Tom do texto</label><select class="t" id="ix"><option>Simples e direto</option><option>Profissional</option><option>Descontraído</option></select>
-<p class="err" id="e-ia" role="alert"></p><button class="btn p" type="submit">Gerar estrutura</button>
-<p class="note">Custo: 300 Kz por e-book, descontado do teu saldo.</p><p class="note" id="ia-saldo-info">Saldo: <span id="ia-creditos-txt">0 créditos</span>. Hoje: <span id="ia-hoje-txt">0 de 0 gerações usadas</span>. A IA só funciona para criar e-books.</p></form>
-<div class="box"><h3>Estrutura sugerida</h3><p class="s" id="ia-empty" style="color:var(--muted)">Preenche o formulário para ver a estrutura aqui.</p><div id="ia-list"></div></div></div></div></div>
+<p class="err" id="e-ia" role="alert"></p><button class="btn p" id="btn-ia-submit" type="submit">Gerar estrutura</button>
+<p class="note">Custo: 1 crédito (300 Kz) por e-book, descontado do teu saldo.</p><p class="note" id="ia-saldo-info">Saldo: <span id="ia-creditos-txt">0 créditos</span>. Hoje: <span id="ia-hoje-txt">0 de 0 gerações usadas</span>. A IA só funciona para criar e-books.</p></form>
+<div class="box"><h3>Estrutura sugerida</h3><p class="s" id="ia-empty" style="color:var(--muted)">Preenche o formulário para ver a estrutura aqui.</p><div id="ia-list" style="white-space:pre-wrap;line-height:1.6"></div></div></div></div></div>
 
 <div class="view" id="v-pagar"><div class="wrap page"><h1>Finalizar compra</h1><p class="lead">Regista o teu pedido e avança para o pagamento em kwanzas.</p>
 <div class="two"><div class="box"><h3>Escolhe como pagar</h3>
@@ -506,7 +630,83 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 </aside>
 <div class="app-main">
 <section class="pane" id="p-painel"><h1>Visão geral</h1><p class="lead">Acompanha o teu resumo na Infoly. <span class="tag hl" id="painel-role-badge">Perfil: Produtor</span></p><p><button class="btn s sm" type="button" id="obopen">Ver apresentação da Infoly</button></p>
+
+<!-- CONTADOR REGRESSIVO INFOLY AWARDS DENTRO DA PLATAFORMA (18 DEZEMBRO 2028) -->
+<div class="awards-banner" style="padding:16px 18px;margin-bottom:16px">
+  <div>
+    <span class="tag hl" style="margin-bottom:6px">🏆 Infoly Awards · 18 Dezembro 2028</span>
+    <h3 style="font-size:18px;margin-bottom:2px">Contagem regressiva para a premiação</h3>
+    <span style="font-size:13px;opacity:.9">Alcança os 100.000 Kz para conquistar a tua primeira placa oficial.</span>
+  </div>
+  <div class="awards-timer">
+    <div class="awards-unit"><b id="aw-app-d">00</b><span>Dias</span></div>
+    <div class="awards-unit"><b id="aw-app-h">00</b><span>Horas</span></div>
+    <div class="awards-unit"><b id="aw-app-m">00</b><span>Min</span></div>
+    <div class="awards-unit"><b id="aw-app-s">00</b><span>Seg</span></div>
+  </div>
+</div>
+
+<!-- FEED AO VIVO NA PLATAFORMA -->
+<div class="live-ticker" style="margin-bottom:16px" role="status" aria-live="polite">
+  <div style="display:flex;align-items:center;gap:10px;min-width:0">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    <span id="live-feed-app" style="font-size:13.5px">A carregar atividade da comunidade…</span>
+  </div>
+  <span class="tag ok">Tempo real</span>
+</div>
+
 <div class="stats"><div class="stat"><small>Vendas do mês</small><b id="st-vendas">0 Kz</b></div><div class="stat"><small>Pedidos</small><b id="st-pedidos">0</b></div><div class="stat"><small>Saldo disponível</small><b id="st-saldo">0 Kz</b></div><div class="stat"><small>Créditos de IA</small><b id="st-creditos">0</b></div></div>
+
+<!-- CORRIDA PELA PLACA (MÍNIMA 100.000 KZ) + LIGA LOCAL + META DIÁRIA -->
+<div class="two" style="margin-bottom:20px">
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <h3>Corrida pela Placa Infoly</h3>
+      <span class="tag hl" id="app-league-badge">Liga Estreantes</span>
+    </div>
+    <p class="note" id="plaque-current-txt" style="margin:8px 0 4px">Faturamento acumulado: <strong>0 Kz</strong></p>
+    <div class="plaque-bar"><i id="plaque-bar-fill"></i></div>
+    <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)">
+      <span id="plaque-missing-txt">Faltam 100.000 Kz para a Placa Bronze (100.000 Kz)</span>
+      <strong id="plaque-pct-txt">0%</strong>
+    </div>
+
+    <div class="plaque-win" id="plaque-unlocked-card" hidden>
+      <strong style="display:block;margin-bottom:4px">🎉 Parabéns! Desbloqueaste a Placa de 100.000 Kz!</strong>
+      <span class="ch-sub" style="display:block;margin-bottom:10px">Já atingiste o faturamento mínimo e podes solicitar o levantamento da tua placa oficial.</span>
+      <button class="btn p sm" type="button" id="btn-claim-plaque">Solicitar levantamento da placa</button>
+      <p class="note" id="plaque-claim-msg" style="margin:8px 0 0"></p>
+    </div>
+
+    <div class="rival-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+        <strong style="font-size:13.5px">⚔️ Competição na tua liga por província</strong>
+        <select id="app-prov-select" style="border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 8px;font-size:12.5px">
+          <option value="Luanda">Luanda</option>
+          <option value="Benguela">Benguela</option>
+          <option value="Huambo">Huambo</option>
+          <option value="Huíla">Huíla</option>
+          <option value="Cabinda">Cabinda</option>
+          <option value="Cuanza Sul">Cuanza Sul</option>
+          <option value="Malanje">Malanje</option>
+          <option value="Uíge">Uíge</option>
+          <option value="Namibe">Namibe</option>
+        </select>
+      </div>
+      <p id="app-rival-text" style="margin:0;font-size:13.5px;line-height:1.45"></p>
+    </div>
+  </div>
+
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+      <h3>Ranking da Tua Liga</h3>
+      <span class="tag ok" id="daily-goal-badge">Meta diária: 0/2 vendas</span>
+    </div>
+    <p class="note" id="daily-goal-desc" style="margin:0 0 10px">Faz 2 vendas hoje para subir na liga e ganhar <strong>+1 crédito de IA grátis</strong>.</p>
+    <div id="app-league-ranking"></div>
+  </div>
+</div>
+
 <div class="two">
 <div class="box"><h3>Primeiros passos</h3>
 <div class="ch"><div class="ch-main"><span class="ch-title">Conta criada e ativa</span></div><div class="ch-actions"><span class="tag ok" id="step-email-tag">Ativo</span></div></div>
@@ -591,6 +791,19 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
   <label for="cn">Nome completo</label><input class="t" id="cn">
   <label for="ce">E-mail</label><input class="t" id="ce" type="email">
   <label for="cp">Telemóvel</label><input class="t" id="cp" inputmode="numeric">
+  <label for="cprov">Província</label>
+  <select class="t" id="cprov">
+    <option value="Luanda">Luanda</option>
+    <option value="Benguela">Benguela</option>
+    <option value="Huambo">Huambo</option>
+    <option value="Huíla">Huíla</option>
+    <option value="Cabinda">Cabinda</option>
+    <option value="Cuanza Sul">Cuanza Sul</option>
+    <option value="Malanje">Malanje</option>
+    <option value="Uíge">Uíge</option>
+    <option value="Namibe">Namibe</option>
+    <option value="Outra">Outra província</option>
+  </select>
   <label for="ciban">IBAN para transferências</label><input class="t" id="ciban" placeholder="AO06 ...">
   <label for="cw">Nova palavra-passe</label><input class="t" id="cw" type="password" autocomplete="new-password">
   <button class="btn p" type="submit">Guardar alterações</button>
@@ -632,8 +845,13 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 </div></div></div>
 </main>
 
+<div class="ig-toast" id="ig-toast" role="status" aria-live="polite">
+  <strong id="ig-toast-title" style="display:block;margin-bottom:4px;font-size:14px">Infoly</strong>
+  <span id="ig-toast-msg" style="font-size:13px;opacity:.92"></span>
+</div>
+
 <footer><div class="wrap"><div class="fg"><div><a class="logo" href="#inicio"><i></i>Infoly</a><p>Plataforma angolana para vender e aprender com cursos e e-books em kwanzas.</p></div>
-<div><h4>Plataforma</h4><a href="#inicio" data-go="como">Como funciona</a><a href="#inicio" data-go="sec-produtos">Destaques</a><a href="#inicio" data-go="ia">Criar com IA</a><a href="#cadastro">Fazer inscrição</a></div>
+<div><h4>Plataforma</h4><a href="#inicio" data-go="como">Como funciona</a><a href="#inicio" data-go="sec-ranking">Ranking e Awards</a><a href="#inicio" data-go="sec-produtos">Destaques</a><a href="#inicio" data-go="ia">Criar com IA</a><a href="#cadastro">Fazer inscrição</a></div>
 <div><h4>Ajuda e legal</h4><a href="#ajuda">Perguntas frequentes</a><a href="#termos">Termos de uso</a><a href="#privacidade">Política de privacidade</a><a href="#reembolso">Política de reembolsos</a></div>
 <div><h4>Contacto</h4><span><a href="mailto:infoly79@gmail.com">infoly79@gmail.com</a></span><span><a href="https://wa.me/244943299977" target="_blank" rel="noopener">WhatsApp: 943 299 977</a></span><span>Angola</span></div></div>
 <div class="fb"><span>© 2026 Infoly</span><span>Levantamentos por IBAN · Pagamentos em kwanzas</span></div></div></footer>
@@ -674,13 +892,34 @@ function findLocalAccount(em){
 }
 
 /* Estado dinâmico da conta: começa a zero e atualiza conforme o movimento */
-var accountActivity=ld("infoly_activity",{notifications:[],vendas:[],compras:[],creditos:0,iaGeracoesHoje:0,iaLimiteDiario:3});
+var accountActivity=ld("infoly_activity",{
+  notifications:[],
+  vendas:[],
+  compras:[],
+  creditos:0,
+  iaGeracoesHoje:0,
+  iaLimiteDiario:3,
+  totalLevantado:0,
+  placaNotificada100k:false,
+  metaDiariaPremiadaHoje:""
+});
 function saveActivity(){sv("infoly_activity",accountActivity)}
 function pushNotif(icon,title,sub){
   if(!Array.isArray(accountActivity.notifications))accountActivity.notifications=[];
   accountActivity.notifications.unshift({icon:icon||"🔔",title:title,sub:sub||"Agora",unread:true});
   saveActivity();
   renderNotifications();
+}
+function showToast(title,msg){
+  var box=document.getElementById("ig-toast");
+  var tEl=document.getElementById("ig-toast-title");
+  var mEl=document.getElementById("ig-toast-msg");
+  if(!box||!tEl||!mEl)return;
+  tEl.textContent=title;
+  mEl.textContent=msg;
+  box.style.display="block";
+  clearTimeout(window.__igToastTimer);
+  window.__igToastTimer=setTimeout(function(){box.style.display="none"},7000);
 }
 function renderNotifications(){
   var list=Array.isArray(accountActivity.notifications)?accountActivity.notifications:[];
@@ -742,6 +981,194 @@ function getSaldoLiquido(){
   var levantado=Number(accountActivity.totalLevantado||0);
   return Math.max(0,Math.round(totalBruto*0.9)-levantado);
 }
+
+/* =========================================================
+   INFOLY AWARDS (18 DE DEZEMBRO DE 2028), FEED AO VIVO,
+   RANKING PÚBLICO, LIGAS POR PROVÍNCIA E PLACAS (100.000 KZ+)
+   ========================================================= */
+var AWARDS_TARGET_MS=new Date("2028-12-18T20:00:00+01:00").getTime();
+function tickAwardsCountdown(){
+  var diff=Math.max(0,AWARDS_TARGET_MS-Date.now());
+  var d=Math.floor(diff/(1000*60*60*24));
+  var h=Math.floor((diff/(1000*60*60))%24);
+  var m=Math.floor((diff/(1000*60))%60);
+  var s=Math.floor((diff/1000)%60);
+  [["aw-pub-d","aw-app-d",d],["aw-pub-h","aw-app-h",h],["aw-pub-m","aw-app-m",m],["aw-pub-s","aw-app-s",s]].forEach(function(item){
+    var val=String(item[2]).padStart(2,"0");
+    var e1=document.getElementById(item[0]);if(e1)e1.textContent=val;
+    var e2=document.getElementById(item[1]);if(e2)e2.textContent=val;
+  });
+}
+setInterval(tickAwardsCountdown,1000);
+tickAwardsCountdown();
+
+var LIVE_FEED_ITEMS=[
+  {autor:"Isaac Calisto",acao:"acabou de vender o e-book Guia de Tráfego Pago por",valor:"2.000 Kz"},
+  {autor:"Cláudia Sebastião",acao:"fez uma venda da videoaula Funil de Vendas no WhatsApp por",valor:"10.000 Kz"},
+  {autor:"Mateus Domingos",acao:"acabou de fazer uma venda de",valor:"35.000 Kz"},
+  {autor:"Nádia Fernandes",acao:"fez a sua primeira venda: e-book Finanças Pessoais em Angola por",valor:"3.500 Kz"},
+  {autor:"Helder Tchissola",acao:"vendeu a videoaula Excel Prático para Negócios por",valor:"15.000 Kz"},
+  {autor:"Tatiana Manuel",acao:"acabou de vender o e-book Receitas Rápidas por",valor:"2.000 Kz"}
+];
+var liveFeedIndex=0;
+function rotateLiveFeed(){
+  var item=LIVE_FEED_ITEMS[liveFeedIndex%LIVE_FEED_ITEMS.length];
+  liveFeedIndex++;
+  ["live-feed-pub","live-feed-app"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(!el)return;
+    el.innerHTML="";
+    var b1=document.createElement("strong");b1.textContent=item.autor+" ";
+    var txt=document.createTextNode(item.acao+" ");
+    var b2=document.createElement("strong");b2.textContent=item.valor;
+    el.appendChild(b1);el.appendChild(txt);el.appendChild(b2);
+  });
+}
+rotateLiveFeed();
+setInterval(rotateLiveFeed,6000);
+
+var COMMUNITY_CREATORS=[
+  {nome:"Cláudia Sebastião",provincia:"Luanda",faturadoKz:420000,produto:"Videoaula Funil no WhatsApp"},
+  {nome:"Isaac Calisto",provincia:"Luanda",faturadoKz:185000,produto:"E-book Tráfego Pago"},
+  {nome:"Mateus Domingos",provincia:"Benguela",faturadoKz:92000,produto:"Mentoria Express"},
+  {nome:"Nádia Fernandes",provincia:"Luanda",faturadoKz:48000,produto:"E-book Finanças Pessoais"},
+  {nome:"Helder Tchissola",provincia:"Huambo",faturadoKz:31000,produto:"Videoaula Excel Prático"},
+  {nome:"Tatiana Manuel",provincia:"Huíla",faturadoKz:18000,produto:"E-book Receitas Rápidas"}
+];
+
+function getPlaqueLabel(kz){
+  if(kz>=5000000)return"💎 Placa Diamante (5M Kz)";
+  if(kz>=1000000)return"🥇 Placa Ouro (1M Kz)";
+  if(kz>=500000)return"🥈 Placa Prata (500K Kz)";
+  if(kz>=100000)return"🥉 Placa Bronze (100K Kz)";
+  return"A caminho dos 100.000 Kz";
+}
+
+function renderPublicRanking(){
+  var box=document.getElementById("public-ranking-box");
+  if(!box)return;
+  box.innerHTML="";
+  var sorted=COMMUNITY_CREATORS.slice().sort(function(a,b){return b.faturadoKz-a.faturadoKz});
+  sorted.forEach(function(c,idx){
+    var row=document.createElement("div");row.className="ch";
+    var main=document.createElement("div");main.className="ch-main";
+    var t=document.createElement("span");t.className="ch-title";t.textContent="#"+(idx+1)+" "+c.nome;
+    var s=document.createElement("span");s.className="ch-sub";s.textContent=c.provincia+" · "+c.produto;
+    main.appendChild(t);main.appendChild(s);
+    var acts=document.createElement("div");acts.className="ch-actions";acts.style.flexDirection="column";acts.style.alignItems="flex-end";acts.style.gap="4px";
+    var val=document.createElement("strong");val.style.fontSize="14px";val.textContent=fmtKz(c.faturadoKz);
+    var tg=document.createElement("span");tg.className="tag"+(c.faturadoKz>=100000?" ok":"");tg.textContent=getPlaqueLabel(c.faturadoKz);
+    acts.appendChild(val);acts.appendChild(tg);
+    row.appendChild(main);row.appendChild(acts);
+    box.appendChild(row);
+  });
+}
+renderPublicRanking();
+
+var PLAQUE_MILESTONES=[100000,500000,1000000,5000000];
+function renderGamificationPanel(){
+  var vendasArr=Array.isArray(accountActivity.vendas)?accountActivity.vendas:[];
+  var totalBruto=vendasArr.reduce(function(acc,v){return acc+Number(v.valor_kz||0)},0);
+  var isElite=totalBruto>=100000;
+  var nextGoal=PLAQUE_MILESTONES.filter(function(m){return totalBruto<m})[0]||5000000;
+  var missing=Math.max(0,nextGoal-totalBruto);
+  var pct=Math.min(100,Math.round((totalBruto/nextGoal)*100));
+
+  var badge=document.getElementById("app-league-badge");
+  if(badge)badge.textContent=isElite?"🏆 Liga Elite (Placas)":"🌱 Liga Estreantes (até 100K Kz)";
+
+  var curTxt=document.getElementById("plaque-current-txt");
+  if(curTxt)curTxt.innerHTML="Faturamento acumulado: <strong>"+fmtKz(totalBruto)+"</strong>";
+
+  var fill=document.getElementById("plaque-bar-fill");
+  if(fill)fill.style.width=pct+"%";
+
+  var pctTxt=document.getElementById("plaque-pct-txt");
+  if(pctTxt)pctTxt.textContent=pct+"%";
+
+  var missTxt=document.getElementById("plaque-missing-txt");
+  if(missTxt){
+    missTxt.textContent=missing>0
+      ?"Faltam "+fmtKz(missing)+" para a placa de "+fmtKz(nextGoal)
+      :"Meta máxima atingida!";
+  }
+
+  var unlockedCard=document.getElementById("plaque-unlocked-card");
+  if(unlockedCard){
+    unlockedCard.hidden=totalBruto<100000;
+    if(totalBruto>=100000&&!accountActivity.placaNotificada100k){
+      accountActivity.placaNotificada100k=true;
+      saveActivity();
+      pushNotif("🏆","Placa de 100.000 Kz desbloqueada!","Já podes solicitar o levantamento da tua placa Infoly.");
+      showToast("🏆 Placa Desbloqueada!","Parabéns! Atingiste 100.000 Kz e já podes levantar a tua placa oficial Infoly.");
+    }
+  }
+
+  var hojeStr=new Date().toISOString().slice(0,10);
+  var vendasHoje=vendasArr.filter(function(v){
+    return !v.data_iso||String(v.data_iso).slice(0,10)===hojeStr;
+  }).length;
+  var goalBadge=document.getElementById("daily-goal-badge");
+  if(goalBadge)goalBadge.textContent="Meta diária: "+Math.min(vendasHoje,2)+"/2 vendas";
+  var goalDesc=document.getElementById("daily-goal-desc");
+  if(goalDesc){
+    goalDesc.innerHTML=vendasHoje>=2
+      ?"<strong>Meta diária concluída!</strong> Já ganhaste o bónus de +1 crédito IA hoje."
+      :"Faz "+(2-vendasHoje)+" venda(s) hoje para subir na liga e ganhar <strong>+1 crédito de IA grátis</strong>.";
+  }
+
+  var provSel=document.getElementById("app-prov-select");
+  var acc=findLocalAccount(activeAccountEmail);
+  var userProv=(provSel&&provSel.value)||(acc&&acc.provincia)||"Luanda";
+  var userName=(acc&&acc.nome)||"Tu";
+
+  var leagueList=COMMUNITY_CREATORS.filter(function(c){
+    return isElite?(c.faturadoKz>=100000):(c.faturadoKz<100000);
+  }).map(function(c){return Object.assign({},c)});
+  leagueList.push({nome:userName+" (Tu)",provincia:userProv,faturadoKz:totalBruto,produto:"A tua conta",isMe:true});
+  leagueList.sort(function(a,b){return b.faturadoKz-a.faturadoKz});
+
+  var rankBox=document.getElementById("app-league-ranking");
+  if(rankBox){
+    rankBox.innerHTML="";
+    leagueList.slice(0,5).forEach(function(c,idx){
+      var row=document.createElement("div");row.className="ch";
+      var main=document.createElement("div");main.className="ch-main";
+      var t=document.createElement("span");t.className="ch-title";t.textContent="#"+(idx+1)+" "+c.nome;
+      var s=document.createElement("span");s.className="ch-sub";s.textContent=c.provincia;
+      main.appendChild(t);main.appendChild(s);
+      var acts=document.createElement("div");acts.className="ch-actions";
+      var tg=document.createElement("span");tg.className="tag"+(c.isMe?" hl":"");tg.textContent=fmtKz(c.faturadoKz);
+      acts.appendChild(tg);
+      row.appendChild(main);row.appendChild(acts);
+      rankBox.appendChild(row);
+    });
+  }
+
+  var rivalText=document.getElementById("app-rival-text");
+  if(rivalText){
+    var aboveMe=leagueList.filter(function(c){return !c.isMe&&c.faturadoKz>totalBruto}).sort(function(a,b){return a.faturadoKz-b.faturadoKz});
+    var localAbove=aboveMe.filter(function(c){return c.provincia===userProv});
+    var targetRival=localAbove[0]||aboveMe[0];
+    if(targetRival){
+      var diffKz=(targetRival.faturadoKz-totalBruto)+1000;
+      rivalText.innerHTML="<strong>"+targetRival.nome+"</strong> ("+targetRival.provincia+") está logo à tua frente com <strong>"+fmtKz(targetRival.faturadoKz)+"</strong>. Faz mais <strong>"+fmtKz(diffKz)+"</strong> em vendas para ultrapassá-lo no ranking e ganhar bónus em créditos!";
+    }else{
+      rivalText.innerHTML="Estás na liderança da tua liga em <strong>"+userProv+"</strong>! Faz vendas diárias para manter o 1.º lugar rumo ao Infoly Awards.";
+    }
+  }
+}
+
+var appProvSel=document.getElementById("app-prov-select");
+if(appProvSel)appProvSel.addEventListener("change",renderGamificationPanel);
+
+var btnClaimPlaque=document.getElementById("btn-claim-plaque");
+if(btnClaimPlaque)btnClaimPlaque.addEventListener("click",function(){
+  var msg=document.getElementById("plaque-claim-msg");
+  if(msg)msg.textContent="Pedido de levantamento da Placa de 100.000 Kz registado! A equipa Infoly vai validar o teu faturamento e contactar-te.";
+  pushNotif("🏆","Solicitação de Placa de 100.000 Kz enviada","Em validação pela equipa Infoly");
+  showToast("Pedido Enviado","A tua solicitação da placa de 100.000 Kz foi registada com sucesso.");
+});
 
 var lerChapterIdx=0;
 var lerCurrentItem=null;
@@ -877,6 +1304,7 @@ function renderWalletAndStats(){
       });
     }
   }
+  renderGamificationPanel();
 }
 
 /* Escolha de perfil: criador (produtor) vs aluno/comprador */
@@ -996,7 +1424,12 @@ function hydrateAccountFields(em){
   var cn=document.getElementById("cn");if(cn&&!cn.value&&acc.nome)cn.value=acc.nome;
   var cp=document.getElementById("cp");if(cp&&!cp.value&&acc.telefone)cp.value=acc.telefone;
   var ciban=document.getElementById("ciban");if(ciban&&!ciban.value&&acc.iban)ciban.value=acc.iban;
+  if(acc.provincia){
+    var cprov=document.getElementById("cprov");if(cprov)cprov.value=acc.provincia;
+    var aprov=document.getElementById("app-prov-select");if(aprov)aprov.value=acc.provincia;
+  }
   if(acc.role)applyRole(acc.role);
+  renderGamificationPanel();
 }
 
 async function syncUserState(){
@@ -1050,7 +1483,7 @@ window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);
 
-/* Logótipo principal Infoli leva para o painel quando já tem conta iniciada */
+/* Logótipo principal Infoly leva para o painel quando já tem conta iniciada */
 document.querySelectorAll("a.logo").forEach(function(logo){
   logo.addEventListener("click",function(e){
     if(logged){
@@ -1100,6 +1533,7 @@ setAuth(true);location.hash="painel"});
 
 document.getElementById("f-reg").addEventListener("submit",async function(e){e.preventDefault();
 var n=document.getElementById("rn").value.trim(),m=document.getElementById("re").value.trim(),p=document.getElementById("rp").value,er=document.getElementById("e-reg");
+var prov=(document.getElementById("rprov")&&document.getElementById("rprov").value)||"Luanda";
 if(n.length<3){er.textContent="Escreve o teu nome completo.";return}
 if(!ok(m)){er.textContent="Escreve um e-mail válido.";return}
 if(p.length<8){er.textContent="A palavra-passe precisa de pelo menos 8 caracteres.";return}
@@ -1107,22 +1541,23 @@ var existing=findLocalAccount(m);
 if(existing){er.textContent="Já existe uma conta registada com este e-mail. Clica em Entrar.";return}
 er.textContent="";email=m;
 var tipoPerfil=selectedRole==="buyer"?"comprador":"produtor";
-upsertLocalAccount({nome:n,email:m,password:p,perfil:tipoPerfil,role:selectedRole});
+upsertLocalAccount({nome:n,email:m,password:p,perfil:tipoPerfil,role:selectedRole,provincia:prov});
 activeAccountEmail=m.toLowerCase().trim();
 sv("infoly_active_email",activeAccountEmail);
 hydrateAccountFields(activeAccountEmail);
-accountActivity={notifications:[],vendas:[],compras:[],creditos:0,iaGeracoesHoje:0,iaLimiteDiario:3,totalLevantado:0};
+accountActivity={notifications:[],vendas:[],compras:[],creditos:0,iaGeracoesHoje:0,iaLimiteDiario:3,totalLevantado:0,placaNotificada100k:false,metaDiariaPremiadaHoje:""};
 saveActivity();
 renderNotifications();
 renderWalletAndStats();
 if(sb){
-var r=await sb.auth.signUp({email:m,password:p,options:{data:{nome:n,perfil:tipoPerfil}}});
+var r=await sb.auth.signUp({email:m,password:p,options:{data:{nome:n,perfil:tipoPerfil,provincia:prov}}});
 if(r.error){er.textContent=r.error.message||"Erro ao criar conta.";return}
 if(r.data&&r.data.user){
 currentUser=r.data.user;
 try{await sb.from("perfis").upsert({id:r.data.user.id,nome:n,email:m,tipo:tipoPerfil})}catch(err){}
 }
 }
+pushNotif("🎯","Objetivo diário ativo!","Faz 2 vendas hoje para subir na tua liga e ganhar +1 crédito IA.");
 setAuth(true);location.hash="painel"});
 
 document.getElementById("f-rec").addEventListener("submit",async function(e){e.preventDefault();
@@ -1131,8 +1566,10 @@ if(!ok(m)){msg.textContent="Escreve um e-mail válido.";return}
 if(sb){try{await sb.auth.resetPasswordForEmail(m)}catch(err){}}
 msg.textContent="Se o e-mail existir, enviámos um link para criares nova palavra-passe."});
 
-document.getElementById("f-ia").addEventListener("submit",function(e){e.preventDefault();
-var t=document.getElementById("it").value.trim(),p=document.getElementById("ip").value.trim(),n=+document.getElementById("ic").value,er=document.getElementById("e-ia");
+/* LIGAÇÃO DO FORMULÁRIO #f-ia À EDGE FUNCTION gerar-ebook NO SUPABASE */
+document.getElementById("f-ia").addEventListener("submit",async function(e){e.preventDefault();
+var t=document.getElementById("it").value.trim(),p=document.getElementById("ip").value.trim(),n=+document.getElementById("ic").value,tom=document.getElementById("ix").value,er=document.getElementById("e-ia");
+var btnIa=document.getElementById("btn-ia-submit");
 if(t.length<4){er.textContent="Escreve o tema do e-book.";return}
 var credAtual=Number(accountActivity.creditos||0);
 var hojeUsados=Number(accountActivity.iaGeracoesHoje||0);
@@ -1140,24 +1577,52 @@ var limiteDiario=Number(accountActivity.iaLimiteDiario||3);
 if(credAtual<=0){er.textContent="Não tens créditos de IA disponíveis. Compra créditos na secção Carteira e créditos.";return}
 if(hojeUsados>=limiteDiario){er.textContent="Atingiste o limite diário de gerações com IA.";return}
 er.textContent="";
+if(btnIa){btnIa.disabled=true;btnIa.textContent="A gerar com IA…"}
+var L=document.getElementById("ia-list");
+var emp=document.getElementById("ia-empty");
+if(emp)emp.textContent="A gerar estrutura com a IA da Infoly…";
+L.innerHTML="";
+
+var textoGerado="";
+try{
+  if(sb&&sb.functions){
+    var fnRes=await sb.functions.invoke("gerar-ebook",{
+      body:{tema:t,publico:p||"iniciantes",capitulos:n,tom:tom}
+    });
+    if(fnRes&&!fnRes.error&&fnRes.data&&(fnRes.data.content||fnRes.data.text)){
+      textoGerado=fnRes.data.content||fnRes.data.text;
+    }else if(fnRes&&fnRes.error){
+      throw fnRes.error;
+    }
+  }
+}catch(err){
+  console.warn("Fallback local ativado para IA:",err);
+}
+
 accountActivity.creditos=credAtual-1;
 accountActivity.iaGeracoesHoje=hojeUsados+1;
 saveActivity();
 renderWalletAndStats();
-pushNotif("✨","Estrutura de e-book gerada: "+t,"Hoje");
-var base=["Introdução: porque "+t+" importa","Os erros mais comuns","Primeiros passos","Como aplicar na prática","Exemplos reais em Angola","Ferramentas úteis","Como medir resultados","Plano de ação para os próximos 30 dias"];
-var L=document.getElementById("ia-list");L.innerHTML="";
-for(var i=0;i<n;i++){
-  var d=document.createElement("div");d.className="ch";
-  var main=document.createElement("div");main.className="ch-main";
-  var b=document.createElement("span");b.className="ch-title";b.textContent=(i+1)+". "+base[i];
-  main.appendChild(b);
-  var acts=document.createElement("div");acts.className="ch-actions";
-  var s=document.createElement("span");s.className="tag";s.textContent="Rascunho";
-  acts.appendChild(s);
-  d.appendChild(main);d.appendChild(acts);L.appendChild(d);
+pushNotif("✨","E-book gerado com IA: "+t,"Hoje");
+
+if(textoGerado){
+  L.textContent=textoGerado;
+}else{
+  var base=["Introdução: porque "+t+" importa","Os erros mais comuns","Primeiros passos","Como aplicar na prática","Exemplos reais em Angola","Ferramentas úteis","Como medir resultados","Plano de ação para os próximos 30 dias"];
+  for(var i=0;i<n;i++){
+    var d=document.createElement("div");d.className="ch";
+    var main=document.createElement("div");main.className="ch-main";
+    var b=document.createElement("span");b.className="ch-title";b.textContent=(i+1)+". "+base[i];
+    main.appendChild(b);
+    var acts=document.createElement("div");acts.className="ch-actions";
+    var s=document.createElement("span");s.className="tag";s.textContent="Rascunho";
+    acts.appendChild(s);
+    d.appendChild(main);d.appendChild(acts);L.appendChild(d);
+  }
 }
-document.getElementById("ia-empty").textContent="Estrutura gerada"+(p?" para "+p:"")+". Edita e publica no teu painel."});
+if(emp)emp.textContent="Conteúdo gerado"+(p?" para "+p:"")+". Revê, edita e publica no teu painel.";
+if(btnIa){btnIa.disabled=false;btnIa.textContent="Gerar estrutura"}
+});
 
 function cur(){return document.querySelector('input[name="pm"]:checked').value}
 document.getElementsByName("pm").forEach(function(r){r.addEventListener("change",function(){document.getElementById("ph").style.display=cur()==="multicaixa_express"?"block":"none";document.getElementById("pay-out").textContent="";document.getElementById("e-pay").textContent=""})});
@@ -1184,13 +1649,15 @@ status:"pendente"
 await loadRemoteVendas();
 }catch(err){}
 }
+var hojeIso=new Date().toISOString();
 accountActivity.vendas.unshift({
   produto_titulo:tituloItem,
   comprador_nome:nome,
   comprador_email:mail,
   valor_kz:valor,
   metodo_pagamento:m,
-  status:"pago"
+  status:"pago",
+  data_iso:hojeIso
 });
 if(tituloItem.indexOf("Créditos de IA:")===0){
   var matchCred=tituloItem.match(/(\d+)\s*crédito/);
@@ -1199,6 +1666,14 @@ if(tituloItem.indexOf("Créditos de IA:")===0){
   var comprado={titulo:tituloItem,preco:fmtKz(valor)};
   accountActivity.compras.unshift(comprado);
   openReader(comprado);
+}
+var hojeStr=hojeIso.slice(0,10);
+var vendasHojeCount=accountActivity.vendas.filter(function(v){return String(v.data_iso||"").slice(0,10)===hojeStr}).length;
+if(vendasHojeCount>=2&&accountActivity.metaDiariaPremiadaHoje!==hojeStr){
+  accountActivity.metaDiariaPremiadaHoje=hojeStr;
+  accountActivity.creditos=Number(accountActivity.creditos||0)+1;
+  pushNotif("🔥","Meta diária concluída! +1 Crédito IA","Fizeste 2 vendas hoje e subiste na tua liga.");
+  showToast("🔥 Bónus Desbloqueado!","Completaste o objetivo diário de 2 vendas e ganhaste +1 crédito de IA!");
 }
 lastOrderPaid=true;
 saveActivity();
@@ -1345,7 +1820,8 @@ accountActivity.vendas=r.data.map(function(v){
     comprador_email:v.comprador_email,
     valor_kz:v.valor_kz,
     metodo_pagamento:v.metodo_pagamento,
-    status:v.status
+    status:v.status,
+    data_iso:v.criado_em
   };
 });
 saveActivity();
@@ -1408,14 +1884,17 @@ var msg=this.querySelector(".out-msg");
 var nome=document.getElementById("cn").value.trim();
 var mailField=document.getElementById("ce").value.trim();
 var tel=document.getElementById("cp").value.trim();
+var prov=(document.getElementById("cprov")&&document.getElementById("cprov").value)||"Luanda";
 var iban=document.getElementById("ciban").value.trim();
 var pass=document.getElementById("cw").value;
 var targetEmail=mailField||activeAccountEmail;
 if(targetEmail){
-  var upd={email:targetEmail,nome:nome||undefined,telefone:tel||undefined,iban:iban||undefined};
+  var upd={email:targetEmail,nome:nome||undefined,telefone:tel||undefined,provincia:prov,iban:iban||undefined};
   if(pass&&pass.length>=8)upd.password=pass;
   upsertLocalAccount(upd);
 }
+var aprov=document.getElementById("app-prov-select");if(aprov)aprov.value=prov;
+renderGamificationPanel();
 if(iban){var wi=document.getElementById("wi");if(wi&&!wi.value)wi.value=iban}
 if(sb&&currentUser){
 try{
@@ -1515,9 +1994,3 @@ document.querySelectorAll("form.demo").forEach(function(f){f.addEventListener("s
 </script>
 </body>
 </html>
-'''
-
-with open("index_2.html", "w", encoding="utf-8") as f:
-    f.write(html_code.strip() + "\n")
-
-print("Saved index_2.html successfully. Size:", len(html_code.strip()))
