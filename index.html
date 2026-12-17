@@ -513,7 +513,7 @@ input.t:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(
 <label for="ic">Número de capítulos</label><select class="t" id="ic"><option>4</option><option selected>6</option><option>8</option></select>
 <label for="ix">Tom do texto</label><select class="t" id="ix"><option>Simples e direto</option><option>Profissional</option><option>Descontraído</option></select>
 <p class="err" id="e-ia" role="alert"></p><button class="btn p" id="btn-ia-submit" type="submit">Gerar estrutura</button>
-<p class="note num">Custo: 1 crédito (300 Kz) por e-book, descontado do teu saldo.</p><p class="note num" id="ia-saldo-info">Saldo: <span id="ia-creditos-txt">0 créditos</span>. Hoje: <span id="ia-hoje-txt">0 de 3 gerações usadas</span>. A IA só funciona para criar e-books.</p></form>
+<p class="note num">Custo: 1 crédito (300 Kz) por e-book, descontado do teu saldo.</p><p class="note num" id="ia-saldo-info">Saldo: <span id="ia-creditos-txt">3 créditos</span>. Hoje: <span id="ia-hoje-txt">0 de 3 gerações usadas</span>. A IA só funciona para criar e-books.</p></form>
 <div class="box"><h3>Estrutura sugerida</h3><p class="s" id="ia-empty" style="color:var(--muted)">Preenche o formulário para ver a estrutura aqui.</p><div id="ia-list" style="white-space:pre-wrap;line-height:1.6"></div></div></div></div></div>
 
 <div class="view" id="v-pagar"><div class="wrap page"><h1>Finalizar compra</h1><p class="lead">Regista o teu pedido e avança para o pagamento em kwanzas.</p>
@@ -601,7 +601,7 @@ input.t:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(
   <span class="tag ok">Tempo real</span>
 </div>
 
-<div class="stats"><div class="stat"><small>Vendas confirmadas</small><b id="st-vendas">0 Kz</b></div><div class="stat"><small>Pedidos</small><b id="st-pedidos">0</b></div><div class="stat"><small>Saldo disponível</small><b id="st-saldo">0 Kz</b></div><div class="stat"><small>Créditos de IA</small><b id="st-creditos">0</b></div></div>
+<div class="stats"><div class="stat"><small>Vendas confirmadas</small><b id="st-vendas">0 Kz</b></div><div class="stat"><small>Pedidos</small><b id="st-pedidos">0</b></div><div class="stat"><small>Saldo disponível</small><b id="st-saldo">0 Kz</b></div><div class="stat"><small>Créditos de IA</small><b id="st-creditos">3</b></div></div>
 
 <div class="two" style="margin-bottom:20px">
   <div class="box">
@@ -609,7 +609,7 @@ input.t:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(
       <h3>Progresso até à tua primeira placa</h3>
       <span class="tag hl num" id="plaque-pct-txt">0%</span>
     </div>
-    <p class="note num" id="plaque-current-txt" style="margin:8px 0 4px">Vendas acumuladas: <strong>0 Kz</strong></p>
+    <p class="note num" id="plaque-current-txt" style="margin:8px 0 4px">Vendas acumuladas: <strong class="num">0 Kz</strong></p>
     <div class="plaque-bar"><i id="plaque-bar-fill"></i></div>
     <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)">
       <span class="num" id="plaque-missing-txt">Faltam 100.000 Kz para a tua primeira placa (100.000 Kz)</span>
@@ -694,7 +694,7 @@ input.t:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(
 <div class="box" id="vendas-lista"><p class="note" style="margin:0">Ainda não existem vendas confirmadas na tua conta.</p></div></section>
 
 <section class="pane" id="p-carteira"><h1>Carteira e créditos</h1><p class="lead">Levanta o teu saldo por transferência bancária (IBAN) e gere os créditos de IA.</p>
-<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><small>Disponível</small><b id="wal-disp">0 Kz</b></div><div class="stat"><small>A liberar</small><b id="wal-lib">0 Kz</b></div><div class="stat"><small>Créditos de IA</small><b id="wal-cred">0</b></div></div>
+<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><small>Disponível</small><b id="wal-disp">0 Kz</b></div><div class="stat"><small>A liberar</small><b id="wal-lib">0 Kz</b></div><div class="stat"><small>Créditos de IA</small><b id="wal-cred">3</b></div></div>
 <div class="two">
 <form class="box" id="f-levantamento">
   <h3>Levantamento por transferência (IBAN)</h3>
@@ -844,7 +844,7 @@ var defaultActivity={
   notifications:[],
   vendas:[],
   compras:[],
-  creditos:0,
+  creditos:3,
   iaGeracoesHoje:0,
   iaLimiteDiario:3,
   totalLevantado:0,
@@ -1098,7 +1098,7 @@ function renderWalletAndStats(){
     var comprasArr=Array.isArray(accountActivity.compras)?accountActivity.compras:[];
     var totalBruto=confirmed.reduce(function(acc,v){return acc+Number((v&&v.valor_kz)||0)},0);
     var saldoLiquido=getSaldoLiquido();
-    var creditos=Number(accountActivity.creditos||0);
+    var creditos=Number(accountActivity.creditos!==undefined?accountActivity.creditos:3);
     var hojeUsados=Number(accountActivity.iaGeracoesHoje||0);
     var limiteDiario=Number(accountActivity.iaLimiteDiario||3);
 
@@ -1470,7 +1470,7 @@ upsertLocalAccount({nome:n,email:m,password:p,perfil:tipoPerfil,role:selectedRol
 activeAccountEmail=m;
 sv("infoly_active_email",activeAccountEmail);
 hydrateAccountFields(activeAccountEmail);
-accountActivity=Object.assign({},defaultActivity,{notifications:[],vendas:[],compras:[]});
+accountActivity=Object.assign({},defaultActivity,{notifications:[],vendas:[],compras:[],creditos:3});
 saveActivity();
 renderNotifications();
 renderWalletAndStats();
@@ -1540,7 +1540,6 @@ if(btnIa){btnIa.disabled=false;btnIa.textContent="Gerar estrutura"}
 function cur(){var el=document.querySelector('input[name="pm"]:checked');return el?el.value:"multicaixa_express"}
 document.getElementsByName("pm").forEach(function(r){r.addEventListener("change",function(){document.getElementById("ph").style.display=cur()==="multicaixa_express"?"block":"none";document.getElementById("pay-out").textContent="";document.getElementById("e-pay").textContent=""})});
 
-/* Pagamento: nao credita saldo falso na conta do criador nem dispara notificacao falsa de venda sem confirmacao */
 document.getElementById("pay").addEventListener("click",async function(){var m=cur(),er=document.getElementById("e-pay"),o=document.getElementById("pay-out");
 var tel=document.getElementById("pn").value.trim();
 var nome=document.getElementById("cnome").value.trim()||(currentUser&&currentUser.user_metadata&&currentUser.user_metadata.nome)||"Cliente Infoly";
@@ -1630,321 +1629,3 @@ function showProduct(title){
     var tg=document.getElementById("pd-tags");tg.innerHTML="";String(x.w||"").split(",").forEach(function(w){var t=w.trim();if(t){var s=document.createElement("span");s.className="tag";s.textContent=t;tg.appendChild(s)}});
   }catch(e){}
 }
-document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest('a[href="#produto"]'):null;if(!a)return;var pt=a.getAttribute("data-prod");if(pt)showProduct(pt)});
-
-var cat=-1;
-function hay(x){
-  if(!x)return"";
-  var cObj=CATS[Number(x.c)];
-  var cName=(cObj&&cObj[0])||"";
-  return ((x.t||"")+" "+(x.w||"")+" "+cName).toLowerCase();
-}
-function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined&&txt!==null)e.textContent=txt;return e}
-function draw(){
-  try{
-    var qEl=document.getElementById("q");
-    var q=qEl?qEl.value.toLowerCase().trim():"";
-    var g=document.getElementById("lg");
-    if(!g)return;
-    g.innerHTML="";
-    var list=Array.isArray(P)?P:[];
-    var L=list.filter(function(x){return x&&(cat<0||Number(x.c)===cat)&&hay(x).indexOf(q)>=0}).sort(function(a,b){return(Number(b.d||0)*2+Number(b.v||0))-(Number(a.d||0)*2+Number(a.v||0))});
-    L.forEach(function(x,n){g.appendChild(card(x,n))});
-    var emp=document.getElementById("lg-empty");
-    if(emp)emp.textContent=L.length?"":"Nenhum produto publicado ainda na loja.";
-  }catch(e){}
-}
-function chips(){var c=document.getElementById("chips");if(!c)return;c.innerHTML="";[["Todas",""]].concat(CATS).forEach(function(x,i){var k=i-1,b=el("button","chip"+(cat===k?" on":""),(x[1]?x[1]+" · ":"")+x[0]);b.type="button";b.addEventListener("click",function(){cat=k;if(k>=0)addInt(k);chips();draw()});c.appendChild(b)})}
-var qInput=document.getElementById("q");if(qInput)qInput.addEventListener("input",draw);
-var INT=ld("infoly_int",{}),ALR=ld("infoly_alr",[]),MY=ld("infoly_my",[]);
-if(!INT||typeof INT!=="object")INT={};
-if(!Array.isArray(ALR))ALR=[];
-if(!Array.isArray(MY))MY=[];
-
-function card(x,n){var a=el("article","card"),cv=el("div","cover c"+(n%3+1)),w=el("div"),b=el("div","b"),m=el("div","m");var cObj=CATS[Number(x.c)]||CATS[0];w.appendChild(el("span","big",x.i||"EBK"));w.appendChild(document.createTextNode(x.t||"Produto"));cv.appendChild(w);m.appendChild(el("span","tag",cObj[1]+" · "+cObj[0]));m.appendChild(el("span","price",x.p||"0 Kz"));b.appendChild(m);var r=el("div","row");r.style.gap="6px";r.appendChild(el("span","tag",x.k||"Produto"));if(x.v)r.appendChild(el("span","ver","✓ Verificado"));if(x.d)r.appendChild(el("span","tag hl","Destaque"));b.appendChild(r);var l=el("a","btn s","Ver produto");l.href="#produto";l.setAttribute("data-prod",x.t||"");b.appendChild(l);a.appendChild(cv);a.appendChild(b);return a}
-chips();draw();
-
-function renderMeusProdutosLocal(){
-  try{
-    var meuLista=document.getElementById("meus-produtos-lista");
-    if(!meuLista)return;
-    var localList=ld("infoly_local_produtos",[]);
-    if(!Array.isArray(localList)||!localList.length)return;
-    meuLista.innerHTML="";
-    localList.forEach(function(item){
-      if(!item)return;
-      var row=el("div","ch");
-      var ic=el("i","ic",item.i||"EBK");
-      var main=el("div","ch-main");
-      main.appendChild(el("span","ch-title",item.t||"Produto"));
-      main.appendChild(el("span","ch-sub num",(item.k||"Produto")+" · "+(item.p||"0 Kz")));
-      var acts=el("div","ch-actions");
-      acts.appendChild(el("span","tag ok","Ativo"));
-      row.appendChild(ic);row.appendChild(main);row.appendChild(acts);
-      meuLista.appendChild(row);
-    });
-  }catch(e){}
-}
-renderMeusProdutosLocal();
-
-async function loadRemoteProdutos(){
-  if(!sb)return;
-  try{
-    var r=await sb.from("produtos").select("*").order("criado_em",{ascending:false});
-    if(r.error||!Array.isArray(r.data))return;
-    var meuLista=document.getElementById("meus-produtos-lista");
-    if(meuLista&&currentUser){
-      var meus=r.data.filter(function(item){return item&&item.produtor_id===currentUser.id});
-      if(meus.length){
-        meuLista.innerHTML="";
-        meus.forEach(function(item){
-          var row=el("div","ch");
-          var ic=el("i","ic",item.tipo==="ebook"?"EBK":"VID");
-          var main=el("div","ch-main");
-          main.appendChild(el("span","ch-title",item.titulo||"Produto"));
-          main.appendChild(el("span","ch-sub num",(item.tipo==="ebook"?"E-book":"Curso em vídeo")+" · "+fmtKz(item.preco_kz)));
-          var acts=el("div","ch-actions");
-          acts.appendChild(el("span","tag ok",item.ativo!==false?"Ativo":"Inativo"));
-          row.appendChild(ic);row.appendChild(main);row.appendChild(acts);
-          meuLista.appendChild(row);
-        });
-      }
-    }
-    var localSaved=ld("infoly_local_produtos",[]);
-    P=Array.isArray(localSaved)?localSaved.slice():[];
-    var existentes={};
-    P.forEach(function(item){if(item&&item.t)existentes[item.t]=1});
-    r.data.filter(function(item){return item&&item.ativo!==false}).forEach(function(item){
-      if(!item.titulo||existentes[item.titulo])return;
-      existentes[item.titulo]=1;
-      P.push({
-        id:item.id,
-        t:item.titulo,
-        c:0,
-        k:item.tipo==="ebook"?"E-book":"Curso em vídeo",
-        p:fmtKz(item.preco_kz),
-        i:item.tipo==="ebook"?"EBK":"VID",
-        v:1,
-        d:0,
-        w:String(item.titulo).toLowerCase(),
-        desc:item.descricao||"Produto publicado na Infoly.",
-        bullets:["Conteúdo direto ao ponto","Acesso após confirmação do pagamento"]
-      });
-    });
-    draw();rec();
-  }catch(e){}
-}
-
-async function loadRemoteVendas(){
-  if(!sb||!currentUser)return;
-  try{
-    var r=await sb.from("vendas").select("*").eq("status","pago").order("criado_em",{ascending:false}).limit(10);
-    if(r.error||!Array.isArray(r.data)||!r.data.length)return;
-    var confirmedRemote=r.data.map(function(v){
-      return {
-        produto_titulo:v.produto_titulo||v.comprador_nome||v.comprador_email||"Pedido",
-        comprador_nome:v.comprador_nome,
-        comprador_email:v.comprador_email,
-        valor_kz:v.valor_kz,
-        metodo_pagamento:v.metodo_pagamento,
-        status:v.status,
-        data_iso:v.criado_em
-      };
-    });
-    var pendingLocal=(accountActivity.vendas||[]).filter(function(v){return v&&v.status!=="pago"});
-    accountActivity.vendas=confirmedRemote.concat(pendingLocal);
-    saveActivity();
-    renderWalletAndStats();
-  }catch(e){}
-}
-
-document.getElementById("f-novo-prod").addEventListener("submit",async function(e){e.preventDefault();
-var er=document.getElementById("e-novo-prod"),msg=this.querySelector(".out-msg");
-var tipo=document.getElementById("nt").value;
-var catIdx=Number(document.getElementById("ng").value)||0;
-var catObj=CATS[catIdx]||CATS[0];
-var titulo=document.getElementById("nn").value.trim();
-var desc=document.getElementById("nd").value.trim();
-var keys=document.getElementById("nk").value.trim();
-var preco=parseKz(document.getElementById("np").value);
-var url=document.getElementById("nurl").value.trim();
-if(!titulo){er.textContent="Escreve o título do produto.";return}
-er.textContent="";
-var novoItem={
-  id:"local_"+Date.now(),
-  t:titulo,
-  c:catIdx,
-  k:tipo==="ebook"?"E-book":"Curso em vídeo",
-  p:fmtKz(preco||0),
-  i:tipo==="ebook"?"EBK":"VID",
-  v:1,
-  d:0,
-  w:(keys||titulo).toLowerCase(),
-  desc:desc||(catObj[0]+" — "+titulo),
-  bullets:["Conteúdo direto ao ponto","Acesso após confirmação do pagamento"]
-};
-var localList=ld("infoly_local_produtos",[]);
-if(!Array.isArray(localList))localList=[];
-localList.unshift(novoItem);
-sv("infoly_local_produtos",localList);
-P.unshift(novoItem);
-draw();rec();
-renderMeusProdutosLocal();
-pushNotif("PRD","Produto registado: "+titulo,fmtKz(preco||0));
-if(sb&&currentUser){
-try{
-var insR=await sb.from("produtos").insert({
-produtor_id:currentUser.id,
-titulo:titulo,
-descricao:desc||(catObj[0]+" — "+titulo),
-tipo:tipo,
-preco_kz:preco||0,
-conteudo_url:url||null,
-ativo:true
-});
-if(insR.error){er.textContent=insR.error.message||"Erro ao guardar produto.";return}
-await loadRemoteProdutos();
-msg.textContent="Produto guardado no Supabase e adicionado à Infoly!";
-}catch(err){
-msg.textContent="Produto registado no painel e publicado na loja.";
-}
-}else{
-msg.textContent="Produto registado no painel e publicado na loja.";
-}
-});
-
-document.getElementById("f-conta").addEventListener("submit",async function(e){e.preventDefault();
-var msg=this.querySelector(".out-msg");
-var nome=document.getElementById("cn").value.trim();
-var mailField=normEmail(document.getElementById("ce").value);
-var tel=document.getElementById("cp").value.trim();
-var prov=(document.getElementById("cprov")&&document.getElementById("cprov").value)||"Luanda";
-var iban=document.getElementById("ciban").value.trim();
-var pass=document.getElementById("cw").value;
-var targetEmail=mailField||activeAccountEmail;
-if(targetEmail){
-  var upd={email:targetEmail,nome:nome||undefined,telefone:tel||undefined,provincia:prov,iban:iban||undefined};
-  if(pass&&pass.length>=8)upd.password=pass;
-  upsertLocalAccount(upd);
-}
-renderPlaquesProgress();
-if(iban){var wi=document.getElementById("wi");if(wi&&!wi.value)wi.value=iban}
-if(sb&&currentUser){
-try{
-await sb.from("perfis").upsert({id:currentUser.id,nome:nome||null,email:currentUser.email,telefone:tel||null});
-if(pass&&pass.length>=8)await sb.auth.updateUser({password:pass});
-msg.textContent="Alterações guardadas na tua conta.";
-}catch(err){msg.textContent="Alterações guardadas localmente.";}
-}else{
-msg.textContent="Alterações guardadas na tua conta.";
-}
-});
-
-function rec(){
-  try{
-    var g=document.getElementById("rg");
-    var recBox=document.getElementById("rec");
-    if(!g||!recBox)return;
-    var top=Object.keys(INT).sort(function(a,b){return Number(INT[b]||0)-Number(INT[a]||0)}).slice(0,2).map(Number);
-    var ks=MY.concat(top.filter(function(k){return MY.indexOf(k)<0}));
-    g.innerHTML="";
-    var L=(Array.isArray(P)?P:[]).filter(function(x){return x&&ks.indexOf(Number(x.c))>=0}).sort(function(a,b){return(Number(b.v||0)*2+Number(b.d||0))-(Number(a.v||0)*2+Number(a.d||0))}).slice(0,3);
-    recBox.hidden=!L.length;
-    L.forEach(function(x,n){g.appendChild(card(x,n))});
-  }catch(e){}
-}
-function addInt(c){INT[c]=(Number(INT[c]||0))+1;sv("infoly_int",INT);rec()}
-function renderMy(){var c=document.getElementById("myint");if(!c)return;c.innerHTML="";CATS.forEach(function(x,i){var on=MY.indexOf(i)>=0,b=el("button","chip"+(on?" on":""),x[1]+" · "+x[0]);b.type="button";b.addEventListener("click",function(){if(on)MY.splice(MY.indexOf(i),1);else MY.push(i);sv("infoly_my",MY);renderMy();rec()});c.appendChild(b)})}
-function renderAlr(){var d=document.getElementById("alr");if(!d)return;d.textContent=ALR.length?"Alertas ativos: "+ALR.join(", "):"Ainda não tens alertas. Pesquisa na loja e cria um."}
-var qi=document.getElementById("q"),al=document.getElementById("al");
-if(qi&&al){
-  qi.addEventListener("input",function(){var q=qi.value.trim();al.innerHTML="";al.hidden=q.length<3;if(q.length>=3){var b=el("button","btn s sm","Avisar-me de novidades sobre “"+q+"”");b.type="button";b.addEventListener("click",function(){if(ALR.indexOf(q)<0){ALR.push(q);sv("infoly_alr",ALR)}al.textContent="Alerta criado para “"+q+"”.";renderAlr()});al.appendChild(b)}});
-  qi.addEventListener("change",function(){var q=qi.value.toLowerCase().trim();if(q.length<3)return;var f=(Array.isArray(P)?P:[]).filter(function(x){return hay(x).indexOf(q)>=0})[0];if(f)addInt(f.c)});
-}
-rec();renderMy();renderAlr();
-
-var IC={painel:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',produtos:'<path d="M16.5 9.4 7.5 4.21"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',novo:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/>',criar:'<path d="m12 3 1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9Z"/><path d="M19 3v4M17 5h4"/>',vendas:'<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',carteira:'<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><path d="M16 14h.01"/>',verificacao:'<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.78 4.77 4 4 0 0 1-6.74 0 4 4 0 0 1-4.77-4.78 4 4 0 0 1 0-6.74Z"/><path d="m9 12 2 2 4-4"/>',notificacoes:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',biblioteca:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',conta:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',admin:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',cursos:'<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>',leads:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',convidar:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',inicio:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>'};
-document.querySelectorAll(".side a").forEach(function(a){var d=IC[a.getAttribute("href").slice(1)];if(d)a.insertAdjacentHTML("afterbegin",'<svg class="si" viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>')});
-var side=document.querySelector(".side"),LK={};side.querySelectorAll("a").forEach(function(a){LK[a.getAttribute("href").slice(1)]=a});
-[["Aprender",["painel","cursos","biblioteca","convidar"]],["Vender",["produtos","novo","criar","vendas","leads","carteira","verificacao"]],["Conta",["notificacoes","conta","admin","inicio"]]].forEach(function(g){side.appendChild(el("small","gl",g[0]));g[1].forEach(function(k){if(LK[k])side.appendChild(LK[k])})});
-IC.mais='<path d="M4 6h16M4 12h16M4 18h16"/>';
-document.querySelectorAll("#tabs a,#more").forEach(function(a){var k=a.id==="more"?"mais":a.getAttribute("href").slice(1);if(IC[k])a.insertAdjacentHTML("afterbegin",'<svg class="si" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>')});
-function tabs(){document.body.classList.remove("more");document.querySelectorAll("#tabs a").forEach(function(a){a.classList.toggle("act",a.getAttribute("href")===location.hash)})}
-document.getElementById("more").addEventListener("click",function(){document.body.classList.toggle("more")});
-window.addEventListener("hashchange",tabs);tabs();
-renderNotifications();
-renderWalletAndStats();
-route();
-syncUserState();
-
-var OB=[["01","Aprende marketing digital a sério","5 cursos curtos, cada um numa área do marketing. Escolhes por onde começar."],["02","Aprendes a fazer","Em cada aula tens um projeto e só avanças quando o fizeres. No fim do curso, tens um projeto real feito por ti."],["03","Depois, vendes com a nossa ajuda","Quem conclui um curso oficial pode receber contactos de pessoas interessadas. Tu vendes e a Infoly fica com 30% das vendas desses contactos. A venda não é garantida: depende de ti."]],oi=0,ob=document.getElementById("ob");
-function obShow(){document.getElementById("obi").textContent=OB[oi][0];document.getElementById("obt").textContent=OB[oi][1];document.getElementById("obp").textContent=OB[oi][2];document.querySelectorAll("#obd i").forEach(function(d,i){d.classList.toggle("on",i===oi)});document.getElementById("obn").textContent=oi<2?"Seguinte":"Começar"}
-function obOpen(){oi=0;obShow();ob.hidden=false}
-function obClose(){ob.hidden=true;sv("infoly_seen",1)}
-document.getElementById("obn").addEventListener("click",function(){if(oi<2){oi++;obShow()}else obClose()});
-document.getElementById("obskip").addEventListener("click",obClose);
-document.getElementById("obopen").addEventListener("click",obOpen);
-var tx=0;ob.addEventListener("touchstart",function(e){if(e.touches&&e.touches[0])tx=e.touches[0].clientX});ob.addEventListener("touchend",function(e){if(!e.changedTouches||!e.changedTouches[0])return;var d=e.changedTouches[0].clientX-tx;if(d<-50&&oi<2){oi++;obShow()}else if(d>50&&oi>0){oi--;obShow()}});
-function chkOb(){if(document.body.classList.contains("in")&&!ld("infoly_seen",0))obOpen()}
-window.addEventListener("hashchange",chkOb);chkOb();
-
-var CO=[["Fundamentos do marketing digital","MKT","9.000 Kz",6,"Oferta, público e primeira estratégia"],["Conteúdo e redes sociais","SOC","9.000 Kz",8,"Criar conteúdo que atrai clientes"],["Tráfego pago (anúncios)","TRF","12.000 Kz",10,"Anúncios que trazem clientes"],["Vendas no WhatsApp","WPP","9.000 Kz",6,"Atender e fechar vendas"],["Métricas, e-mail e remarketing","MET","12.000 Kz",8,"Medir resultados e voltar a vender"]];
-var cl=document.getElementById("cl");if(cl){CO.forEach(function(c,i){var a=el("article","card"),cv=el("div","cover c"+(i%3+1)),w=el("div"),b=el("div","b");w.appendChild(el("span","big",c[1]));w.appendChild(document.createTextNode((i+1)+". "+c[0]));cv.appendChild(w);b.appendChild(el("span","",c[4]));var r=el("div","row");r.style.gap="6px";r.appendChild(el("span","tag num",c[3]+" aulas e projetos"));r.appendChild(el("span","tag hl","Dá acesso a leads"));b.appendChild(r);b.appendChild(el("span","price",c[2]));var l=el("a","btn p","Comprar");l.href="#pagar";l.setAttribute("data-it",c[0]+"|"+c[2]);b.appendChild(l);if(i===2){var o=el("a","btn s","Abrir aulas");o.href="#aula";b.appendChild(o)}a.appendChild(cv);a.appendChild(b);cl.appendChild(a)})}
-
-var LS=[["Como funcionam os anúncios","Escolhe um produto ou serviço para vender e escreve quem é o teu cliente ideal (idade, onde vive, o que quer)."],["Conta de anúncios e pixel","Cria a tua página e a conta de anúncios, e cola aqui o link da página."],["O primeiro anúncio","Escreve o texto do teu anúncio e descreve a imagem ou vídeo que vais usar."],["Público e orçamento","Define o público do anúncio e o orçamento diário que vais testar."],["Medir resultados","Escreve um mini-relatório: o que funcionou, o que não funcionou e o que vais mudar."]];
-var PR=Number(ld("infoly_pr",0))||0,cu=Math.min(PR,4);
-function aula(){
-  var L=document.getElementById("alist");var m=document.getElementById("amain");
-  if(!L||!m)return;
-  L.innerHTML="";LS.forEach(function(x,i){var st=i<PR?"✓ Concluída":i===PR?"Em curso":"Bloqueada";var b=el("button","les"+(i===cu?" cur":"")+(i>PR?" lock":""));b.type="button";b.appendChild(el("b","num",(i+1)+". "+x[0]));var s=el("span","tag"+(i<PR?" ok":""),st);s.style.marginLeft="auto";b.appendChild(s);b.addEventListener("click",function(){if(i<=PR){cu=i;aula()}});L.appendChild(b)});
-  var ap=document.getElementById("aprog");if(ap)ap.style.width=(PR/5*100)+"%";
-  var at=document.getElementById("atxt");if(at)at.textContent=PR+" de 5 aulas concluídas";
-  m.innerHTML="";var x=LS[cu]||LS[0];var h2=el("h2","num","Aula "+(cu+1)+": "+x[0]);h2.style.fontSize="22px";h2.style.marginBottom="12px";m.appendChild(h2);m.appendChild(el("div","vid","▶ Vídeo da aula"));
-  var pb=el("div","box");pb.style.margin="16px 0 0";pb.appendChild(el("h3","","Projeto da aula"));var pp=el("p","",x[1]);pp.style.color="var(--muted)";pb.appendChild(pp);
-  if(cu<PR){pb.appendChild(el("span","tag ok","Projeto já entregue"))}else{var t=el("textarea","t");t.placeholder="Escreve aqui o teu projeto ou cola o link";var ck=el("label","opt");var cb=document.createElement("input");cb.type="checkbox";ck.appendChild(cb);ck.appendChild(document.createTextNode(" Confirmo que fiz o projeto"));var er=el("p","err");var bt=el("button","btn p","Enviar projeto e avançar");bt.type="button";bt.addEventListener("click",function(){if(t.value.trim().length<10){er.textContent="Descreve o teu projeto com mais detalhe.";return}if(!cb.checked){er.textContent="Confirma que fizeste o projeto.";return}PR=Math.max(PR,cu+1);sv("infoly_pr",PR);if(PR>=5)sv("infoly_done",1);cu=Math.min(PR,4);aula();leads();pushNotif("PRJ","Projeto entregue na Aula "+PR,"Progresso atualizado");if(PR>=5&&at)at.textContent="Parabéns! Terminaste o curso. Os teus leads estão no painel Leads."});var fb=el("button","btn s sm","Pedir feedback à IA (1 crédito)");fb.type="button";fb.style.marginLeft="8px";fb.addEventListener("click",function(){er.textContent="A IA avalia o teu projeto e sugere melhorias."});pb.appendChild(t);pb.appendChild(ck);pb.appendChild(er);pb.appendChild(bt);pb.appendChild(fb)}
-  m.appendChild(pb);var rs=el("button","btn s sm","Reiniciar progresso");rs.type="button";rs.style.marginTop="14px";rs.addEventListener("click",function(){PR=0;cu=0;sv("infoly_pr",0);sv("infoly_done",0);aula();leads()});m.appendChild(rs)
-}
-
-var LD=[];
-function leads(){var b=document.getElementById("leads-body");if(!b)return;b.innerHTML="";
-if(!ld("infoly_done",0)){var bx=el("div","box");bx.appendChild(el("h3","","Ainda bloqueado"));var q=el("p","","Os leads ficam disponíveis quando concluíres um curso oficial da Infoly. Completa todos os projetos para os desbloquear.");q.style.color="var(--muted)";bx.appendChild(q);var a=el("a","btn p","Continuar curso");a.href="#aula";bx.appendChild(a);b.appendChild(bx);return}
-b.appendChild(el("p","lead","Contactos de pessoas interessadas, enviados pela Infoly. Um lead não garante venda: a venda depende de ti."));
-var st=el("div","stats");st.style.gridTemplateColumns="repeat(3,1fr)";[["Leads recebidos",String(LD.length)],["Vendas","0"],["Parte da Infoly (30%)","0 Kz"]].forEach(function(s){var c=el("div","stat");c.appendChild(el("small","",s[0]));c.appendChild(el("b","",s[1]));st.appendChild(c)});b.appendChild(st);
-var bx2=el("div","box");
-if(!LD.length){var pEmptyL=el("p","note","Nenhum lead atribuído ainda.");pEmptyL.style.margin="0";bx2.appendChild(pEmptyL)}
-LD.forEach(function(l){var r=el("div","ch"),main=el("div","ch-main");main.appendChild(el("span","ch-title",l[0]));main.appendChild(el("span","ch-sub",l[1]+", origem: "+l[2]));var acts=el("div","ch-actions");acts.appendChild(el("span","tag"+(l[3]==="Vendeu"?" ok":l[3]==="Novo"?" hl":""),l[3]));if(l[3]!=="Vendeu"){var w=el("a","btn s sm","Contactar");w.href="https://wa.me/";w.target="_blank";w.rel="noopener";acts.appendChild(w)}r.appendChild(main);r.appendChild(acts);bx2.appendChild(r)});b.appendChild(bx2);
-b.appendChild(el("p","note","Regra: as vendas de leads da Infoly têm de passar pelo checkout da Infoly. Tu ficas com 70% e a Infoly com 30%."))}
-aula();leads();window.addEventListener("hashchange",leads);
-
-function setItem(n,p){lastOrderSubmitted=false;selectedProductPriceNum=parseKz(p);document.getElementById("pi-n").textContent=n;["pi-p","pi-t","pi-b"].forEach(function(i){document.getElementById(i).textContent=p})}
-document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest('a[href="#pagar"]'):null;if(!a)return;selectedProductId=null;var pl=a.closest(".plan"),pk=a.closest(".pack");if(a.getAttribute("data-it")){var s=a.getAttribute("data-it").split("|");setItem(s[0],s[1])}else if(pl)setItem("Selo "+pl.querySelector("h3").textContent,pl.querySelector(".pr").firstChild.textContent.trim());else if(pk)setItem("Créditos de IA: "+pk.querySelector("b").textContent,pk.querySelector("span").textContent);else setItem("Produto Infoly","0 Kz")});
-
-document.getElementById("cpy").addEventListener("click",function(){var m=document.getElementById("cmsg");try{navigator.clipboard.writeText(document.getElementById("code").textContent).then(function(){m.textContent="Código copiado."},function(){m.textContent="Copia o código manualmente."})}catch(e){m.textContent="Copia o código manualmente."}});
-document.getElementById("cwa").href="https://wa.me/?text="+encodeURIComponent("Estou a aprender marketing digital na Infoly. Usa o meu código de convite: INFOLY-NOVO");
-
-function slug(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
-function seo(){var t=document.getElementById("nn").value.trim(),d=document.getElementById("nd").value.trim();document.getElementById("seot").textContent=(t||"Título do teu produto")+" | Infoly";document.getElementById("seou").textContent="…/produto/"+(slug(t)||"titulo-do-teu-produto");document.getElementById("seod").textContent=d?d.slice(0,150):"A tua descrição aparece aqui."}
-["nn","nd","nk"].forEach(function(i){var elI=document.getElementById(i);if(elI)elI.addEventListener("input",seo)});
-
-var bell=document.getElementById("bell"),nt=document.getElementById("notif");
-if(bell&&nt){
-  bell.addEventListener("click",function(e){
-    e.stopPropagation();
-    nt.hidden=!nt.hidden;
-    if(!nt.hidden&&Array.isArray(accountActivity.notifications)){
-      accountActivity.notifications.forEach(function(n){if(n)n.unread=false});
-      saveActivity();
-      renderNotifications();
-    }
-  });
-  document.addEventListener("click",function(e){if(!nt.contains(e.target)&&e.target!==bell&&!bell.contains(e.target))nt.hidden=true});
-  window.addEventListener("hashchange",function(){nt.hidden=true});
-}
-
-document.querySelectorAll("#adm button").forEach(function(b){b.addEventListener("click",function(){var r=b.closest(".ch");if(!r)return;r.querySelectorAll("button").forEach(function(x){x.remove()});var t=document.createElement("span");t.className="tag"+(b.getAttribute("data-a")==="Aprovado"?" ok":"");t.textContent=b.getAttribute("data-a");r.appendChild(t)})});
-
-document.querySelectorAll("form.demo").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();f.querySelector(".out-msg").textContent=f.getAttribute("data-msg")})});
-})();
-</script>
-</body>
-</html>
