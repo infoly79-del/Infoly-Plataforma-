@@ -11,93 +11,97 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --bg:#F7F8FC;--surface:#FFFFFF;--ink:#0B1020;--muted:#5B6478;--line:#E1E5F0;
-  --brand:#1E3A8A;--brand-ink:#EFF6FF;--accent:#1D4ED8;--accent-ink:#EFF6FF;--err:#B3261E;
+  --bg:#F5F7FC;--surface:#FFFFFF;--ink:#0A0F1E;--muted:#55607A;--line:#DCE2F0;
+  --brand:#17368A;--brand-ink:#F8FAFC;--accent:#2563EB;--accent-ink:#FFFFFF;--err:#B91C1C;--ok:#0F766E;
   color-scheme:light;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#030407;--surface:#080B12;--ink:#E8ECF8;--muted:#8893AE;--line:#141C2E;
-    --brand:#0B192E;--brand-ink:#DBEAFE;--accent:#1E40AF;--accent-ink:#EFF6FF;--err:#FF8A80;color-scheme:dark
+    --bg:#050811;--surface:#0C1220;--ink:#F1F5FF;--muted:#94A3B8;--line:#1B263B;
+    --brand:#1D4ED8;--brand-ink:#EFF6FF;--accent:#3B82F6;--accent-ink:#FFFFFF;--err:#F87171;--ok:#2DD4BF;color-scheme:dark
   }
 }
 body.in{
-  --bg:#020305;--surface:#070A10;--ink:#EEF2FF;--muted:#7F8AA8;--line:#111B2E;
-  --brand:#081324;--brand-ink:#DBEAFE;--accent:#173566;--accent-ink:#E0F2FE;--err:#FF8A80;
+  --bg:#050811;--surface:#0C1220;--ink:#F1F5FF;--muted:#94A3B8;--line:#1B263B;
+  --brand:#1D4ED8;--brand-ink:#EFF6FF;--accent:#3B82F6;--accent-ink:#FFFFFF;--err:#F87171;--ok:#2DD4BF;
   color-scheme:dark
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:radial-gradient(900px 420px at 80% -100px,color-mix(in srgb,var(--brand) 22%,transparent),transparent) no-repeat,var(--bg);
+  background:
+    radial-gradient(960px 440px at 82% -90px,color-mix(in srgb,var(--accent) 18%,transparent),transparent) no-repeat,
+    radial-gradient(640px 320px at 12% 0%,color-mix(in srgb,var(--brand) 12%,transparent),transparent) no-repeat,
+    var(--bg);
   color:var(--ink);
-  font:400 16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif
-}
-body.in{
-  background:radial-gradient(820px 360px at 85% -80px,rgba(23,53,102,.24),transparent) no-repeat,var(--bg)
+  font:400 16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased
 }
 body.in header{
-  background:rgba(2,3,5,.95);
-  border-bottom-color:#0F1A2E
+  background:rgba(5,8,17,.92);
+  backdrop-filter:blur(10px);
+  border-bottom-color:var(--line)
 }
 body.in .btn.p{
-  background:#09162B;
-  color:#DBEAFE;
-  border:1px solid rgba(30,64,175,.55)
+  background:linear-gradient(135deg,#1D4ED8,#2563EB);
+  color:#FFFFFF;
+  border:1px solid rgba(96,165,250,.35)
 }
 body.in .btn.a{
-  background:#173566;
-  color:#E0F2FE;
-  border:1px solid rgba(37,99,235,.45)
+  background:linear-gradient(135deg,#0284C7,#2563EB);
+  color:#FFFFFF;
+  border:1px solid rgba(125,211,252,.3)
 }
 body.in .side a.act{
-  background:#09162B;
+  background:rgba(37,99,235,.18);
   color:#93C5FD;
-  border-left:3px solid #1E40AF
+  border-left:3px solid #3B82F6
 }
 body.in .tag.ok{
-  background:rgba(23,53,102,.35);
-  color:#93C5FD;
-  border:1px solid rgba(30,64,175,.5)
+  background:rgba(45,212,191,.14);
+  color:#5EEAD4;
+  border:1px solid rgba(45,212,191,.3)
 }
 body.in .tag.wait{
-  background:rgba(255,255,255,.05);
-  color:#CBD5E1
+  background:rgba(251,191,36,.14);
+  color:#FCD34D;
+  border:1px solid rgba(251,191,36,.3)
 }
 body.in .stat{
-  border-color:#111D33;
-  box-shadow:inset 0 1px 0 rgba(30,64,175,.16)
+  border-color:var(--line);
+  box-shadow:inset 0 1px 0 rgba(148,163,184,.08)
 }
-h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.02em}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.025em}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(245,247,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:16px;min-height:64px}
 .logo{font:800 22px "Bricolage Grotesque",sans-serif;text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.logo i{width:22px;height:22px;border-radius:6px 6px 6px 0;background:#1E3A8A;display:inline-block;flex:none}
-body.in .logo i{background:#1E40AF}
+.logo i{width:22px;height:22px;border-radius:6px 6px 6px 0;background:linear-gradient(135deg,#17368A,#2563EB);display:inline-block;flex:none}
 nav{display:flex;align-items:center;gap:18px;margin-left:8px;flex:1;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--muted);font-weight:500;white-space:nowrap;font-size:15px}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;white-space:nowrap;font-size:15px;transition:color .15s}
 nav a:hover{color:var(--ink)}
 .hdr-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;position:relative}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;white-space:nowrap;transition:transform .12s ease,filter .15s ease}
 .btn.p{background:var(--brand);color:var(--brand-ink)}
-.btn.s{background:transparent;border:1.5px solid var(--line)}
+.btn.s{background:var(--surface);border:1.5px solid var(--line)}
 .btn.a{background:var(--accent);color:var(--accent-ink)}
 .btn.big{padding:13px 22px}
-.btn:hover{filter:brightness(1.08)}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
 .view{display:none}.view.on{display:block}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0}
 .hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:800}
 .hero p{font-size:18px;color:var(--muted);max-width:46ch;margin:18px 0 26px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
-.pay span{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 12px;font-size:14px;color:var(--muted);white-space:nowrap}
-.mock{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
+.pay span{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 13px;font-size:13.5px;color:var(--muted);font-weight:500;white-space:nowrap}
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 44px -24px rgba(10,15,30,.35)}
 .mock h3{font-size:19px;margin-bottom:4px}
 .mock small{color:var(--muted)}
 .ch{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
@@ -105,32 +109,32 @@ nav a:hover{color:var(--ink)}
 .ch-title{font-weight:600;line-height:1.35;word-break:normal;overflow-wrap:break-word}
 .ch-sub{color:var(--muted);font-size:13.5px;line-height:1.4;word-break:normal;overflow-wrap:break-word}
 .ch-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.tag{display:inline-flex;align-items:center;font-size:12px;border-radius:6px;padding:3px 9px;background:var(--bg);color:var(--muted);white-space:nowrap;font-weight:600}
-.tag.ok{background:var(--brand);color:var(--brand-ink)}
-.bar2{height:6px;background:var(--line);border-radius:9px;margin:14px 0 4px;overflow:hidden}
-.bar2 i{display:block;height:100%;width:64%;background:#1E40AF;animation:g 2.4s ease-out}
+.tag{display:inline-flex;align-items:center;font-size:12px;border-radius:6px;padding:3px 9px;background:var(--bg);border:1px solid var(--line);color:var(--muted);white-space:nowrap;font-weight:600}
+.tag.ok{background:rgba(15,118,110,.12);border-color:rgba(15,118,110,.28);color:var(--ok)}
+.bar2{height:7px;background:var(--line);border-radius:99px;margin:14px 0 4px;overflow:hidden}
+.bar2 i{display:block;height:100%;width:64%;background:linear-gradient(90deg,#1D4ED8,#38BDF8);animation:g 2.4s ease-out}
 @keyframes g{from{width:8%}}
 @media (prefers-reduced-motion:reduce){.bar2 i{animation:none}}
 section.sec{padding:52px 0;border-top:1px solid var(--line)}
 section.sec h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:10px}
 .lead{color:var(--muted);max-width:58ch;margin:0 0 26px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s;padding:0;list-style:none;margin:0}
-.steps li{counter-increment:s}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--brand-ink);border:1px solid #1E3A8A;font-weight:700;margin-bottom:12px}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:14px}
 .steps h3{font-size:19px;margin-bottom:6px}.steps p{margin:0;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .cover{height:130px;display:flex;align-items:flex-end;padding:14px;font:800 20px/1.15 "Bricolage Grotesque",sans-serif;color:#fff}
-.c1{background:linear-gradient(135deg,#09162B,#1E3A8A)}.c2{background:linear-gradient(135deg,#04070D,#172554)}.c3{background:linear-gradient(135deg,#050A14,#1E40AF)}
+.c1{background:linear-gradient(135deg,#0F172A,#1D4ED8)}.c2{background:linear-gradient(135deg,#091224,#0284C7)}.c3{background:linear-gradient(135deg,#111827,#2563EB)}
 .card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card .m{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.price{font-weight:700;white-space:nowrap}
+.price{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--muted);margin-top:14px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .ticks li{padding-left:28px;position:relative}
-.ticks li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:8px;border-left:3px solid #1E40AF;border-bottom:3px solid #1E40AF;transform:rotate(-45deg)}
-.cta{background:var(--brand);color:var(--brand-ink);border:1px solid #172554;border-radius:20px;padding:44px 28px;text-align:center;margin:20px 0 56px}
+.ticks li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:8px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
+.cta{background:linear-gradient(135deg,#0F1E4A,#1D4ED8);color:#EFF6FF;border:1px solid rgba(147,197,253,.25);border-radius:20px;padding:44px 28px;text-align:center;margin:20px 0 56px}
 .cta h2{font-size:clamp(26px,4vw,40px);margin-bottom:10px}
 .cta p{margin:0 auto 22px;max-width:46ch;opacity:.92}
 footer{border-top:1px solid var(--line);padding:40px 0 26px;color:var(--muted);font-size:14px}
@@ -162,70 +166,68 @@ textarea.t{width:100%;border:1.5px solid var(--line);background:var(--bg);border
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0 24px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
 .stat small{color:var(--muted);display:block;font-size:13px}
-.stat b{display:block;font:800 22px "Bricolage Grotesque",sans-serif;margin-top:4px;white-space:nowrap}
-.tag.wait{background:#172554;color:#DBEAFE}
-.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}.pack{border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:center}.pack b{display:block;font-size:20px}.pack span{display:block;color:var(--muted);margin-bottom:10px}
+.stat b{display:block;font:800 22px "Bricolage Grotesque",sans-serif;margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag.wait{background:rgba(217,119,6,.14);border-color:rgba(217,119,6,.3);color:#B45309}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}.pack{border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:center}.pack b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.pack span{display:block;color:var(--muted);margin-bottom:10px;font-variant-numeric:tabular-nums}
 .menu{display:none;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;font-size:18px;cursor:pointer}
-.ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-style:normal;font-size:20px;flex-shrink:0}
+.ic{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--bg);border:1px solid var(--line);font-style:normal;font-size:14px;font-weight:800;color:var(--accent);flex-shrink:0}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
 .chip{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 14px;cursor:pointer;font-weight:500;white-space:nowrap}
-.chip.on{background:var(--brand);color:var(--brand-ink);border-color:#1E40AF}
-.big{font-size:28px;display:block;margin-bottom:6px}
-.ver{display:inline-flex;align-items:center;font-size:12px;font-weight:700;background:var(--brand);color:var(--brand-ink);border-radius:99px;padding:2px 8px;white-space:nowrap}
-.tag.hl{background:#173566;color:#E0F2FE}
+.chip.on{background:var(--brand);color:var(--brand-ink);border-color:var(--accent)}
+.big{font-size:24px;font-weight:800;display:block;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.ver{display:inline-flex;align-items:center;font-size:12px;font-weight:700;background:rgba(37,99,235,.14);border:1px solid rgba(37,99,235,.3);color:#60A5FA;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.tag.hl{background:rgba(37,99,235,.16);border-color:rgba(59,130,246,.35);color:#93C5FD}
 .lg{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important}
 .si{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.bell{position:relative;display:none;place-items:center;background:transparent;border:1.5px solid var(--line);border-radius:10px;width:40px;height:40px;cursor:pointer}
-.dot{position:absolute;top:-5px;right:-5px;background:#1E40AF;color:#EFF6FF;font:700 11px "DM Sans",sans-serif;line-height:1;border-radius:99px;padding:3px 6px}
+.bell{position:relative;display:none;place-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;width:40px;height:40px;cursor:pointer}
+.dot{position:absolute;top:-5px;right:-5px;background:var(--accent);color:#FFFFFF;font:700 11px "DM Sans",sans-serif;line-height:1;border-radius:99px;padding:3px 6px;font-variant-numeric:tabular-nums}
 .notif{position:absolute;right:0;top:48px;width:min(350px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 18px 40px -22px rgba(0,0,0,.75);z-index:30}
 .notif .ch{padding:10px 0}
 .gl{display:block;margin:12px 10px 4px;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .side a[hidden]{display:none}
 .tabs{display:none;position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:25;padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs a,.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:8px 0;color:var(--muted);text-decoration:none;background:none;border:0;cursor:pointer}
-.tabs .act{color:#93C5FD;font-weight:700}
-.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:#1E40AF;transition:width .4s}
+.tabs .act{color:#60A5FA;font-weight:700}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,#1D4ED8,#38BDF8);transition:width .4s}
 .les{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}
-.les.cur{border-color:#1E40AF}.les.lock{opacity:.55;cursor:not-allowed}
-.vid{aspect-ratio:16/9;background:linear-gradient(135deg,#03050A,#172554);color:#fff;border-radius:14px;display:grid;place-items:center;font-weight:700;text-align:center;padding:12px}
+.les.cur{border-color:var(--accent)}.les.lock{opacity:.55;cursor:not-allowed}
+.vid{aspect-ratio:16/9;background:linear-gradient(135deg,#070D1D,#1E3A8A);color:#fff;border-radius:14px;display:grid;place-items:center;font-weight:700;text-align:center;padding:12px}
 .ob{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 24px calc(24px + env(safe-area-inset-bottom,0px));text-align:center}
 .ob[hidden]{display:none}
-.ob .ill{font-size:76px;margin-bottom:12px}.ob h2{font-size:clamp(26px,6vw,36px);margin-bottom:10px}.ob p{color:var(--muted);max-width:44ch;margin:0 auto 20px}
-.dots{display:flex;gap:8px;justify-content:center;margin:16px 0}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:#1E40AF;width:24px;border-radius:9px}
+.ob .ill{width:68px;height:68px;border-radius:18px;background:rgba(37,99,235,.15);border:1px solid rgba(59,130,246,.35);display:grid;place-items:center;font:800 22px "Bricolage Grotesque",sans-serif;color:#60A5FA;margin-bottom:14px}.ob h2{font-size:clamp(26px,6vw,36px);margin-bottom:10px}.ob p{color:var(--muted);max-width:44ch;margin:0 auto 20px}
+.dots{display:flex;gap:8px;justify-content:center;margin:16px 0}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent);width:24px;border-radius:9px}
 .skip{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:20px;background:none;border:0;color:var(--muted);font-weight:700;cursor:pointer;padding:10px}
-.codebox{border:1.5px dashed #1E40AF;border-radius:12px;padding:14px;font:800 22px "Bricolage Grotesque",sans-serif;text-align:center;margin:12px 0;letter-spacing:.04em}
+.codebox{border:1.5px dashed var(--accent);border-radius:12px;padding:14px;font:800 22px "Bricolage Grotesque",sans-serif;text-align:center;margin:12px 0;letter-spacing:.05em}
 #al{margin:-6px 0 16px}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
 .plan{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.plan.best{border-color:#1E40AF}.plan h3{font-size:20px}
-.plan .pr{font:800 26px "Bricolage Grotesque",sans-serif}
+.plan.best{border-color:var(--accent)}.plan h3{font-size:20px}
+.plan .pr{font:800 26px "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
 .plan ul{padding:0;margin:0;list-style:none;display:grid;gap:8px;font-size:14px;flex:1}
 .plan li{padding-left:20px;position:relative}.plan li::before{content:"✓";position:absolute;left:0;color:#60A5FA;font-weight:700}
-.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25D366;color:#04210F;font-weight:700;padding:11px 16px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px -8px rgba(0,0,0,.55);z-index:22}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#16A34A;color:#FFFFFF;font-weight:700;padding:11px 16px;border-radius:99px;text-decoration:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);z-index:22}
 .auth{max-width:420px;margin:48px auto;padding:0 20px}
 .auth h1{font-size:28px;margin-bottom:6px}
 .auth p.s{color:var(--muted);margin:0 0 20px}
 label{display:block;font-weight:500;font-size:14px;margin:14px 0 6px}
 input.t{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px}
-input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,175,.25)}
+input.t:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.22)}
 .err{color:var(--err);font-size:14px;min-height:20px;margin:10px 0 0}
 .auth .btn{width:100%;margin-top:14px}
 .alt{text-align:center;margin:18px 0 0;font-size:15px;color:var(--muted)}
-.ok-ico{width:56px;height:56px;border-radius:50%;background:#173566;color:#E0F2FE;border:1px solid #2563EB;display:grid;place-items:center;font-size:28px;margin:0 auto 14px}
+.ok-ico{width:56px;height:56px;border-radius:50%;background:rgba(15,118,110,.15);color:var(--ok);border:1px solid rgba(15,118,110,.35);display:grid;place-items:center;font-size:26px;font-weight:800;margin:0 auto 14px}
 
-/* Seletor de perfil (Aluno / Comprador vs Produtor) */
 .role-box{margin-top:18px;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
 .role-label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .role-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .role-btn{border:1.5px solid var(--line);background:var(--bg);color:var(--muted);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:700;cursor:pointer;text-align:center;transition:border-color .15s,background .15s,color .15s}
-.role-btn.on{background:var(--brand);color:var(--brand-ink);border-color:#2563EB}
+.role-btn.on{background:var(--brand);color:var(--brand-ink);border-color:var(--accent)}
 .role-hint{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
 
-/* Gamificação: Infoly Awards, Feed ao Vivo, Ranking Público, Ligas e Placas */
 .awards-banner{
-  background:linear-gradient(135deg,#09162B 0%,#1E3A8A 100%);
+  background:linear-gradient(135deg,#0B1A42 0%,#1D4ED8 100%);
   color:#EFF6FF;
-  border:1px solid rgba(59,130,246,.35);
+  border:1px solid rgba(147,197,253,.3);
   border-radius:16px;
   padding:20px 22px;
   display:flex;
@@ -237,20 +239,20 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 }
 .awards-timer{display:flex;gap:8px;flex-wrap:wrap}
 .awards-unit{
-  background:rgba(255,255,255,.1);
-  border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
   border-radius:10px;
   padding:8px 12px;
   text-align:center;
   min-width:60px
 }
-.awards-unit b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;line-height:1.1}
-.awards-unit span{font-size:11px;text-transform:uppercase;opacity:.85;letter-spacing:.04em}
+.awards-unit b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;line-height:1.1;font-variant-numeric:tabular-nums}
+.awards-unit span{font-size:11px;text-transform:uppercase;opacity:.88;letter-spacing:.04em}
 .live-ticker{
   background:var(--surface);
   border:1px solid var(--line);
   border-radius:12px;
-  padding:12px 16px;
+  padding:13px 16px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -258,32 +260,28 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
   margin-bottom:20px
 }
 .pulse-dot{
-  width:10px;height:10px;border-radius:50%;background:#22C55E;display:inline-block;flex-shrink:0;
-  box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:igPulse 1.6s infinite
+  width:9px;height:9px;border-radius:50%;background:#10B981;display:inline-block;flex-shrink:0;
+  box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:igPulse 1.6s infinite
 }
 @keyframes igPulse{
-  0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}
-  70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}
-  100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}
+  0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}
+  70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}
+  100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
 }
 .plaque-bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 6px}
-.plaque-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#1D4ED8,#F59E0B);transition:width .45s ease}
+.plaque-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#2563EB,#38BDF8,#F59E0B);transition:width .45s ease}
 .plaque-win{
   margin-top:12px;padding:12px 14px;border-radius:12px;
   background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4)
 }
-.rival-box{
-  margin-top:14px;padding:12px 14px;border-radius:12px;
-  background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35)
-}
-.ig-toast{
-  position:fixed;right:18px;bottom:74px;max-width:340px;
-  background:#09162B;color:#EFF6FF;border:1px solid #2563EB;border-left:4px solid #F59E0B;
-  border-radius:12px;padding:13px 15px;box-shadow:0 16px 34px -14px rgba(0,0,0,.8);
-  z-index:50;display:none
-}
+.plaque-tier{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.plaque-tier:first-of-type{border-top:0}
+.plaque-badge{display:inline-flex;align-items:center;justify-content:center;min-width:68px;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:800;letter-spacing:.02em;border:1px solid var(--line);background:var(--bg)}
+.plaque-badge.b1{color:#D97706;border-color:rgba(217,119,6,.35);background:rgba(217,119,6,.1)}
+.plaque-badge.b2{color:#64748B;border-color:rgba(148,163,184,.35);background:rgba(148,163,184,.12)}
+.plaque-badge.b3{color:#EAB308;border-color:rgba(234,179,8,.4);background:rgba(234,179,8,.12)}
+.plaque-badge.b4{color:#38BDF8;border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.12)}
 
-/* Formato exclusivo para telefone (<= 820px), mantendo desktop intacto acima de 820px */
 @media (max-width:900px){
   nav{display:none}.menu{display:inline-flex}
   nav.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:14px;margin:0;padding:16px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -294,7 +292,7 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
   .logo{font-size:20px}
   .hdr-actions{gap:8px}
   .hdr-actions .btn{padding:8px 12px;font-size:13.5px}
-  #v-inicio .sec:not(#sec-ranking),
+  #v-inicio .sec:not(#sec-produtos),
   #v-inicio .mock,
   #v-inicio .pay,
   #v-inicio .wrap > .cta{display:none}
@@ -316,7 +314,6 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
   .fg a,.fg span{margin:4px 0}
   .fb{margin-top:18px;padding-top:14px;font-size:12px}
 
-  /* Dentro da plataforma no telefone: limpo, sem excesso de scroll e com acesso direto */
   body.in .wa{display:none}
   body.in .bell.inn{display:none}
   body.in #logout-top{display:none}
@@ -343,7 +340,6 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 <button class="menu" id="menu" type="button" aria-label="Abrir menu">☰</button>
 <nav id="nav">
   <a href="#inicio" data-go="como">Como funciona</a>
-  <a href="#inicio" data-go="sec-ranking">Ranking e Awards</a>
   <a href="#inicio" data-go="sec-produtos">Destaques</a>
   <a href="#inicio" data-go="ia">Criar com IA</a>
   <a href="#inicio" data-go="preco">Preços</a>
@@ -391,7 +387,7 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 <div class="mock" aria-label="Exemplo de e-book a ser criado pela IA">
 <small>E-book em criação</small>
 <h3>Guia de Tráfego Pago para Iniciantes</h3>
-<div class="bar2"><i></i></div><small>4 de 6 capítulos prontos</small>
+<div class="bar2"><i></i></div><small class="num">4 de 6 capítulos prontos</small>
 <div class="ch"><div class="ch-main"><span class="ch-title">Como funcionam os anúncios</span></div><div class="ch-actions"><span class="tag ok">Pronto</span></div></div>
 <div class="ch"><div class="ch-main"><span class="ch-title">Escolher o público certo</span></div><div class="ch-actions"><span class="tag ok">Pronto</span></div></div>
 <div class="ch"><div class="ch-main"><span class="ch-title">Criar o primeiro anúncio</span></div><div class="ch-actions"><span class="tag ok">Pronto</span></div></div>
@@ -399,54 +395,6 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 </div>
 </div>
 </div>
-
-<!-- RANKING PÚBLICO + INFOLY AWARDS (18 DE DEZEMBRO DE 2028) -->
-<section class="sec" id="sec-ranking"><div class="wrap">
-<div class="awards-banner">
-  <div>
-    <span class="tag hl" style="margin-bottom:8px">🏆 Infoly Awards · 18 de Dezembro de 2028</span>
-    <h2 style="font-size:clamp(22px,3.2vw,30px);margin-bottom:6px">Gala Oficial dos Criadores Infoly</h2>
-    <p style="margin:0;opacity:.9;font-size:14.5px;max-width:52ch">Atinge a placa mínima de <strong>100.000 Kz</strong> em vendas antes do fim do contador para garantir qualificação e reconhecimento.</p>
-  </div>
-  <div class="awards-timer" aria-label="Contagem regressiva para o Infoly Awards">
-    <div class="awards-unit"><b id="aw-pub-d">00</b><span>Dias</span></div>
-    <div class="awards-unit"><b id="aw-pub-h">00</b><span>Horas</span></div>
-    <div class="awards-unit"><b id="aw-pub-m">00</b><span>Min</span></div>
-    <div class="awards-unit"><b id="aw-pub-s">00</b><span>Seg</span></div>
-  </div>
-</div>
-
-<div class="live-ticker" role="status" aria-live="polite">
-  <div style="display:flex;align-items:center;gap:10px;min-width:0">
-    <span class="pulse-dot" aria-hidden="true"></span>
-    <span id="live-feed-pub" style="font-size:14px">A carregar vendas recentes na rede…</span>
-  </div>
-  <span class="tag ok">Ao vivo</span>
-</div>
-
-<div class="two">
-  <div class="box">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap">
-      <div>
-        <h3>Ranking Público de Vendas</h3>
-        <span class="ch-sub">Criadores em destaque e placas conquistadas</span>
-      </div>
-      <a class="btn p sm" href="#cadastro">Entrar no ranking</a>
-    </div>
-    <div id="public-ranking-box"></div>
-  </div>
-
-  <div class="box">
-    <h3>Como ganhar as Placas Infoly</h3>
-    <p class="note" style="margin:6px 0 14px">Cada marco de faturamento acumulado desbloqueia uma placa física oficial e sobe a tua liga.</p>
-    <div class="ch"><div class="ch-main"><span class="ch-title">🥉 Placa Bronze (Mínima)</span><span class="ch-sub">Ao atingir 100.000 Kz em vendas</span></div><div class="ch-actions"><span class="tag ok">100.000 Kz</span></div></div>
-    <div class="ch"><div class="ch-main"><span class="ch-title">🥈 Placa Prata</span><span class="ch-sub">Ao atingir 500.000 Kz em vendas</span></div><div class="ch-actions"><span class="tag">500.000 Kz</span></div></div>
-    <div class="ch"><div class="ch-main"><span class="ch-title">🥇 Placa Ouro</span><span class="ch-sub">Ao atingir 1.000.000 Kz em vendas</span></div><div class="ch-actions"><span class="tag">1.000.000 Kz</span></div></div>
-    <div class="ch"><div class="ch-main"><span class="ch-title">💎 Placa Diamante</span><span class="ch-sub">Ao atingir 5.000.000 Kz em vendas</span></div><div class="ch-actions"><span class="tag hl">5.000.000 Kz</span></div></div>
-    <a class="btn a" href="#cadastro" style="width:100%;margin-top:14px">Criar conta e começar a minha corrida</a>
-  </div>
-</div>
-</div></section>
 
 <section class="sec" id="como"><div class="wrap">
 <h2>Do zero à primeira venda</h2><p class="lead">Três passos, sem precisares de site próprio nem de conhecimentos técnicos.</p>
@@ -510,7 +458,7 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
 </div>
 <form id="f-reg" novalidate>
 <label for="rn">Nome completo</label><input class="t" id="rn" autocomplete="name">
-<label for="rprov">Província (para a tua liga local)</label>
+<label for="rprov">Província</label>
 <select class="t" id="rprov">
   <option value="Luanda" selected>Luanda</option>
   <option value="Benguela">Benguela</option>
@@ -524,1473 +472,4 @@ input.t:focus{border-color:#1E40AF;outline:none;box-shadow:0 0 0 3px rgba(30,64,
   <option value="Outra">Outra província</option>
 </select>
 <label for="re">E-mail</label><input class="t" id="re" type="email" autocomplete="email" placeholder="nome@email.com">
-<label for="rp">Palavra-passe</label><input class="t" id="rp" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
-<p class="err" id="e-reg" role="alert"></p>
-<button class="btn p" type="submit">Concluir inscrição</button>
-</form>
-<p class="alt">Já tens conta? <a href="#entrar">Entrar</a></p>
-</div></div></div>
-
-<div class="view" id="v-perfil-slides"><div class="auth" style="max-width:520px"><div class="box">
-<span class="tag hl" id="sl-badge" style="margin-bottom:10px">Guia rápido · Slide <span id="sl-num">1</span> de 3</span>
-<h1 id="sl-title">Como funciona a conta de Produtor?</h1>
-<p class="s" id="sl-sub">Cria cursos ou e-books (com apoio de IA), vende em kwanzas e levanta por IBAN.</p>
-<div class="ch" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:10px 0 14px">
-  <i class="ic" id="sl-ico">🎬</i>
-  <div class="ch-main">
-    <span class="ch-title" id="sl-main-line">Cria, publica e recebe com comissão de 10% por venda.</span>
-    <span class="ch-sub" id="sl-detail-line">Ideal para quem quer ensinar ou lançar produtos digitais em Angola.</span>
-  </div>
-</div>
-<div class="role-box" style="margin-top:0">
-  <span class="role-label">Escolhe o tipo de conta que vais criar</span>
-  <div class="role-opts">
-    <button class="role-btn on" id="sl-role-creator" type="button">Conta Produtor</button>
-    <button class="role-btn" id="sl-role-buyer" type="button">Conta Comprador / Aluno</button>
-  </div>
-  <p class="role-hint" id="sl-role-hint">Produtor: painel de produtos, vendas, IA e levantamentos por IBAN.</p>
-</div>
-<div class="dots" id="sl-dots" style="margin:14px 0"><i></i><i></i><i></i></div>
-<div class="row" style="justify-content:space-between">
-  <button class="btn s" type="button" id="sl-prev">Anterior</button>
-  <button class="btn s" type="button" id="sl-next">Próximo slide</button>
-  <button class="btn p" type="button" id="sl-go-form" style="flex:1">Continuar para criar conta</button>
-</div>
-</div></div></div>
-
-<div class="view" id="v-criar"><div class="wrap page"><p class="note" style="margin:0 0 10px"><a href="#painel">← Voltar ao painel</a></p><h1>Criar e-book com IA</h1><p class="lead">Diz o tema e a IA sugere a estrutura. Depois escreves e editas cada capítulo.</p>
-<div class="two"><form id="f-ia" class="box" novalidate>
-<label for="it">Tema do e-book</label><input class="t" id="it" placeholder="Ex.: Como vender no WhatsApp">
-<label for="ip">Para quem é?</label><input class="t" id="ip" placeholder="Ex.: pequenos comerciantes de Luanda">
-<label for="ic">Número de capítulos</label><select class="t" id="ic"><option>4</option><option selected>6</option><option>8</option></select>
-<label for="ix">Tom do texto</label><select class="t" id="ix"><option>Simples e direto</option><option>Profissional</option><option>Descontraído</option></select>
-<p class="err" id="e-ia" role="alert"></p><button class="btn p" id="btn-ia-submit" type="submit">Gerar estrutura</button>
-<p class="note">Custo: 1 crédito (300 Kz) por e-book, descontado do teu saldo.</p><p class="note" id="ia-saldo-info">Saldo: <span id="ia-creditos-txt">0 créditos</span>. Hoje: <span id="ia-hoje-txt">0 de 0 gerações usadas</span>. A IA só funciona para criar e-books.</p></form>
-<div class="box"><h3>Estrutura sugerida</h3><p class="s" id="ia-empty" style="color:var(--muted)">Preenche o formulário para ver a estrutura aqui.</p><div id="ia-list" style="white-space:pre-wrap;line-height:1.6"></div></div></div></div></div>
-
-<div class="view" id="v-pagar"><div class="wrap page"><h1>Finalizar compra</h1><p class="lead">Regista o teu pedido e avança para o pagamento em kwanzas.</p>
-<div class="two"><div class="box"><h3>Escolhe como pagar</h3>
-<label class="opt"><input type="radio" name="pm" value="multicaixa_express" checked> Multicaixa Express</label>
-<label class="opt"><input type="radio" name="pm" value="referencia"> Referência (ATM ou Multicaixa)</label>
-<label class="opt"><input type="radio" name="pm" value="qr_code"> QR Code</label>
-<div id="ph"><label for="pn">Número de telemóvel</label><input class="t" id="pn" inputmode="numeric" placeholder="9XX XXX XXX"></div>
-<label for="cnome">O teu nome</label><input class="t" id="cnome" placeholder="Nome completo do comprador">
-<label for="cemail">O teu e-mail</label><input class="t" id="cemail" type="email" placeholder="comprador@email.com">
-<p class="err" id="e-pay" role="alert"></p><button class="btn a big" id="pay" type="button">Pagar <span id="pi-b">0 Kz</span></button><p class="note" id="pay-out" role="status"></p><p class="note"><a href="#obrigado" id="confirm-pay-link">Confirmar pagamento</a></p></div>
-<div class="box"><h3>Resumo</h3><div class="ch"><div class="ch-main"><span class="ch-title" id="pi-n">Seleciona um produto</span></div><div class="ch-actions"><span id="pi-p">0 Kz</span></div></div><div class="ch"><div class="ch-main"><span class="ch-title">Total</span></div><div class="ch-actions"><b id="pi-t">0 Kz</b></div></div><p class="note">Acesso imediato depois da confirmação do pagamento. Reembolsos conforme a política de reembolsos.</p></div></div></div></div>
-
-<div class="view" id="v-termos"><div class="wrap legal"><h1>Termos de uso</h1>
-<h2>1. Aceitação</h2><p>Ao criar conta ou comprar na plataforma, aceitas estes termos. Se não concordares, não uses o serviço.</p>
-<h2>2. Contas</h2><p>Deves ter 18 anos ou mais, dar dados verdadeiros e proteger a tua palavra-passe. És responsável pelo que acontece na tua conta.</p>
-<h2>3. Criadores e conteúdo</h2><p>Todo o produto passa por revisão antes de ser publicado, e a plataforma pode recusá-lo ou removê-lo. O criador garante que tem direitos sobre o conteúdo e que não viola leis nem direitos de terceiros. Conteúdo gerado com IA é revisto e assumido pelo criador.</p>
-<h2>4. Compras e pagamentos</h2><p>Os pagamentos são feitos por Multicaixa Express, referência ou QR Code, através de parceiros de pagamento. A comissão da plataforma é de 10% por venda e os levantamentos são feitos por transferência bancária (IBAN).</p>
-<h2>5. Créditos de IA</h2><p>A geração com IA consome créditos, com o preço indicado antes de cada utilização. Os créditos usados não são reembolsáveis.</p>
-<h2>6. Uso proibido</h2><p>É proibido publicar conteúdo ilegal, enganoso, ofensivo ou que copie obras alheias, e tentar fraudar pagamentos ou o sistema.</p>
-<h2>7. Suspensão</h2><p>Podemos suspender contas que violem estes termos.</p>
-<h2>8. Lei aplicável</h2><p>Estes termos regem-se pela lei angolana. Contacto: infoly79@gmail.com.</p></div></div>
-
-<div class="view" id="v-privacidade"><div class="wrap legal"><h1>Política de privacidade</h1>
-<h2>Dados que recolhemos</h2><p>Nome, e-mail, dados de transferência por IBAN para levantamentos, histórico de compras e vendas, e os textos que escreves na ferramenta de IA.</p>
-<h2>Para que usamos</h2><p>Para criar e proteger a tua conta, processar pagamentos e transferências por IBAN, entregar produtos e melhorar o serviço.</p>
-<h2>Com quem partilhamos</h2><p>Com o parceiro de pagamentos e transferências bancárias, com o serviço de e-mail e com o fornecedor de IA. Não vendemos os teus dados.</p>
-<h2>Os teus direitos</h2><p>Podes pedir acesso, correção ou eliminação dos teus dados através de infoly79@gmail.com.</p>
-<h2>Segurança</h2><p>Usamos ligações seguras e guardamos as palavras-passe de forma protegida.</p></div></div>
-
-<div class="view" id="v-reembolso"><div class="wrap legal"><h1>Política de reembolsos</h1>
-<h2>Prazo</h2><p>Podes pedir reembolso até 7 dias depois da compra, se o produto não corresponder ao que foi anunciado ou não puderes aceder a ele.</p>
-<h2>Como pedir</h2><p>Envia o pedido para infoly79@gmail.com, com o teu nome e o produto comprado. Respondemos em até 3 dias úteis.</p>
-<h2>Exceções</h2><p>Créditos de IA já utilizados não são reembolsáveis.</p>
-<h2>Valor devolvido</h2><p>O reembolso é feito pelo mesmo método de pagamento ou conforme o parceiro de pagamentos permitir.</p></div></div>
-
-<div class="view" id="v-ajuda"><div class="wrap legal"><h1>Perguntas frequentes</h1>
-<details><summary>Como recebo o produto depois de pagar?</summary><p>O acesso é libertado automaticamente assim que o pagamento é confirmado.</p></details>
-<details><summary>Como levanto o meu dinheiro da plataforma?</summary><p>Os levantamentos são feitos por transferência bancária para o teu IBAN na secção Carteira e créditos.</p></details>
-<details><summary>Quanto custa vender na plataforma?</summary><p>Criar conta é grátis. A comissão da plataforma é de 10% por venda.</p></details>
-<details><summary>Quanto tempo demora a aprovação de um produto?</summary><p>Em até 48 horas. Se for recusado, explicamos o motivo.</p></details>
-<details><summary>Posso vender um e-book feito pela IA?</summary><p>Sim, desde que o reveja, edite e passe pela nossa aprovação.</p></details>
-<details><summary>Como falo com o suporte?</summary><p>Por infoly79@gmail.com ou pelo WhatsApp 943 299 977.</p></details></div></div>
-
-<div class="view" id="v-app"><div class="wrap app">
-<aside class="side">
-  <a href="#painel">Visão geral</a>
-  <a href="#cursos">Cursos Infoly</a>
-  <a href="#convidar">Convidar amigos</a>
-  <a href="#produtos">Meus produtos</a>
-  <a href="#novo">Novo produto</a>
-  <a href="#criar">Criar e-book com IA</a>
-  <a href="#vendas">Vendas</a>
-  <a href="#leads">Leads</a>
-  <a href="#carteira">Carteira e créditos</a>
-  <a href="#verificacao">Selo verificado</a>
-  <a href="#notificacoes">Notificações e interesses</a>
-  <a href="#biblioteca">Minhas compras</a>
-  <a href="#conta">Minha conta</a>
-  <a href="#admin" hidden>Aprovações (admin)</a>
-  <a id="logout-side" href="#inicio">Sair</a>
-</aside>
-<div class="app-main">
-<section class="pane" id="p-painel"><h1>Visão geral</h1><p class="lead">Acompanha o teu resumo na Infoly. <span class="tag hl" id="painel-role-badge">Perfil: Produtor</span></p><p><button class="btn s sm" type="button" id="obopen">Ver apresentação da Infoly</button></p>
-
-<!-- CONTADOR REGRESSIVO INFOLY AWARDS DENTRO DA PLATAFORMA (18 DEZEMBRO 2028) -->
-<div class="awards-banner" style="padding:16px 18px;margin-bottom:16px">
-  <div>
-    <span class="tag hl" style="margin-bottom:6px">🏆 Infoly Awards · 18 Dezembro 2028</span>
-    <h3 style="font-size:18px;margin-bottom:2px">Contagem regressiva para a premiação</h3>
-    <span style="font-size:13px;opacity:.9">Alcança os 100.000 Kz para conquistar a tua primeira placa oficial.</span>
-  </div>
-  <div class="awards-timer">
-    <div class="awards-unit"><b id="aw-app-d">00</b><span>Dias</span></div>
-    <div class="awards-unit"><b id="aw-app-h">00</b><span>Horas</span></div>
-    <div class="awards-unit"><b id="aw-app-m">00</b><span>Min</span></div>
-    <div class="awards-unit"><b id="aw-app-s">00</b><span>Seg</span></div>
-  </div>
-</div>
-
-<!-- FEED AO VIVO NA PLATAFORMA -->
-<div class="live-ticker" style="margin-bottom:16px" role="status" aria-live="polite">
-  <div style="display:flex;align-items:center;gap:10px;min-width:0">
-    <span class="pulse-dot" aria-hidden="true"></span>
-    <span id="live-feed-app" style="font-size:13.5px">A carregar atividade da comunidade…</span>
-  </div>
-  <span class="tag ok">Tempo real</span>
-</div>
-
-<div class="stats"><div class="stat"><small>Vendas do mês</small><b id="st-vendas">0 Kz</b></div><div class="stat"><small>Pedidos</small><b id="st-pedidos">0</b></div><div class="stat"><small>Saldo disponível</small><b id="st-saldo">0 Kz</b></div><div class="stat"><small>Créditos de IA</small><b id="st-creditos">0</b></div></div>
-
-<!-- CORRIDA PELA PLACA (MÍNIMA 100.000 KZ) + LIGA LOCAL + META DIÁRIA -->
-<div class="two" style="margin-bottom:20px">
-  <div class="box">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <h3>Corrida pela Placa Infoly</h3>
-      <span class="tag hl" id="app-league-badge">Liga Estreantes</span>
-    </div>
-    <p class="note" id="plaque-current-txt" style="margin:8px 0 4px">Faturamento acumulado: <strong>0 Kz</strong></p>
-    <div class="plaque-bar"><i id="plaque-bar-fill"></i></div>
-    <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)">
-      <span id="plaque-missing-txt">Faltam 100.000 Kz para a Placa Bronze (100.000 Kz)</span>
-      <strong id="plaque-pct-txt">0%</strong>
-    </div>
-
-    <div class="plaque-win" id="plaque-unlocked-card" hidden>
-      <strong style="display:block;margin-bottom:4px">🎉 Parabéns! Desbloqueaste a Placa de 100.000 Kz!</strong>
-      <span class="ch-sub" style="display:block;margin-bottom:10px">Já atingiste o faturamento mínimo e podes solicitar o levantamento da tua placa oficial.</span>
-      <button class="btn p sm" type="button" id="btn-claim-plaque">Solicitar levantamento da placa</button>
-      <p class="note" id="plaque-claim-msg" style="margin:8px 0 0"></p>
-    </div>
-
-    <div class="rival-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
-        <strong style="font-size:13.5px">⚔️ Competição na tua liga por província</strong>
-        <select id="app-prov-select" style="border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 8px;font-size:12.5px">
-          <option value="Luanda">Luanda</option>
-          <option value="Benguela">Benguela</option>
-          <option value="Huambo">Huambo</option>
-          <option value="Huíla">Huíla</option>
-          <option value="Cabinda">Cabinda</option>
-          <option value="Cuanza Sul">Cuanza Sul</option>
-          <option value="Malanje">Malanje</option>
-          <option value="Uíge">Uíge</option>
-          <option value="Namibe">Namibe</option>
-        </select>
-      </div>
-      <p id="app-rival-text" style="margin:0;font-size:13.5px;line-height:1.45"></p>
-    </div>
-  </div>
-
-  <div class="box">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-      <h3>Ranking da Tua Liga</h3>
-      <span class="tag ok" id="daily-goal-badge">Meta diária: 0/2 vendas</span>
-    </div>
-    <p class="note" id="daily-goal-desc" style="margin:0 0 10px">Faz 2 vendas hoje para subir na liga e ganhar <strong>+1 crédito de IA grátis</strong>.</p>
-    <div id="app-league-ranking"></div>
-  </div>
-</div>
-
-<div class="two">
-<div class="box"><h3>Primeiros passos</h3>
-<div class="ch"><div class="ch-main"><span class="ch-title">Conta criada e ativa</span></div><div class="ch-actions"><span class="tag ok" id="step-email-tag">Ativo</span></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">Criar o primeiro produto</span></div><div class="ch-actions"><a class="btn s sm" href="#novo">Começar</a></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">Adicionar IBAN para levantamento</span></div><div class="ch-actions"><a class="btn s sm" href="#carteira">Abrir</a></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">Enviar para aprovação</span></div><div class="ch-actions"><span class="tag" id="step-aprov-tag">Por iniciar</span></div></div>
-</div>
-<div class="box"><h3>Últimas vendas</h3>
-<div id="ultimas-vendas"><p class="note" style="margin:0">Ainda não tens vendas registadas.</p></div>
-<p class="note"><a href="#vendas">Ver todas as vendas</a></p></div>
-</div></section>
-
-<section class="pane" id="p-produtos"><h1>Meus produtos</h1><p class="lead">Só os produtos aprovados aparecem na loja.</p><p><a class="btn p" href="#novo">Novo produto</a></p>
-<div class="box" id="meus-produtos-lista"><p class="note" style="margin:0">Ainda não criaste nenhum produto.</p></div></section>
-
-<section class="pane" id="p-novo"><h1>Novo produto</h1><p class="lead">Preenche os dados e guarda na plataforma.</p>
-<form class="box" id="f-novo-prod">
-<label for="nt">Tipo de produto</label><select class="t" id="nt"><option value="curso">Curso em vídeo</option><option value="ebook">E-book</option></select>
-<label for="ng">Categoria</label><select class="t" id="ng"><option value="0">📣 Marketing digital</option><option value="1">💼 Negócios e empreendedorismo</option><option value="2">💰 Finanças pessoais</option><option value="3">🤖 Tecnologia e IA</option><option value="4">🎨 Design e fotografia</option><option value="5">🎓 Educação e idiomas</option><option value="6">🧘 Saúde e bem-estar</option><option value="7">🍳 Culinária e estilo de vida</option></select>
-<label for="nn">Título</label><input class="t" id="nn" required>
-<label for="nd">Descrição</label><textarea class="t" id="nd"></textarea>
-<label for="nk">Palavras-chave (separadas por vírgula)</label><input class="t" id="nk" placeholder="Ex.: marketing digital, anúncios, vender online">
-<p class="note" style="margin:6px 0 0">Usa 5 a 8 palavras que o teu cliente escreveria na pesquisa.</p>
-<div class="box" style="margin-top:14px;background:var(--bg)"><span class="ch-sub">Pré-visualização na pesquisa</span><div id="seot" style="font-weight:700;color:#93C5FD">Título do teu produto | Infoly</div><div id="seou" class="ch-sub">…/produto/titulo-do-teu-produto</div><div id="seod" class="note" style="margin:0">A tua descrição aparece aqui.</div></div>
-<label for="np">Preço (Kz)</label><input class="t" id="np" inputmode="numeric" placeholder="5000">
-<label for="nurl">Link do conteúdo (opcional)</label><input class="t" id="nurl" placeholder="https://...">
-<label for="nc">Imagem de capa</label><input class="t" id="nc" type="file" accept="image/*">
-<label for="nf">Ficheiros do produto (PDF ou vídeos)</label><input class="t" id="nf" type="file" multiple>
-<p class="note">Prefere criar o e-book com ajuda da IA? <a href="#criar">Abrir o criador</a></p>
-<p class="err" id="e-novo-prod" role="alert"></p>
-<button class="btn p" type="submit">Publicar / Enviar produto</button><p class="note out-msg" role="status"></p></form></section>
-
-<section class="pane" id="p-vendas"><h1>Vendas</h1><p class="lead">Acompanha os pedidos registados na plataforma.</p>
-<div class="box" id="vendas-lista"><p class="note" style="margin:0">Ainda não existem vendas na tua conta.</p></div></section>
-
-<section class="pane" id="p-carteira"><h1>Carteira e créditos</h1><p class="lead">Levanta o teu saldo por transferência bancária (IBAN) e gere os créditos de IA.</p>
-<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><small>Disponível</small><b id="wal-disp">0 Kz</b></div><div class="stat"><small>A liberar</small><b id="wal-lib">0 Kz</b></div><div class="stat"><small>Créditos de IA</small><b id="wal-cred">0</b></div></div>
-<div class="two">
-<form class="box" id="f-levantamento">
-  <h3>Levantamento por transferência (IBAN)</h3>
-  <p class="note" style="margin:4px 0 0">O dinheiro é enviado por transferência bancária para o teu IBAN (comissão da plataforma de 10% nas vendas).</p>
-  <label for="wv">Valor a levantar (Kz)</label><input class="t" id="wv" inputmode="numeric" placeholder="Ex.: 10000">
-  <label for="wb">Banco do titular</label><input class="t" id="wb" placeholder="Ex.: BAI, BFA, BIC">
-  <label for="wi">IBAN de destino</label><input class="t" id="wi" placeholder="AO06 0000 0000 0000 0000 0000 0">
-  <p class="err" id="e-lev" role="alert"></p>
-  <button class="btn p" type="submit">Pedir transferência por IBAN</button>
-  <p class="note out-msg" role="status"></p>
-</form>
-<div class="box"><h3>Comprar créditos de IA</h3><p class="note" style="margin:0">1 crédito = 1 e-book.</p><div class="packs"><div class="pack"><b>1 crédito</b><span>300 Kz</span><a class="btn s sm" href="#pagar">Comprar</a></div><div class="pack"><b>5 créditos</b><span>1.200 Kz</span><a class="btn s sm" href="#pagar">Comprar</a></div><div class="pack"><b>10 créditos</b><span>2.000 Kz</span><a class="btn s sm" href="#pagar">Comprar</a></div></div></div>
-</div></section>
-
-<section class="pane" id="p-biblioteca"><h1>Minhas compras</h1><p class="lead">Os produtos que compraste ficam sempre aqui.</p>
-<div class="grid" style="grid-template-columns:repeat(2,1fr)" id="minhas-compras-lista"><div class="box"><p class="note" style="margin:0">Ainda não compraste nenhum curso ou e-book.</p></div></div></section>
-
-<section class="pane" id="p-cursos"><h1>Cursos Infoly</h1><p class="lead">O marketing digital dividido em 5 cursos. Em cada aula fazes um projeto, e no fim tens um projeto real feito por ti.</p><div class="grid lg" id="cl"></div></section>
-<section class="pane" id="p-leads"><h1>Leads</h1><div id="leads-body"></div></section>
-<section class="pane" id="p-convidar"><h1>Convidar amigos</h1><p class="lead">O melhor marketing é o boca a boca. Convida e ganha.</p><div class="box"><h3>O teu código de convite</h3><div class="codebox" id="code">INFOLY-NOVO</div><div class="row"><button class="btn s" type="button" id="cpy">Copiar código</button><a class="btn a" id="cwa" href="#convidar" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></div><p class="note" id="cmsg" role="status"></p><p class="note">Por cada amigo que comprar o primeiro curso, ganhas 1 crédito de IA e o teu amigo tem 10% de desconto.</p></div></section>
-
-<section class="pane" id="p-notificacoes"><h1>Notificações e interesses</h1><p class="lead">O que acontece na tua conta e o que queres receber.</p>
-<div class="two">
-<div class="box"><h3>Recentes</h3>
-<div id="recent-notif-list"><p class="note" style="margin:0">Ainda não tens notificações. Elas aparecem aqui conforme a atividade da tua conta.</p></div>
-</div>
-<form class="box demo" data-msg="Preferências guardadas."><h3>Como queres ser avisado</h3><label class="opt"><input type="checkbox" checked> Dentro da plataforma (sino)</label><label class="opt"><input type="checkbox" checked> E-mail</label><label class="opt"><input type="checkbox"> WhatsApp</label><label class="opt"><input type="checkbox" checked> Recomendações com base nos meus interesses</label><p class="note">Só enviamos e-mails ou WhatsApp se aceitares, e podes cancelar quando quiseres.</p><button class="btn p" type="submit">Guardar</button><p class="note out-msg" role="status"></p></form>
-</div>
-<div class="box" style="margin-top:20px"><h3>Os meus interesses</h3><p class="note" style="margin:0">Escolhe as categorias que queres ver primeiro. A Infoly também aprende com o que pesquisas na loja.</p><div class="chips" id="myint"></div><h3>Os meus alertas de pesquisa</h3><div class="note" id="alr">Ainda não tens alertas. Pesquisa na loja e cria um.</div></div></section>
-
-<section class="pane" id="p-verificacao"><h1>Selo verificado</h1><p class="lead">Mostra aos compradores que podem confiar em ti e ganha mais visibilidade.</p>
-<div class="box">
-<div class="ch"><div class="ch-main"><span class="ch-title">Estado da tua conta</span></div><div class="ch-actions"><span class="tag">Não verificado</span></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">1. Envia o documento de identificação</span></div><div class="ch-actions"><span class="ch-sub">Confirmamos que és tu</span></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">2. Escolhe um plano</span></div><div class="ch-actions"><span class="ch-sub">Paga como preferires</span></div></div>
-<div class="ch"><div class="ch-main"><span class="ch-title">3. Revisão e selo ativo</span></div><div class="ch-actions"><span class="ch-sub">Em até 48 horas</span></div></div>
-</div>
-<div class="plans"><div class="plan"><h3>Verificado</h3><div class="pr">3.000 Kz <span class="ch-sub" style="display:inline">por mês</span></div><ul><li>Selo ✓ ao lado do teu nome e dos teus produtos</li><li>Página de criador personalizada</li><li>2 créditos de IA por mês</li><li>Relatório mensal de vendas</li><li>Elegível para as campanhas de remarketing por e-mail da Infoly</li><li>Prioridade nos resultados de pesquisa, logo a seguir aos Destaques</li><li>Cupões de desconto para os teus produtos</li><li>Suporte por e-mail em 48 horas</li></ul><a class="btn p" href="#pagar">Escolher Verificado</a></div>
-<div class="plan best"><span class="tag hl" style="align-self:flex-start">Mais completo</span><h3>Verificado Pro</h3><div class="pr">8.000 Kz <span class="ch-sub" style="display:inline">por mês</span></div><ul><li>Tudo do plano Verificado</li><li>Produtos em destaque na loja e no topo da categoria</li><li>Comissão da plataforma: 10% padrão</li><li>10 créditos de IA por mês</li><li>Suporte prioritário no WhatsApp</li><li>Divulgação nas redes sociais da Infoly</li><li>Os teus produtos apresentados às pessoas nas campanhas de remarketing por e-mail da Infoly</li><li>Programa de afiliados: outros divulgam os teus produtos</li><li>Relatórios avançados: de onde vêm as tuas vendas</li><li>Pixel do Meta na tua página de venda</li></ul><a class="btn a" href="#pagar">Escolher Pro</a></div>
-<div class="plan"><span class="tag hl" style="align-self:flex-start">Máxima visibilidade</span><h3>Verificado Elite</h3><div class="pr">12.000 Kz <span class="ch-sub" style="display:inline">por mês</span></div><ul><li>Tudo do plano Verificado Pro</li><li>Destaque na página inicial da Infoly</li><li>Prioridade máxima nas campanhas de remarketing por e-mail e WhatsApp</li><li>Comissão da plataforma: 10% padrão</li><li>25 créditos de IA por mês</li><li>Apoio dedicado no lançamento de cada produto</li><li>Acesso antecipado a funcionalidades novas</li><li>Candidatura a “Criador do mês”, com divulgação própria</li></ul><a class="btn a" href="#pagar">Escolher Elite</a></div></div>
-<p class="note">Pagas 3, 6 ou 12 meses de uma vez com desconto, ideal para pagar por referência sem te esqueceres todos os meses. O selo só é dado depois de confirmarmos a identidade. O destaque pago aparece sempre marcado como Destaque.</p></section>
-
-<section class="pane" id="p-conta"><h1>Minha conta</h1><p class="lead">Os teus dados na plataforma e o teu IBAN para levantamentos.</p>
-<form class="box" id="f-conta">
-  <label for="cn">Nome completo</label><input class="t" id="cn">
-  <label for="ce">E-mail</label><input class="t" id="ce" type="email">
-  <label for="cp">Telemóvel</label><input class="t" id="cp" inputmode="numeric">
-  <label for="cprov">Província</label>
-  <select class="t" id="cprov">
-    <option value="Luanda">Luanda</option>
-    <option value="Benguela">Benguela</option>
-    <option value="Huambo">Huambo</option>
-    <option value="Huíla">Huíla</option>
-    <option value="Cabinda">Cabinda</option>
-    <option value="Cuanza Sul">Cuanza Sul</option>
-    <option value="Malanje">Malanje</option>
-    <option value="Uíge">Uíge</option>
-    <option value="Namibe">Namibe</option>
-    <option value="Outra">Outra província</option>
-  </select>
-  <label for="ciban">IBAN para transferências</label><input class="t" id="ciban" placeholder="AO06 ...">
-  <label for="cw">Nova palavra-passe</label><input class="t" id="cw" type="password" autocomplete="new-password">
-  <button class="btn p" type="submit">Guardar alterações</button>
-  <p class="note out-msg" role="status"></p>
-</form></section>
-
-<section class="pane" id="p-admin"><h1>Aprovações</h1><p class="lead">Área de administração. Revê cada produto antes de ir para a loja.</p>
-<div class="box" id="adm"><p class="note" style="margin:0">Sem produtos pendentes de aprovação no momento.</p></div>
-<h3 style="margin-top:22px">Critérios de qualidade</h3><ul class="ticks" style="margin-top:10px"><li>Conteúdo original e útil</li><li>Sem copiar obras de terceiros</li><li>Texto revisto, sem erros graves</li><li>Descrição que corresponde ao produto</li></ul></section>
-</div></div></div>
-
-<div class="view" id="v-produto"><div class="wrap page"><p class="note" style="margin:0 0 10px"><a href="#loja">← Voltar à loja</a></p>
-<div class="two"><div><span class="tag" id="pd-kind">Produto</span><h1 id="pd-title" style="margin-top:10px">Seleciona um produto</h1><p class="lead" id="pd-desc">Escolhe um curso ou e-book na loja para ver os detalhes.</p>
-<h3>O que vais aprender</h3><ul class="ticks" id="pd-bullets" style="margin:12px 0 22px"></ul><h3 style="margin-top:18px">Palavras-chave</h3><div class="row" id="pd-tags" style="gap:6px;margin:8px 0 14px"></div><p class="note">Criador Infoly.</p></div>
-<div class="box"><div class="cover c2" id="pd-cover" style="border-radius:10px;margin-bottom:14px">Infoly</div><b id="pd-price" style="font:800 30px 'Bricolage Grotesque',sans-serif">0 Kz</b><a class="btn a big" id="pd-buy" href="#pagar" data-it="" style="margin-top:14px;display:flex">Comprar agora</a><ul class="ticks" style="margin-top:16px;font-size:14px"><li>Acesso imediato depois do pagamento</li><li>Multicaixa Express, referência ou QR Code</li><li>Reembolso conforme a política</li></ul></div></div></div></div>
-
-<div class="view" id="v-recuperar"><div class="auth"><div class="box"><h1>Recuperar palavra-passe</h1><p class="s">Escreve o teu e-mail e enviamos um link para criares uma nova.</p>
-<form id="f-rec" novalidate><label for="rce">E-mail</label><input class="t" id="rce" type="email" autocomplete="email"><button class="btn p" type="submit">Enviar link</button><p class="note out-msg" role="status"></p></form><p class="alt"><a href="#entrar">Voltar a entrar</a></p></div></div></div>
-
-<div class="view" id="v-obrigado"><div class="auth"><div class="box" style="text-align:center"><div class="ok-ico" aria-hidden="true">✓</div><h1>Pagamento confirmado</h1><p class="s">Obrigado pela compra. O acesso já está libertado.</p><a class="btn a" href="#ler">Aceder ao produto</a><p class="alt"><a href="#biblioteca">Ver minhas compras</a></p></div></div></div>
-
-<div class="view" id="v-ler"><div class="wrap page"><p class="note" style="margin:0 0 10px"><a href="#biblioteca">← Minhas compras</a></p><h1 id="ler-title">Leitor de conteúdo</h1><p class="lead">Leitor de e-book e aulas. Os capítulos e o progresso aparecem conforme a tua atividade.</p>
-<div class="two"><div class="box"><h3>Capítulos</h3><div id="ler-caps"><p class="note" style="margin:0">Nenhum capítulo carregado ainda.</p></div></div>
-<div class="box"><h2 id="ler-cap-title" style="font-size:24px;margin-bottom:10px">Conteúdo</h2><p id="ler-cap-body" style="color:var(--muted)">Seleciona um produto em Minhas compras para começar.</p><div class="row" style="margin-top:16px"><button class="btn s sm" id="ler-prev" type="button">Anterior</button><button class="btn p sm" id="ler-next" type="button">Seguinte</button></div></div></div></div></div>
-
-<div class="view" id="v-loja"><div class="wrap page"><h1>Loja e pesquisa de produtos</h1><p class="lead">Pesquisa e filtra cursos em vídeo e e-books disponíveis na tua conta.</p>
-<input class="t" id="q" type="search" list="sug" placeholder="Pesquisar produto por título ou palavra-chave" aria-label="Pesquisar produtos"><datalist id="sug"><option value="marketing digital"><option value="tráfego pago"><option value="vender no WhatsApp"><option value="fotografia"><option value="finanças pessoais"><option value="inteligência artificial"><option value="inglês"><option value="receitas"></datalist>
-<div class="chips" id="chips" role="group" aria-label="Categorias"></div>
-<div id="rec" hidden><h3 style="margin-bottom:6px">Recomendados para ti</h3><p class="note" style="margin:0 0 12px">Com base no que pesquisaste e nos teus interesses.</p><div class="grid lg" id="rg"></div><h3 style="margin:26px 0 10px">Todos os produtos</h3></div><div id="al" hidden></div><div class="grid lg" id="lg"></div><p class="note" id="lg-empty"></p></div></div>
-
-<div class="view" id="v-aula"><div class="wrap page"><p class="note" style="margin:0 0 10px"><a href="#cursos">← Cursos Infoly</a></p><h1>Tráfego pago (anúncios)</h1><div class="prog" style="margin:10px 0 4px"><i id="aprog" style="width:0"></i></div><p class="note" id="atxt" style="margin:0 0 16px"></p><div class="two"><div id="alist"></div><div class="box" id="amain"></div></div></div></div>
-
-<div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-label="Apresentação da Infoly"><button class="skip" type="button" id="obskip">Saltar</button><div class="ill" id="obi"></div><h2 id="obt"></h2><p id="obp"></p><div class="dots" id="obd"><i></i><i></i><i></i></div><button class="btn p big" type="button" id="obn">Seguinte</button></div>
-
-<div class="view" id="v-pronto"><div class="auth"><div class="box" style="text-align:center">
-<div class="ok-ico" aria-hidden="true">✓</div>
-<h1>Conta confirmada</h1><p class="s">A tua conta na Infoly está pronta.</p>
-<a class="btn a" href="#painel">Ir para o painel</a>
-</div></div></div>
-</main>
-
-<div class="ig-toast" id="ig-toast" role="status" aria-live="polite">
-  <strong id="ig-toast-title" style="display:block;margin-bottom:4px;font-size:14px">Infoly</strong>
-  <span id="ig-toast-msg" style="font-size:13px;opacity:.92"></span>
-</div>
-
-<footer><div class="wrap"><div class="fg"><div><a class="logo" href="#inicio"><i></i>Infoly</a><p>Plataforma angolana para vender e aprender com cursos e e-books em kwanzas.</p></div>
-<div><h4>Plataforma</h4><a href="#inicio" data-go="como">Como funciona</a><a href="#inicio" data-go="sec-ranking">Ranking e Awards</a><a href="#inicio" data-go="sec-produtos">Destaques</a><a href="#inicio" data-go="ia">Criar com IA</a><a href="#cadastro">Fazer inscrição</a></div>
-<div><h4>Ajuda e legal</h4><a href="#ajuda">Perguntas frequentes</a><a href="#termos">Termos de uso</a><a href="#privacidade">Política de privacidade</a><a href="#reembolso">Política de reembolsos</a></div>
-<div><h4>Contacto</h4><span><a href="mailto:infoly79@gmail.com">infoly79@gmail.com</a></span><span><a href="https://wa.me/244943299977" target="_blank" rel="noopener">WhatsApp: 943 299 977</a></span><span>Angola</span></div></div>
-<div class="fb"><span>© 2026 Infoly</span><span>Levantamentos por IBAN · Pagamentos em kwanzas</span></div></div></footer>
-<nav class="tabs" id="tabs" aria-label="Menu principal"><a href="#painel">Início</a><a href="#cursos">Cursos</a><a href="#biblioteca">Aprender</a><a href="#leads">Leads</a><button type="button" id="more">Mais</button></nav>
-<a class="wa" href="https://wa.me/244943299977" target="_blank" rel="noopener">Suporte no WhatsApp</a>
-
-<script>
-(function(){
-var SUPABASE_URL="https://hmgxefvwaiwowsrwhqws.supabase.co";
-var SUPABASE_KEY="sb_publishable_UsMRiEWWVijn5zeqdc_5NA_2OTVWgwz";
-var sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
-var currentUser=null,selectedProductId=null,selectedProductPriceNum=0,lastOrderPaid=false;
-
-var views=["inicio","entrar","cadastro","perfil-slides","pronto","criar","pagar","termos","privacidade","reembolso","ajuda","produto","recuperar","obrigado","ler","loja","aula"],email="",slidesShownOnce=false;
-function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function parseKz(str){var n=Number(String(str||"").replace(/[^\d]/g,""));return isNaN(n)?0:n}
-function fmtKz(num){return Number(num||0).toLocaleString("pt-PT")+" Kz"}
-
-/* Armazenamento e validação de contas criadas */
-var logged=!!ld("infoly_logged",0);
-var accounts=ld("infoly_accounts",[]);
-var activeAccountEmail=ld("infoly_active_email","");
-function saveAccounts(){sv("infoly_accounts",accounts)}
-function upsertLocalAccount(acc){
-  if(!acc||!acc.email)return;
-  var em=acc.email.toLowerCase().trim();
-  var idx=-1;
-  for(var i=0;i<accounts.length;i++){if((accounts[i].email||"").toLowerCase()===em){idx=i;break}}
-  if(idx>=0)accounts[idx]=Object.assign({},accounts[idx],acc,{email:em});
-  else accounts.push(Object.assign({},acc,{email:em}));
-  saveAccounts();
-}
-function findLocalAccount(em){
-  var target=(em||"").toLowerCase().trim();
-  for(var i=0;i<accounts.length;i++){if((accounts[i].email||"").toLowerCase()===target)return accounts[i]}
-  return null;
-}
-
-/* Estado dinâmico da conta: começa a zero e atualiza conforme o movimento */
-var accountActivity=ld("infoly_activity",{
-  notifications:[],
-  vendas:[],
-  compras:[],
-  creditos:0,
-  iaGeracoesHoje:0,
-  iaLimiteDiario:3,
-  totalLevantado:0,
-  placaNotificada100k:false,
-  metaDiariaPremiadaHoje:""
-});
-function saveActivity(){sv("infoly_activity",accountActivity)}
-function pushNotif(icon,title,sub){
-  if(!Array.isArray(accountActivity.notifications))accountActivity.notifications=[];
-  accountActivity.notifications.unshift({icon:icon||"🔔",title:title,sub:sub||"Agora",unread:true});
-  saveActivity();
-  renderNotifications();
-}
-function showToast(title,msg){
-  var box=document.getElementById("ig-toast");
-  var tEl=document.getElementById("ig-toast-title");
-  var mEl=document.getElementById("ig-toast-msg");
-  if(!box||!tEl||!mEl)return;
-  tEl.textContent=title;
-  mEl.textContent=msg;
-  box.style.display="block";
-  clearTimeout(window.__igToastTimer);
-  window.__igToastTimer=setTimeout(function(){box.style.display="none"},7000);
-}
-function renderNotifications(){
-  var list=Array.isArray(accountActivity.notifications)?accountActivity.notifications:[];
-  var unread=list.filter(function(n){return n.unread}).length;
-  var dot=document.getElementById("bell-dot");
-  if(dot){
-    dot.textContent=String(unread);
-    dot.hidden=unread<=0;
-  }
-  var hdrList=document.getElementById("hdr-notif-list");
-  if(hdrList){
-    hdrList.innerHTML="";
-    if(!list.length){
-      var emptyHdr=document.createElement("p");
-      emptyHdr.className="note";
-      emptyHdr.style.margin="8px 0 0";
-      emptyHdr.textContent="Sem notificações por enquanto.";
-      hdrList.appendChild(emptyHdr);
-    }else{
-      list.slice(0,4).forEach(function(n){
-        var row=document.createElement("div");row.className="ch";
-        var ic=document.createElement("i");ic.className="ic";ic.textContent=n.icon||"🔔";
-        var main=document.createElement("div");main.className="ch-main";
-        var t=document.createElement("span");t.className="ch-title";t.textContent=n.title;
-        var s=document.createElement("span");s.className="ch-sub";s.textContent=n.sub||"Agora";
-        main.appendChild(t);main.appendChild(s);
-        row.appendChild(ic);row.appendChild(main);
-        hdrList.appendChild(row);
-      });
-    }
-  }
-  var recList=document.getElementById("recent-notif-list");
-  if(recList){
-    recList.innerHTML="";
-    if(!list.length){
-      var emptyRec=document.createElement("p");
-      emptyRec.className="note";
-      emptyRec.style.margin="0";
-      emptyRec.textContent="Ainda não tens notificações. Elas aparecem aqui conforme a atividade da tua conta.";
-      recList.appendChild(emptyRec);
-    }else{
-      list.forEach(function(n){
-        var row=document.createElement("div");row.className="ch";
-        var ic=document.createElement("i");ic.className="ic";ic.textContent=n.icon||"🔔";
-        var main=document.createElement("div");main.className="ch-main";
-        var t=document.createElement("span");t.className="ch-title";t.textContent=n.title;
-        var s=document.createElement("span");s.className="ch-sub";s.textContent=n.sub||"Agora";
-        main.appendChild(t);main.appendChild(s);
-        row.appendChild(ic);row.appendChild(main);
-        recList.appendChild(row);
-      });
-    }
-  }
-}
-
-function getSaldoLiquido(){
-  var vendasArr=Array.isArray(accountActivity.vendas)?accountActivity.vendas:[];
-  var totalBruto=vendasArr.reduce(function(acc,v){return acc+Number(v.valor_kz||0)},0);
-  var levantado=Number(accountActivity.totalLevantado||0);
-  return Math.max(0,Math.round(totalBruto*0.9)-levantado);
-}
-
-/* =========================================================
-   INFOLY AWARDS (18 DE DEZEMBRO DE 2028), FEED AO VIVO,
-   RANKING PÚBLICO, LIGAS POR PROVÍNCIA E PLACAS (100.000 KZ+)
-   ========================================================= */
-var AWARDS_TARGET_MS=new Date("2028-12-18T20:00:00+01:00").getTime();
-function tickAwardsCountdown(){
-  var diff=Math.max(0,AWARDS_TARGET_MS-Date.now());
-  var d=Math.floor(diff/(1000*60*60*24));
-  var h=Math.floor((diff/(1000*60*60))%24);
-  var m=Math.floor((diff/(1000*60))%60);
-  var s=Math.floor((diff/1000)%60);
-  [["aw-pub-d","aw-app-d",d],["aw-pub-h","aw-app-h",h],["aw-pub-m","aw-app-m",m],["aw-pub-s","aw-app-s",s]].forEach(function(item){
-    var val=String(item[2]).padStart(2,"0");
-    var e1=document.getElementById(item[0]);if(e1)e1.textContent=val;
-    var e2=document.getElementById(item[1]);if(e2)e2.textContent=val;
-  });
-}
-setInterval(tickAwardsCountdown,1000);
-tickAwardsCountdown();
-
-var LIVE_FEED_ITEMS=[
-  {autor:"Isaac Calisto",acao:"acabou de vender o e-book Guia de Tráfego Pago por",valor:"2.000 Kz"},
-  {autor:"Cláudia Sebastião",acao:"fez uma venda da videoaula Funil de Vendas no WhatsApp por",valor:"10.000 Kz"},
-  {autor:"Mateus Domingos",acao:"acabou de fazer uma venda de",valor:"35.000 Kz"},
-  {autor:"Nádia Fernandes",acao:"fez a sua primeira venda: e-book Finanças Pessoais em Angola por",valor:"3.500 Kz"},
-  {autor:"Helder Tchissola",acao:"vendeu a videoaula Excel Prático para Negócios por",valor:"15.000 Kz"},
-  {autor:"Tatiana Manuel",acao:"acabou de vender o e-book Receitas Rápidas por",valor:"2.000 Kz"}
-];
-var liveFeedIndex=0;
-function rotateLiveFeed(){
-  var item=LIVE_FEED_ITEMS[liveFeedIndex%LIVE_FEED_ITEMS.length];
-  liveFeedIndex++;
-  ["live-feed-pub","live-feed-app"].forEach(function(id){
-    var el=document.getElementById(id);
-    if(!el)return;
-    el.innerHTML="";
-    var b1=document.createElement("strong");b1.textContent=item.autor+" ";
-    var txt=document.createTextNode(item.acao+" ");
-    var b2=document.createElement("strong");b2.textContent=item.valor;
-    el.appendChild(b1);el.appendChild(txt);el.appendChild(b2);
-  });
-}
-rotateLiveFeed();
-setInterval(rotateLiveFeed,6000);
-
-var COMMUNITY_CREATORS=[
-  {nome:"Cláudia Sebastião",provincia:"Luanda",faturadoKz:420000,produto:"Videoaula Funil no WhatsApp"},
-  {nome:"Isaac Calisto",provincia:"Luanda",faturadoKz:185000,produto:"E-book Tráfego Pago"},
-  {nome:"Mateus Domingos",provincia:"Benguela",faturadoKz:92000,produto:"Mentoria Express"},
-  {nome:"Nádia Fernandes",provincia:"Luanda",faturadoKz:48000,produto:"E-book Finanças Pessoais"},
-  {nome:"Helder Tchissola",provincia:"Huambo",faturadoKz:31000,produto:"Videoaula Excel Prático"},
-  {nome:"Tatiana Manuel",provincia:"Huíla",faturadoKz:18000,produto:"E-book Receitas Rápidas"}
-];
-
-function getPlaqueLabel(kz){
-  if(kz>=5000000)return"💎 Placa Diamante (5M Kz)";
-  if(kz>=1000000)return"🥇 Placa Ouro (1M Kz)";
-  if(kz>=500000)return"🥈 Placa Prata (500K Kz)";
-  if(kz>=100000)return"🥉 Placa Bronze (100K Kz)";
-  return"A caminho dos 100.000 Kz";
-}
-
-function renderPublicRanking(){
-  var box=document.getElementById("public-ranking-box");
-  if(!box)return;
-  box.innerHTML="";
-  var sorted=COMMUNITY_CREATORS.slice().sort(function(a,b){return b.faturadoKz-a.faturadoKz});
-  sorted.forEach(function(c,idx){
-    var row=document.createElement("div");row.className="ch";
-    var main=document.createElement("div");main.className="ch-main";
-    var t=document.createElement("span");t.className="ch-title";t.textContent="#"+(idx+1)+" "+c.nome;
-    var s=document.createElement("span");s.className="ch-sub";s.textContent=c.provincia+" · "+c.produto;
-    main.appendChild(t);main.appendChild(s);
-    var acts=document.createElement("div");acts.className="ch-actions";acts.style.flexDirection="column";acts.style.alignItems="flex-end";acts.style.gap="4px";
-    var val=document.createElement("strong");val.style.fontSize="14px";val.textContent=fmtKz(c.faturadoKz);
-    var tg=document.createElement("span");tg.className="tag"+(c.faturadoKz>=100000?" ok":"");tg.textContent=getPlaqueLabel(c.faturadoKz);
-    acts.appendChild(val);acts.appendChild(tg);
-    row.appendChild(main);row.appendChild(acts);
-    box.appendChild(row);
-  });
-}
-renderPublicRanking();
-
-var PLAQUE_MILESTONES=[100000,500000,1000000,5000000];
-function renderGamificationPanel(){
-  var vendasArr=Array.isArray(accountActivity.vendas)?accountActivity.vendas:[];
-  var totalBruto=vendasArr.reduce(function(acc,v){return acc+Number(v.valor_kz||0)},0);
-  var isElite=totalBruto>=100000;
-  var nextGoal=PLAQUE_MILESTONES.filter(function(m){return totalBruto<m})[0]||5000000;
-  var missing=Math.max(0,nextGoal-totalBruto);
-  var pct=Math.min(100,Math.round((totalBruto/nextGoal)*100));
-
-  var badge=document.getElementById("app-league-badge");
-  if(badge)badge.textContent=isElite?"🏆 Liga Elite (Placas)":"🌱 Liga Estreantes (até 100K Kz)";
-
-  var curTxt=document.getElementById("plaque-current-txt");
-  if(curTxt)curTxt.innerHTML="Faturamento acumulado: <strong>"+fmtKz(totalBruto)+"</strong>";
-
-  var fill=document.getElementById("plaque-bar-fill");
-  if(fill)fill.style.width=pct+"%";
-
-  var pctTxt=document.getElementById("plaque-pct-txt");
-  if(pctTxt)pctTxt.textContent=pct+"%";
-
-  var missTxt=document.getElementById("plaque-missing-txt");
-  if(missTxt){
-    missTxt.textContent=missing>0
-      ?"Faltam "+fmtKz(missing)+" para a placa de "+fmtKz(nextGoal)
-      :"Meta máxima atingida!";
-  }
-
-  var unlockedCard=document.getElementById("plaque-unlocked-card");
-  if(unlockedCard){
-    unlockedCard.hidden=totalBruto<100000;
-    if(totalBruto>=100000&&!accountActivity.placaNotificada100k){
-      accountActivity.placaNotificada100k=true;
-      saveActivity();
-      pushNotif("🏆","Placa de 100.000 Kz desbloqueada!","Já podes solicitar o levantamento da tua placa Infoly.");
-      showToast("🏆 Placa Desbloqueada!","Parabéns! Atingiste 100.000 Kz e já podes levantar a tua placa oficial Infoly.");
-    }
-  }
-
-  var hojeStr=new Date().toISOString().slice(0,10);
-  var vendasHoje=vendasArr.filter(function(v){
-    return !v.data_iso||String(v.data_iso).slice(0,10)===hojeStr;
-  }).length;
-  var goalBadge=document.getElementById("daily-goal-badge");
-  if(goalBadge)goalBadge.textContent="Meta diária: "+Math.min(vendasHoje,2)+"/2 vendas";
-  var goalDesc=document.getElementById("daily-goal-desc");
-  if(goalDesc){
-    goalDesc.innerHTML=vendasHoje>=2
-      ?"<strong>Meta diária concluída!</strong> Já ganhaste o bónus de +1 crédito IA hoje."
-      :"Faz "+(2-vendasHoje)+" venda(s) hoje para subir na liga e ganhar <strong>+1 crédito de IA grátis</strong>.";
-  }
-
-  var provSel=document.getElementById("app-prov-select");
-  var acc=findLocalAccount(activeAccountEmail);
-  var userProv=(provSel&&provSel.value)||(acc&&acc.provincia)||"Luanda";
-  var userName=(acc&&acc.nome)||"Tu";
-
-  var leagueList=COMMUNITY_CREATORS.filter(function(c){
-    return isElite?(c.faturadoKz>=100000):(c.faturadoKz<100000);
-  }).map(function(c){return Object.assign({},c)});
-  leagueList.push({nome:userName+" (Tu)",provincia:userProv,faturadoKz:totalBruto,produto:"A tua conta",isMe:true});
-  leagueList.sort(function(a,b){return b.faturadoKz-a.faturadoKz});
-
-  var rankBox=document.getElementById("app-league-ranking");
-  if(rankBox){
-    rankBox.innerHTML="";
-    leagueList.slice(0,5).forEach(function(c,idx){
-      var row=document.createElement("div");row.className="ch";
-      var main=document.createElement("div");main.className="ch-main";
-      var t=document.createElement("span");t.className="ch-title";t.textContent="#"+(idx+1)+" "+c.nome;
-      var s=document.createElement("span");s.className="ch-sub";s.textContent=c.provincia;
-      main.appendChild(t);main.appendChild(s);
-      var acts=document.createElement("div");acts.className="ch-actions";
-      var tg=document.createElement("span");tg.className="tag"+(c.isMe?" hl":"");tg.textContent=fmtKz(c.faturadoKz);
-      acts.appendChild(tg);
-      row.appendChild(main);row.appendChild(acts);
-      rankBox.appendChild(row);
-    });
-  }
-
-  var rivalText=document.getElementById("app-rival-text");
-  if(rivalText){
-    var aboveMe=leagueList.filter(function(c){return !c.isMe&&c.faturadoKz>totalBruto}).sort(function(a,b){return a.faturadoKz-b.faturadoKz});
-    var localAbove=aboveMe.filter(function(c){return c.provincia===userProv});
-    var targetRival=localAbove[0]||aboveMe[0];
-    if(targetRival){
-      var diffKz=(targetRival.faturadoKz-totalBruto)+1000;
-      rivalText.innerHTML="<strong>"+targetRival.nome+"</strong> ("+targetRival.provincia+") está logo à tua frente com <strong>"+fmtKz(targetRival.faturadoKz)+"</strong>. Faz mais <strong>"+fmtKz(diffKz)+"</strong> em vendas para ultrapassá-lo no ranking e ganhar bónus em créditos!";
-    }else{
-      rivalText.innerHTML="Estás na liderança da tua liga em <strong>"+userProv+"</strong>! Faz vendas diárias para manter o 1.º lugar rumo ao Infoly Awards.";
-    }
-  }
-}
-
-var appProvSel=document.getElementById("app-prov-select");
-if(appProvSel)appProvSel.addEventListener("change",renderGamificationPanel);
-
-var btnClaimPlaque=document.getElementById("btn-claim-plaque");
-if(btnClaimPlaque)btnClaimPlaque.addEventListener("click",function(){
-  var msg=document.getElementById("plaque-claim-msg");
-  if(msg)msg.textContent="Pedido de levantamento da Placa de 100.000 Kz registado! A equipa Infoly vai validar o teu faturamento e contactar-te.";
-  pushNotif("🏆","Solicitação de Placa de 100.000 Kz enviada","Em validação pela equipa Infoly");
-  showToast("Pedido Enviado","A tua solicitação da placa de 100.000 Kz foi registada com sucesso.");
-});
-
-var lerChapterIdx=0;
-var lerCurrentItem=null;
-function openReader(item){
-  lerCurrentItem=item||{titulo:"Conteúdo adquirido"};
-  lerChapterIdx=0;
-  renderReader();
-}
-function renderReader(){
-  var lt=document.getElementById("ler-title");
-  var lc=document.getElementById("ler-caps");
-  var lct=document.getElementById("ler-cap-title");
-  var lcb=document.getElementById("ler-cap-body");
-  if(!lt||!lc||!lct||!lcb)return;
-  if(!lerCurrentItem){
-    var comprasArr=Array.isArray(accountActivity.compras)?accountActivity.compras:[];
-    if(comprasArr.length)lerCurrentItem=comprasArr[0];
-  }
-  if(!lerCurrentItem){
-    lt.textContent="Leitor de conteúdo";
-    lc.innerHTML='<p class="note" style="margin:0">Nenhum capítulo carregado ainda.</p>';
-    lct.textContent="Conteúdo";
-    lcb.textContent="Seleciona um produto em Minhas compras para começar.";
-    return;
-  }
-  var caps=[
-    {t:"1. Introdução e visão geral",b:"Bem-vindo a "+lerCurrentItem.titulo+". Neste primeiro módulo vais estruturar os passos essenciais para aplicar o conteúdo na prática."},
-    {t:"2. Implementação passo a passo",b:"Aplica os conceitos principais de "+lerCurrentItem.titulo+" com foco em resultados consistentes em kwanzas."},
-    {t:"3. Checklist e próximos passos",b:"Revê o teu progresso, valida cada entrega e conclui o teu plano de ação."}
-  ];
-  if(lerChapterIdx<0)lerChapterIdx=0;
-  if(lerChapterIdx>=caps.length)lerChapterIdx=caps.length-1;
-  lt.textContent=lerCurrentItem.titulo;
-  lc.innerHTML="";
-  caps.forEach(function(c,idx){
-    var b=document.createElement("button");
-    b.type="button";
-    b.className="les"+(idx===lerChapterIdx?" cur":"");
-    b.textContent=c.t;
-    b.addEventListener("click",function(){lerChapterIdx=idx;renderReader()});
-    lc.appendChild(b);
-  });
-  lct.textContent=caps[lerChapterIdx].t;
-  lcb.textContent=caps[lerChapterIdx].b;
-}
-var lerPrev=document.getElementById("ler-prev");
-var lerNext=document.getElementById("ler-next");
-if(lerPrev)lerPrev.addEventListener("click",function(){if(lerChapterIdx>0){lerChapterIdx--;renderReader()}});
-if(lerNext)lerNext.addEventListener("click",function(){lerChapterIdx++;renderReader()});
-
-function renderWalletAndStats(){
-  var vendasArr=Array.isArray(accountActivity.vendas)?accountActivity.vendas:[];
-  var comprasArr=Array.isArray(accountActivity.compras)?accountActivity.compras:[];
-  var totalBruto=vendasArr.reduce(function(acc,v){return acc+Number(v.valor_kz||0)},0);
-  var saldoLiquido=getSaldoLiquido();
-  var creditos=Number(accountActivity.creditos||0);
-  var hojeUsados=Number(accountActivity.iaGeracoesHoje||0);
-  var limiteDiario=Number(accountActivity.iaLimiteDiario||3);
-
-  var stV=document.getElementById("st-vendas");if(stV)stV.textContent=fmtKz(totalBruto);
-  var stP=document.getElementById("st-pedidos");if(stP)stP.textContent=String(vendasArr.length);
-  var stS=document.getElementById("st-saldo");if(stS)stS.textContent=fmtKz(saldoLiquido);
-  var stC=document.getElementById("st-creditos");if(stC)stC.textContent=String(creditos);
-
-  var wDisp=document.getElementById("wal-disp");if(wDisp)wDisp.textContent=fmtKz(saldoLiquido);
-  var wLib=document.getElementById("wal-lib");if(wLib)wLib.textContent=fmtKz(0);
-  var wCred=document.getElementById("wal-cred");if(wCred)wCred.textContent=String(creditos);
-
-  var iaCredTxt=document.getElementById("ia-creditos-txt");if(iaCredTxt)iaCredTxt.textContent=creditos+(creditos===1?" crédito":" créditos");
-  var iaHojeTxt=document.getElementById("ia-hoje-txt");if(iaHojeTxt)iaHojeTxt.textContent=hojeUsados+" de "+limiteDiario+" gerações usadas (limite diário)";
-
-  var ult=document.getElementById("ultimas-vendas");
-  if(ult){
-    ult.innerHTML="";
-    if(!vendasArr.length){
-      var pEmpty=document.createElement("p");pEmpty.className="note";pEmpty.style.margin="0";pEmpty.textContent="Ainda não tens vendas registadas.";
-      ult.appendChild(pEmpty);
-    }else{
-      vendasArr.slice(0,3).forEach(function(v){
-        var ch=document.createElement("div");ch.className="ch";
-        var main=document.createElement("div");main.className="ch-main";
-        var spanT=document.createElement("span");spanT.className="ch-title";spanT.textContent=v.produto_titulo||v.comprador_nome||v.comprador_email||"Pedido";
-        main.appendChild(spanT);
-        var acts=document.createElement("div");acts.className="ch-actions";
-        var spanP=document.createElement("span");spanP.className="ch-sub";spanP.textContent=fmtKz(v.valor_kz);
-        acts.appendChild(spanP);
-        ch.appendChild(main);ch.appendChild(acts);
-        ult.appendChild(ch);
-      });
-    }
-  }
-
-  var vLista=document.getElementById("vendas-lista");
-  if(vLista){
-    vLista.innerHTML="";
-    if(!vendasArr.length){
-      var pV=document.createElement("p");pV.className="note";pV.style.margin="0";pV.textContent="Ainda não existem vendas na tua conta.";
-      vLista.appendChild(pV);
-    }else{
-      vendasArr.forEach(function(v){
-        var ch=document.createElement("div");ch.className="ch";
-        var main=document.createElement("div");main.className="ch-main";
-        var spanT=document.createElement("span");spanT.className="ch-title";spanT.textContent=(v.produto_titulo||v.comprador_nome||"Comprador")+(v.comprador_email?" ("+v.comprador_email+")":"");
-        var spanS=document.createElement("span");spanS.className="ch-sub";spanS.textContent="Método: "+(v.metodo_pagamento||"multicaixa_express");
-        main.appendChild(spanT);main.appendChild(spanS);
-        var acts=document.createElement("div");acts.className="ch-actions";
-        var spanP=document.createElement("span");spanP.className="ch-sub";spanP.textContent=fmtKz(v.valor_kz);
-        var spanSt=document.createElement("span");spanSt.className="tag "+(v.status==="pago"?"ok":"wait");spanSt.textContent=v.status||"pendente";
-        acts.appendChild(spanP);acts.appendChild(spanSt);
-        ch.appendChild(main);ch.appendChild(acts);
-        vLista.appendChild(ch);
-      });
-    }
-  }
-
-  var bib=document.getElementById("minhas-compras-lista");
-  if(bib){
-    bib.innerHTML="";
-    if(!comprasArr.length){
-      var bx=document.createElement("div");bx.className="box";
-      var pB=document.createElement("p");pB.className="note";pB.style.margin="0";pB.textContent="Ainda não compraste nenhum curso ou e-book.";
-      bx.appendChild(pB);bib.appendChild(bx);
-    }else{
-      comprasArr.forEach(function(item,idx){
-        var art=document.createElement("article");art.className="card";
-        var cov=document.createElement("div");cov.className="cover c"+((idx%3)+1);cov.textContent=item.titulo;
-        var body=document.createElement("div");body.className="b";
-        var tg=document.createElement("span");tg.className="tag ok";tg.textContent="Adquirido";
-        var lnk=document.createElement("a");lnk.className="btn p sm";lnk.href="#ler";lnk.textContent="Abrir";
-        lnk.addEventListener("click",function(){openReader(item)});
-        body.appendChild(tg);body.appendChild(lnk);art.appendChild(cov);art.appendChild(body);
-        bib.appendChild(art);
-      });
-    }
-  }
-  renderGamificationPanel();
-}
-
-/* Escolha de perfil: criador (produtor) vs aluno/comprador */
-var selectedRole=ld("infoly_role","creator");
-var SLIDES=[
-  {
-    ico:"🎬",
-    title:"Conta Produtor: cria e vende",
-    sub:"Cria cursos em vídeo ou e-books (com apoio de IA), vende em kwanzas e levanta por IBAN.",
-    main:"Publica produtos, acompanha vendas e gere créditos de IA.",
-    detail:"Comissão de 10% por venda · Levantamento por transferência bancária (IBAN).",
-    hint:"Produtor: painel de produtos, vendas, IA e levantamentos por IBAN."
-  },
-  {
-    ico:"🎓",
-    title:"Conta Comprador / Aluno: aprende e evolui",
-    sub:"Explora a loja, compra cursos ou e-books em kwanzas e acompanha as tuas compras.",
-    main:"Acesso rápido aos conteúdos adquiridos e aos cursos da plataforma.",
-    detail:"Pagamento por Multicaixa Express, referência ou QR Code em kwanzas.",
-    hint:"Comprador / Aluno: foco em cursos, loja e as tuas compras."
-  },
-  {
-    ico:"⚡",
-    title:"Cria a tua conta sem códigos por e-mail",
-    sub:"Escolhe o teu perfil (Produtor ou Comprador) e conclui o registo direto.",
-    main:"Podes alternar o perfil selecionado antes de concluir a inscrição.",
-    detail:"Sem envio de códigos de confirmação por e-mail.",
-    hint:"Tudo pronto para avançar para o formulário de criação de conta."
-  }
-];
-var slideIdx=0;
-function renderSlides(){
-  var s=SLIDES[slideIdx]||SLIDES[0];
-  var sn=document.getElementById("sl-num");if(sn)sn.textContent=String(slideIdx+1);
-  var st=document.getElementById("sl-title");if(st)st.textContent=s.title;
-  var ss=document.getElementById("sl-sub");if(ss)ss.textContent=s.sub;
-  var si=document.getElementById("sl-ico");if(si)si.textContent=s.ico;
-  var sm=document.getElementById("sl-main-line");if(sm)sm.textContent=s.main;
-  var sd=document.getElementById("sl-detail-line");if(sd)sd.textContent=s.detail;
-  var prev=document.getElementById("sl-prev");if(prev)prev.disabled=slideIdx<=0;
-  var nxt=document.getElementById("sl-next");if(nxt)nxt.style.display=slideIdx<SLIDES.length-1?"inline-flex":"none";
-  document.querySelectorAll("#sl-dots i").forEach(function(d,i){d.classList.toggle("on",i===slideIdx)});
-}
-function applyRole(role){
-  selectedRole=(role==="buyer")?"buyer":"creator";
-  sv("infoly_role",selectedRole);
-  var isBuyer=selectedRole==="buyer";
-  ["role-creator","sl-role-creator","reg-role-creator"].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.toggle("on",!isBuyer)});
-  ["role-buyer","sl-role-buyer","reg-role-buyer"].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.toggle("on",isBuyer)});
-  var ht=document.getElementById("hero-title");
-  var hs=document.getElementById("hero-sub");
-  var hint=document.getElementById("role-hint");
-  var slHint=document.getElementById("sl-role-hint");
-  var regHint=document.getElementById("reg-role-hint");
-  var regSub=document.getElementById("reg-sub");
-  var pBadge=document.getElementById("painel-role-badge");
-  if(isBuyer){
-    if(ht)ht.textContent="Aprende com cursos e e-books feitos para ti.";
-    if(hs)hs.textContent="Acede a formações práticas e e-books em kwanzas, com pagamento rápido e acesso na tua conta.";
-    if(hint)hint.textContent="Comprador / Aluno: entra na conta para explorar cursos, e-books e as tuas compras.";
-    if(slHint)slHint.textContent="Comprador / Aluno: foco em cursos, loja e as tuas compras.";
-    if(regHint)regHint.textContent="Comprador / Aluno: explora cursos, loja e acompanha as tuas compras.";
-    if(regSub)regSub.textContent="Cria a tua conta de comprador ou aluno para aceder aos cursos, loja e compras.";
-    if(pBadge)pBadge.textContent="Perfil: Comprador / Aluno";
-  }else{
-    if(ht)ht.textContent="Transforma o que sabes num produto que vende.";
-    if(hs)hs.textContent="Cria cursos em vídeo e e-books com ajuda da inteligência artificial e recebe em kwanzas, pelos métodos que os teus alunos já usam.";
-    if(hint)hint.textContent="Produtor: cria cursos ou e-books com IA e levanta por IBAN.";
-    if(slHint)slHint.textContent="Produtor: painel de produtos, vendas, IA e levantamentos por IBAN.";
-    if(regHint)regHint.textContent="Produtor: cria produtos, acompanha vendas e levanta por IBAN.";
-    if(regSub)regSub.textContent="Faz a tua inscrição como produtor para criar produtos, usar a IA e levantar por IBAN.";
-    if(pBadge)pBadge.textContent="Perfil: Produtor";
-  }
-}
-[["role-creator","creator"],["sl-role-creator","creator"],["reg-role-creator","creator"],["role-buyer","buyer"],["sl-role-buyer","buyer"],["reg-role-buyer","buyer"]].forEach(function(pair){
-  var b=document.getElementById(pair[0]);
-  if(b)b.addEventListener("click",function(){applyRole(pair[1])});
-});
-var slPrev=document.getElementById("sl-prev");
-var slNext=document.getElementById("sl-next");
-var slGoForm=document.getElementById("sl-go-form");
-var reopenSlides=document.getElementById("reopen-slides");
-if(slPrev)slPrev.addEventListener("click",function(){if(slideIdx>0){slideIdx--;renderSlides()}});
-if(slNext)slNext.addEventListener("click",function(){if(slideIdx<SLIDES.length-1){slideIdx++;renderSlides()}});
-if(slGoForm)slGoForm.addEventListener("click",function(){slidesShownOnce=true;location.hash="cadastro"});
-if(reopenSlides)reopenSlides.addEventListener("click",function(e){e.preventDefault();slideIdx=0;renderSlides();location.hash="perfil-slides"});
-renderSlides();
-applyRole(selectedRole);
-
-document.addEventListener("click",function(e){
-  var a=e.target.closest&&e.target.closest('a[href="#cadastro"]');
-  if(!a||logged)return;
-  if(!slidesShownOnce){
-    e.preventDefault();
-    slidesShownOnce=true;
-    slideIdx=0;
-    renderSlides();
-    location.hash="perfil-slides";
-  }
-});
-
-function setAuth(on){
-  logged=!!on;
-  sv("infoly_logged",logged?1:0);
-  document.body.classList.toggle("in",logged);
-  var nt=document.getElementById("notif");
-  if(!logged){
-    document.body.classList.remove("more");
-    if(nt)nt.hidden=true;
-  }
-}
-
-function hydrateAccountFields(em){
-  var acc=findLocalAccount(em||activeAccountEmail);
-  if(!acc)return;
-  var ce=document.getElementById("ce");if(ce&&!ce.value)ce.value=acc.email||"";
-  var cn=document.getElementById("cn");if(cn&&!cn.value&&acc.nome)cn.value=acc.nome;
-  var cp=document.getElementById("cp");if(cp&&!cp.value&&acc.telefone)cp.value=acc.telefone;
-  var ciban=document.getElementById("ciban");if(ciban&&!ciban.value&&acc.iban)ciban.value=acc.iban;
-  if(acc.provincia){
-    var cprov=document.getElementById("cprov");if(cprov)cprov.value=acc.provincia;
-    var aprov=document.getElementById("app-prov-select");if(aprov)aprov.value=acc.provincia;
-  }
-  if(acc.role)applyRole(acc.role);
-  renderGamificationPanel();
-}
-
-async function syncUserState(){
-if(logged&&activeAccountEmail)hydrateAccountFields(activeAccountEmail);
-if(!sb){setAuth(logged);return;}
-try{
-var res=await sb.auth.getUser();
-currentUser=res&&res.data?res.data.user:null;
-if(currentUser){
-setAuth(true);
-activeAccountEmail=currentUser.email||activeAccountEmail;
-sv("infoly_active_email",activeAccountEmail);
-var ce=document.getElementById("ce");if(ce&&!ce.value)ce.value=currentUser.email||"";
-var cn=document.getElementById("cn");if(cn&&!cn.value&&currentUser.user_metadata&&currentUser.user_metadata.nome)cn.value=currentUser.user_metadata.nome;
-if(currentUser.user_metadata&&currentUser.user_metadata.perfil){
-  applyRole(currentUser.user_metadata.perfil==="comprador"?"buyer":"creator");
-}
-await loadRemoteProdutos();
-await loadRemoteVendas();
-}else if(!logged){
-setAuth(false);
-}else{
-setAuth(true);
-await loadRemoteProdutos();
-}
-}catch(e){
-setAuth(logged);
-}
-}
-
-function route(){
-var app=["painel","produtos","novo","vendas","carteira","biblioteca","conta","admin","verificacao","notificacoes","cursos","leads","convidar"];
-var h=location.hash.replace("#","");
-if(views.indexOf(h)<0&&app.indexOf(h)<0)h=logged?"painel":"inicio";
-if(logged&&h==="inicio")h="painel";
-if(h==="perfil-slides")renderSlides();
-if(h==="ler")renderReader();
-var isApp=app.indexOf(h)>=0;
-var needsSession=isApp||h==="criar"||h==="obrigado"||h==="ler"||h==="aula"||h==="loja"||h==="produto"||h==="pagar";
-if(needsSession&&!logged){
-location.hash="cadastro";
-return;
-}
-views.forEach(function(v){document.getElementById("v-"+v).classList.toggle("on",v===h)});
-document.getElementById("v-app").classList.toggle("on",isApp);
-document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});
-document.querySelectorAll(".side a").forEach(function(a){a.classList.toggle("act",a.getAttribute("href")==="#"+h)});
-var T={inicio:"Infoly – Cursos e e-books de criadores angolanos",loja:"Loja e pesquisa | Infoly",produto:"Detalhe do produto | Infoly",ajuda:"Perguntas frequentes | Infoly",termos:"Termos de uso | Infoly",privacidade:"Política de privacidade | Infoly",reembolso:"Política de reembolsos | Infoly",entrar:"Entrar | Infoly",cadastro:"Criar conta | Infoly"};
-document.title=T[h]||"Infoly";
-window.scrollTo(0,0);
-}
-window.addEventListener("hashchange",route);
-
-/* Logótipo principal Infoly leva para o painel quando já tem conta iniciada */
-document.querySelectorAll("a.logo").forEach(function(logo){
-  logo.addEventListener("click",function(e){
-    if(logged){
-      e.preventDefault();
-      if(location.hash==="#painel")route();
-      else location.hash="painel";
-    }
-  });
-});
-
-["logout-top","logout-side"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",async function(e){e.preventDefault();if(sb){try{await sb.auth.signOut()}catch(err){}}currentUser=null;activeAccountEmail="";sv("infoly_active_email","");setAuth(false);if(location.hash==="#inicio")route();else location.hash="inicio"})});
-
-document.querySelectorAll("[data-go]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var id=a.getAttribute("data-go");if(logged){setAuth(false)}if(location.hash!=="#inicio"&&location.hash!==""){location.hash="inicio"}
-setTimeout(function(){var t=document.getElementById(id);if(t)t.scrollIntoView({behavior:"smooth"})},30)})});
-
-var ok=function(s){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)};
-
-document.getElementById("f-login").addEventListener("submit",async function(e){e.preventDefault();
-var m=document.getElementById("le").value.trim(),p=document.getElementById("lp").value,er=document.getElementById("e-login");
-if(!ok(m)){er.textContent="Escreve um e-mail válido.";return}
-if(!p){er.textContent="Escreve a tua palavra-passe.";return}
-er.textContent="";
-var sbOk=false;
-if(sb){
-var r=await sb.auth.signInWithPassword({email:m,password:p});
-if(!r.error&&r.data&&r.data.user){
-sbOk=true;
-currentUser=r.data.user;
-var metaNome=(currentUser.user_metadata&&currentUser.user_metadata.nome)||m.split("@")[0];
-var metaPerfil=(currentUser.user_metadata&&currentUser.user_metadata.perfil)||"produtor";
-upsertLocalAccount({nome:metaNome,email:m,password:p,perfil:metaPerfil,role:metaPerfil==="comprador"?"buyer":"creator"});
-try{await sb.from("perfis").upsert({id:currentUser.id,email:currentUser.email,nome:metaNome})}catch(err){}
-}
-}
-if(!sbOk){
-var acc=findLocalAccount(m);
-if(!acc){er.textContent="Não existe nenhuma conta registada com este e-mail. Cria conta primeiro.";return}
-if(acc.password!==p){er.textContent="Palavra-passe incorreta para esta conta.";return}
-}
-email=m;
-activeAccountEmail=m.toLowerCase().trim();
-sv("infoly_active_email",activeAccountEmail);
-hydrateAccountFields(activeAccountEmail);
-await loadRemoteProdutos();
-await loadRemoteVendas();
-setAuth(true);location.hash="painel"});
-
-document.getElementById("f-reg").addEventListener("submit",async function(e){e.preventDefault();
-var n=document.getElementById("rn").value.trim(),m=document.getElementById("re").value.trim(),p=document.getElementById("rp").value,er=document.getElementById("e-reg");
-var prov=(document.getElementById("rprov")&&document.getElementById("rprov").value)||"Luanda";
-if(n.length<3){er.textContent="Escreve o teu nome completo.";return}
-if(!ok(m)){er.textContent="Escreve um e-mail válido.";return}
-if(p.length<8){er.textContent="A palavra-passe precisa de pelo menos 8 caracteres.";return}
-var existing=findLocalAccount(m);
-if(existing){er.textContent="Já existe uma conta registada com este e-mail. Clica em Entrar.";return}
-er.textContent="";email=m;
-var tipoPerfil=selectedRole==="buyer"?"comprador":"produtor";
-upsertLocalAccount({nome:n,email:m,password:p,perfil:tipoPerfil,role:selectedRole,provincia:prov});
-activeAccountEmail=m.toLowerCase().trim();
-sv("infoly_active_email",activeAccountEmail);
-hydrateAccountFields(activeAccountEmail);
-accountActivity={notifications:[],vendas:[],compras:[],creditos:0,iaGeracoesHoje:0,iaLimiteDiario:3,totalLevantado:0,placaNotificada100k:false,metaDiariaPremiadaHoje:""};
-saveActivity();
-renderNotifications();
-renderWalletAndStats();
-if(sb){
-var r=await sb.auth.signUp({email:m,password:p,options:{data:{nome:n,perfil:tipoPerfil,provincia:prov}}});
-if(r.error){er.textContent=r.error.message||"Erro ao criar conta.";return}
-if(r.data&&r.data.user){
-currentUser=r.data.user;
-try{await sb.from("perfis").upsert({id:r.data.user.id,nome:n,email:m,tipo:tipoPerfil})}catch(err){}
-}
-}
-pushNotif("🎯","Objetivo diário ativo!","Faz 2 vendas hoje para subir na tua liga e ganhar +1 crédito IA.");
-setAuth(true);location.hash="painel"});
-
-document.getElementById("f-rec").addEventListener("submit",async function(e){e.preventDefault();
-var m=document.getElementById("rce").value.trim(),msg=this.querySelector(".out-msg");
-if(!ok(m)){msg.textContent="Escreve um e-mail válido.";return}
-if(sb){try{await sb.auth.resetPasswordForEmail(m)}catch(err){}}
-msg.textContent="Se o e-mail existir, enviámos um link para criares nova palavra-passe."});
-
-/* LIGAÇÃO DO FORMULÁRIO #f-ia À EDGE FUNCTION gerar-ebook NO SUPABASE */
-document.getElementById("f-ia").addEventListener("submit",async function(e){e.preventDefault();
-var t=document.getElementById("it").value.trim(),p=document.getElementById("ip").value.trim(),n=+document.getElementById("ic").value,tom=document.getElementById("ix").value,er=document.getElementById("e-ia");
-var btnIa=document.getElementById("btn-ia-submit");
-if(t.length<4){er.textContent="Escreve o tema do e-book.";return}
-var credAtual=Number(accountActivity.creditos||0);
-var hojeUsados=Number(accountActivity.iaGeracoesHoje||0);
-var limiteDiario=Number(accountActivity.iaLimiteDiario||3);
-if(credAtual<=0){er.textContent="Não tens créditos de IA disponíveis. Compra créditos na secção Carteira e créditos.";return}
-if(hojeUsados>=limiteDiario){er.textContent="Atingiste o limite diário de gerações com IA.";return}
-er.textContent="";
-if(btnIa){btnIa.disabled=true;btnIa.textContent="A gerar com IA…"}
-var L=document.getElementById("ia-list");
-var emp=document.getElementById("ia-empty");
-if(emp)emp.textContent="A gerar estrutura com a IA da Infoly…";
-L.innerHTML="";
-
-var textoGerado="";
-try{
-  if(sb&&sb.functions){
-    var fnRes=await sb.functions.invoke("gerar-ebook",{
-      body:{tema:t,publico:p||"iniciantes",capitulos:n,tom:tom}
-    });
-    if(fnRes&&!fnRes.error&&fnRes.data&&(fnRes.data.content||fnRes.data.text)){
-      textoGerado=fnRes.data.content||fnRes.data.text;
-    }else if(fnRes&&fnRes.error){
-      throw fnRes.error;
-    }
-  }
-}catch(err){
-  console.warn("Fallback local ativado para IA:",err);
-}
-
-accountActivity.creditos=credAtual-1;
-accountActivity.iaGeracoesHoje=hojeUsados+1;
-saveActivity();
-renderWalletAndStats();
-pushNotif("✨","E-book gerado com IA: "+t,"Hoje");
-
-if(textoGerado){
-  L.textContent=textoGerado;
-}else{
-  var base=["Introdução: porque "+t+" importa","Os erros mais comuns","Primeiros passos","Como aplicar na prática","Exemplos reais em Angola","Ferramentas úteis","Como medir resultados","Plano de ação para os próximos 30 dias"];
-  for(var i=0;i<n;i++){
-    var d=document.createElement("div");d.className="ch";
-    var main=document.createElement("div");main.className="ch-main";
-    var b=document.createElement("span");b.className="ch-title";b.textContent=(i+1)+". "+base[i];
-    main.appendChild(b);
-    var acts=document.createElement("div");acts.className="ch-actions";
-    var s=document.createElement("span");s.className="tag";s.textContent="Rascunho";
-    acts.appendChild(s);
-    d.appendChild(main);d.appendChild(acts);L.appendChild(d);
-  }
-}
-if(emp)emp.textContent="Conteúdo gerado"+(p?" para "+p:"")+". Revê, edita e publica no teu painel.";
-if(btnIa){btnIa.disabled=false;btnIa.textContent="Gerar estrutura"}
-});
-
-function cur(){return document.querySelector('input[name="pm"]:checked').value}
-document.getElementsByName("pm").forEach(function(r){r.addEventListener("change",function(){document.getElementById("ph").style.display=cur()==="multicaixa_express"?"block":"none";document.getElementById("pay-out").textContent="";document.getElementById("e-pay").textContent=""})});
-
-document.getElementById("pay").addEventListener("click",async function(){var m=cur(),er=document.getElementById("e-pay"),o=document.getElementById("pay-out");
-var tel=document.getElementById("pn").value.trim();
-var nome=document.getElementById("cnome").value.trim()||(currentUser&&currentUser.user_metadata&&currentUser.user_metadata.nome)||"Cliente Infoly";
-var mail=document.getElementById("cemail").value.trim()||(currentUser&&currentUser.email)||email||"cliente@infoly.ao";
-if(m==="multicaixa_express"&&tel.replace(/\D/g,"").length!==9){er.textContent="Escreve um número de telemóvel com 9 dígitos.";return}
-er.textContent="";
-var valor=selectedProductPriceNum||parseKz(document.getElementById("pi-t").textContent)||0;
-var tituloItem=document.getElementById("pi-n").textContent||"Produto Infoly";
-if(sb){
-try{
-await sb.from("vendas").insert({
-produto_id:selectedProductId||null,
-comprador_nome:nome,
-comprador_email:mail,
-comprador_telefone:tel||null,
-valor_kz:valor,
-metodo_pagamento:m,
-status:"pendente"
-});
-await loadRemoteVendas();
-}catch(err){}
-}
-var hojeIso=new Date().toISOString();
-accountActivity.vendas.unshift({
-  produto_titulo:tituloItem,
-  comprador_nome:nome,
-  comprador_email:mail,
-  valor_kz:valor,
-  metodo_pagamento:m,
-  status:"pago",
-  data_iso:hojeIso
-});
-if(tituloItem.indexOf("Créditos de IA:")===0){
-  var matchCred=tituloItem.match(/(\d+)\s*crédito/);
-  if(matchCred)accountActivity.creditos=Number(accountActivity.creditos||0)+Number(matchCred[1]);
-}else{
-  var comprado={titulo:tituloItem,preco:fmtKz(valor)};
-  accountActivity.compras.unshift(comprado);
-  openReader(comprado);
-}
-var hojeStr=hojeIso.slice(0,10);
-var vendasHojeCount=accountActivity.vendas.filter(function(v){return String(v.data_iso||"").slice(0,10)===hojeStr}).length;
-if(vendasHojeCount>=2&&accountActivity.metaDiariaPremiadaHoje!==hojeStr){
-  accountActivity.metaDiariaPremiadaHoje=hojeStr;
-  accountActivity.creditos=Number(accountActivity.creditos||0)+1;
-  pushNotif("🔥","Meta diária concluída! +1 Crédito IA","Fizeste 2 vendas hoje e subiste na tua liga.");
-  showToast("🔥 Bónus Desbloqueado!","Completaste o objetivo diário de 2 vendas e ganhaste +1 crédito de IA!");
-}
-lastOrderPaid=true;
-saveActivity();
-renderWalletAndStats();
-pushNotif("💳","Pedido registado: "+tituloItem,"Valor: "+fmtKz(valor));
-o.textContent=(m==="multicaixa_express"?"Pedido registado. Confirma o pagamento no Multicaixa Express do teu telemóvel.":m==="referencia"?"Referência gerada: entidade 00000, referência 000 000 000. Paga no ATM ou no Multicaixa Express.":"Escaneia o QR Code no Multicaixa Express.")+" Pedido gravado na Infoly."});
-
-var cPayLink=document.getElementById("confirm-pay-link");
-if(cPayLink)cPayLink.addEventListener("click",function(e){
-  if(!lastOrderPaid){
-    e.preventDefault();
-    var er=document.getElementById("e-pay");
-    if(er)er.textContent="Clica primeiro em Pagar para registar o pedido antes de confirmar.";
-  }
-});
-
-document.getElementById("f-levantamento").addEventListener("submit",function(e){
-e.preventDefault();
-var er=document.getElementById("e-lev"),msg=this.querySelector(".out-msg");
-var val=parseKz(document.getElementById("wv").value);
-var iban=document.getElementById("wi").value.trim();
-var disp=getSaldoLiquido();
-if(val<=0){er.textContent="Indica um valor válido em kwanzas para levantar por IBAN.";msg.textContent="";return}
-if(val>disp){er.textContent="Saldo insuficiente. O teu saldo disponível é "+fmtKz(disp)+".";msg.textContent="";return}
-if(iban.length<12){er.textContent="Escreve o IBAN completo para receber a transferência.";msg.textContent="";return}
-er.textContent="";
-accountActivity.totalLevantado=Number(accountActivity.totalLevantado||0)+val;
-saveActivity();
-renderWalletAndStats();
-pushNotif("🏦","Pedido de levantamento por IBAN: "+fmtKz(val),"Destino: "+iban);
-msg.textContent="Pedido de levantamento por transferência bancária (IBAN "+iban+") registado no valor de "+fmtKz(val)+".";
-});
-
-var nav=document.getElementById("nav");document.getElementById("menu").addEventListener("click",function(){nav.classList.toggle("open")});nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open")})});
-
-var CATS=[["Marketing digital","📣"],["Negócios e empreendedorismo","💼"],["Finanças pessoais","💰"],["Tecnologia e IA","🤖"],["Design e fotografia","🎨"],["Educação e idiomas","🎓"],["Saúde e bem-estar","🧘"],["Culinária e estilo de vida","🍳"]];
-var P=ld("infoly_local_produtos",[]);
-
-function showProduct(title){
-var x=P.filter(function(item){return item.t===title})[0]||P[0];
-if(!x)return;
-selectedProductId=x.id||null;
-selectedProductPriceNum=parseKz(x.p);
-document.getElementById("pd-kind").textContent=x.k;
-document.getElementById("pd-title").textContent=x.t;
-document.getElementById("pd-desc").textContent=x.desc;
-document.getElementById("pd-price").textContent=x.p;
-var cv=document.getElementById("pd-cover");cv.textContent=x.t;cv.className="cover c"+((Math.max(0,P.indexOf(x))%3)+1);
-var buy=document.getElementById("pd-buy");buy.setAttribute("data-it",x.t+"|"+x.p);
-var ul=document.getElementById("pd-bullets");ul.innerHTML="";(x.bullets||[]).forEach(function(b){var li=document.createElement("li");li.textContent=b;ul.appendChild(li)});
-var tg=document.getElementById("pd-tags");tg.innerHTML="";(x.w||"").split(",").forEach(function(w){var t=w.trim();if(t){var s=document.createElement("span");s.className="tag";s.textContent=t;tg.appendChild(s)}});
-}
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#produto"]');if(!a)return;var pt=a.getAttribute("data-prod");if(pt)showProduct(pt)});
-
-var cat=-1;function hay(x){var cName=(CATS[x.c]&&CATS[x.c][0])||"";return(x.t+" "+(x.w||"")+" "+cName).toLowerCase()}
-function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
-function draw(){var q=document.getElementById("q").value.toLowerCase().trim(),g=document.getElementById("lg");g.innerHTML="";
-var L=P.filter(function(x){return(cat<0||x.c===cat)&&hay(x).indexOf(q)>=0}).sort(function(a,b){return(b.d*2+b.v)-(a.d*2+a.v)});
-L.forEach(function(x,n){g.appendChild(card(x,n))});
-document.getElementById("lg-empty").textContent=L.length?"":"Nenhum produto publicado ainda na loja.";}
-function chips(){var c=document.getElementById("chips");c.innerHTML="";[["Todas",""]].concat(CATS).forEach(function(x,i){var k=i-1,b=el("button","chip"+(cat===k?" on":""),(x[1]?x[1]+" ":"")+x[0]);b.type="button";b.addEventListener("click",function(){cat=k;if(k>=0)addInt(k);chips();draw()});c.appendChild(b)})}
-document.getElementById("q").addEventListener("input",draw);
-var INT=ld("infoly_int",{}),ALR=ld("infoly_alr",[]),MY=ld("infoly_my",[]);
-function card(x,n){var a=el("article","card"),cv=el("div","cover c"+(n%3+1)),w=el("div"),b=el("div","b"),m=el("div","m");var cObj=CATS[x.c]||CATS[0];w.appendChild(el("span","big",x.i));w.appendChild(document.createTextNode(x.t));cv.appendChild(w);m.appendChild(el("span","tag",cObj[1]+" "+cObj[0]));m.appendChild(el("span","price",x.p));b.appendChild(m);var r=el("div","row");r.style.gap="6px";r.appendChild(el("span","tag",x.k));if(x.v)r.appendChild(el("span","ver","✓ Verificado"));if(x.d)r.appendChild(el("span","tag hl","Destaque"));b.appendChild(r);var l=el("a","btn s","Ver produto");l.href="#produto";l.setAttribute("data-prod",x.t);b.appendChild(l);a.appendChild(cv);a.appendChild(b);return a}
-chips();draw();
-
-function renderMeusProdutosLocal(){
-  var meuLista=document.getElementById("meus-produtos-lista");
-  if(!meuLista)return;
-  var localList=ld("infoly_local_produtos",[]);
-  if(!localList.length)return;
-  meuLista.innerHTML="";
-  localList.forEach(function(item){
-    var row=el("div","ch");
-    var ic=el("i","ic",item.i||"📘");
-    var main=el("div","ch-main");
-    main.appendChild(el("span","ch-title",item.t));
-    main.appendChild(el("span","ch-sub",item.k+" · "+item.p));
-    var acts=el("div","ch-actions");
-    acts.appendChild(el("span","tag ok","Ativo"));
-    row.appendChild(ic);row.appendChild(main);row.appendChild(acts);
-    meuLista.appendChild(row);
-  });
-}
-renderMeusProdutosLocal();
-
-async function loadRemoteProdutos(){
-if(!sb)return;
-try{
-var r=await sb.from("produtos").select("*").order("criado_em",{ascending:false});
-if(r.error||!Array.isArray(r.data))return;
-var meuLista=document.getElementById("meus-produtos-lista");
-if(meuLista&&currentUser){
-var meus=r.data.filter(function(item){return item.produtor_id===currentUser.id});
-if(meus.length){
-meuLista.innerHTML="";
-meus.forEach(function(item){
-var row=el("div","ch");
-var ic=el("i","ic",item.tipo==="ebook"?"📘":"🎬");
-var main=el("div","ch-main");
-main.appendChild(el("span","ch-title",item.titulo));
-main.appendChild(el("span","ch-sub",(item.tipo==="ebook"?"E-book":"Curso em vídeo")+" · "+fmtKz(item.preco_kz)));
-var acts=el("div","ch-actions");
-acts.appendChild(el("span","tag ok",item.ativo?"Ativo":"Inativo"));
-row.appendChild(ic);row.appendChild(main);row.appendChild(acts);
-meuLista.appendChild(row);
-});
-}
-}
-var localSaved=ld("infoly_local_produtos",[]);
-P=localSaved.slice();
-var existentes={};
-P.forEach(function(item){existentes[item.t]=1});
-r.data.filter(function(item){return item.ativo!==false}).forEach(function(item){
-if(existentes[item.titulo])return;
-existentes[item.titulo]=1;
-P.push({
-id:item.id,
-t:item.titulo,
-c:0,
-k:item.tipo==="ebook"?"E-book":"Curso em vídeo",
-p:fmtKz(item.preco_kz),
-i:item.tipo==="ebook"?"📘":"🎬",
-v:1,
-d:0,
-w:item.titulo.toLowerCase(),
-desc:item.descricao||"Produto publicado na Infoly.",
-bullets:["Conteúdo direto ao ponto","Acesso após confirmação do pagamento"]
-});
-});
-draw();rec();
-}catch(e){}
-}
-
-async function loadRemoteVendas(){
-if(!sb||!currentUser)return;
-try{
-var r=await sb.from("vendas").select("*").order("criado_em",{ascending:false}).limit(10);
-if(r.error||!Array.isArray(r.data)||!r.data.length)return;
-accountActivity.vendas=r.data.map(function(v){
-  return {
-    produto_titulo:v.produto_titulo||v.comprador_nome||v.comprador_email||"Pedido",
-    comprador_nome:v.comprador_nome,
-    comprador_email:v.comprador_email,
-    valor_kz:v.valor_kz,
-    metodo_pagamento:v.metodo_pagamento,
-    status:v.status,
-    data_iso:v.criado_em
-  };
-});
-saveActivity();
-renderWalletAndStats();
-}catch(e){}
-}
-
-document.getElementById("f-novo-prod").addEventListener("submit",async function(e){e.preventDefault();
-var er=document.getElementById("e-novo-prod"),msg=this.querySelector(".out-msg");
-var tipo=document.getElementById("nt").value;
-var catIdx=Number(document.getElementById("ng").value)||0;
-var catObj=CATS[catIdx]||CATS[0];
-var titulo=document.getElementById("nn").value.trim();
-var desc=document.getElementById("nd").value.trim();
-var keys=document.getElementById("nk").value.trim();
-var preco=parseKz(document.getElementById("np").value);
-var url=document.getElementById("nurl").value.trim();
-if(!titulo){er.textContent="Escreve o título do produto.";return}
-er.textContent="";
-var novoItem={
-  id:"local_"+Date.now(),
-  t:titulo,
-  c:catIdx,
-  k:tipo==="ebook"?"E-book":"Curso em vídeo",
-  p:fmtKz(preco||0),
-  i:tipo==="ebook"?"📘":"🎬",
-  v:1,
-  d:0,
-  w:(keys||titulo).toLowerCase(),
-  desc:desc||(catObj[0]+" — "+titulo),
-  bullets:["Conteúdo direto ao ponto","Acesso após confirmação do pagamento"]
-};
-var localList=ld("infoly_local_produtos",[]);
-localList.unshift(novoItem);
-sv("infoly_local_produtos",localList);
-P.unshift(novoItem);
-draw();rec();
-renderMeusProdutosLocal();
-pushNotif("📦","Produto registado: "+titulo,fmtKz(preco||0));
-if(sb&&currentUser){
-var insR=await sb.from("produtos").insert({
-produtor_id:currentUser.id,
-titulo:titulo,
-descricao:desc||(catObj[0]+" — "+titulo),
-tipo:tipo,
-preco_kz:preco||0,
-conteudo_url:url||null,
-ativo:true
-});
-if(insR.error){er.textContent=insR.error.message||"Erro ao guardar produto.";return}
-await loadRemoteProdutos();
-msg.textContent="Produto guardado no Supabase e adicionado à Infoly!";
-}else{
-msg.textContent="Produto registado no painel e publicado na loja.";
-}
-});
-
-document.getElementById("f-conta").addEventListener("submit",async function(e){e.preventDefault();
-var msg=this.querySelector(".out-msg");
-var nome=document.getElementById("cn").value.trim();
-var mailField=document.getElementById("ce").value.trim();
-var tel=document.getElementById("cp").value.trim();
-var prov=(document.getElementById("cprov")&&document.getElementById("cprov").value)||"Luanda";
-var iban=document.getElementById("ciban").value.trim();
-var pass=document.getElementById("cw").value;
-var targetEmail=mailField||activeAccountEmail;
-if(targetEmail){
-  var upd={email:targetEmail,nome:nome||undefined,telefone:tel||undefined,provincia:prov,iban:iban||undefined};
-  if(pass&&pass.length>=8)upd.password=pass;
-  upsertLocalAccount(upd);
-}
-var aprov=document.getElementById("app-prov-select");if(aprov)aprov.value=prov;
-renderGamificationPanel();
-if(iban){var wi=document.getElementById("wi");if(wi&&!wi.value)wi.value=iban}
-if(sb&&currentUser){
-try{
-await sb.from("perfis").upsert({id:currentUser.id,nome:nome||null,email:currentUser.email,telefone:tel||null});
-if(pass&&pass.length>=8)await sb.auth.updateUser({password:pass});
-msg.textContent="Alterações guardadas na tua conta.";
-}catch(err){msg.textContent="Alterações guardadas localmente.";}
-}else{
-msg.textContent="Alterações guardadas na tua conta.";
-}
-});
-
-function rec(){var top=Object.keys(INT).sort(function(a,b){return INT[b]-INT[a]}).slice(0,2).map(Number),ks=MY.concat(top.filter(function(k){return MY.indexOf(k)<0})),g=document.getElementById("rg");g.innerHTML="";
-var L=P.filter(function(x){return ks.indexOf(x.c)>=0}).sort(function(a,b){return(b.v*2+b.d)-(a.v*2+a.d)}).slice(0,3);document.getElementById("rec").hidden=!L.length;L.forEach(function(x,n){g.appendChild(card(x,n))})}
-function addInt(c){INT[c]=(INT[c]||0)+1;sv("infoly_int",INT);rec()}
-function renderMy(){var c=document.getElementById("myint");c.innerHTML="";CATS.forEach(function(x,i){var on=MY.indexOf(i)>=0,b=el("button","chip"+(on?" on":""),x[1]+" "+x[0]);b.type="button";b.addEventListener("click",function(){if(on)MY.splice(MY.indexOf(i),1);else MY.push(i);sv("infoly_my",MY);renderMy();rec()});c.appendChild(b)})}
-function renderAlr(){var d=document.getElementById("alr");d.textContent=ALR.length?"Alertas ativos: "+ALR.join(", "):"Ainda não tens alertas. Pesquisa na loja e cria um."}
-var qi=document.getElementById("q"),al=document.getElementById("al");
-qi.addEventListener("input",function(){var q=qi.value.trim();al.innerHTML="";al.hidden=q.length<3;if(q.length>=3){var b=el("button","btn s sm","Avisar-me de novidades sobre “"+q+"”");b.type="button";b.addEventListener("click",function(){if(ALR.indexOf(q)<0){ALR.push(q);sv("infoly_alr",ALR)}al.textContent="Alerta criado para “"+q+"”.";renderAlr()});al.appendChild(b)}});
-qi.addEventListener("change",function(){var q=qi.value.toLowerCase().trim();if(q.length<3)return;var f=P.filter(function(x){return hay(x).indexOf(q)>=0})[0];if(f)addInt(f.c)});
-rec();renderMy();renderAlr();
-
-var IC={painel:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',produtos:'<path d="M16.5 9.4 7.5 4.21"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',novo:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/>',criar:'<path d="m12 3 1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9Z"/><path d="M19 3v4M17 5h4"/>',vendas:'<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',carteira:'<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><path d="M16 14h.01"/>',verificacao:'<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.78 4.77 4 4 0 0 1-6.74 0 4 4 0 0 1-4.77-4.78 4 4 0 0 1 0-6.74Z"/><path d="m9 12 2 2 4-4"/>',notificacoes:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',biblioteca:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',conta:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',admin:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',cursos:'<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>',leads:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',convidar:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',inicio:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>'};
-document.querySelectorAll(".side a").forEach(function(a){var d=IC[a.getAttribute("href").slice(1)];if(d)a.insertAdjacentHTML("afterbegin",'<svg class="si" viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>')});
-var side=document.querySelector(".side"),LK={};side.querySelectorAll("a").forEach(function(a){LK[a.getAttribute("href").slice(1)]=a});
-[["Aprender",["painel","cursos","biblioteca","convidar"]],["Vender",["produtos","novo","criar","vendas","leads","carteira","verificacao"]],["Conta",["notificacoes","conta","admin","inicio"]]].forEach(function(g){side.appendChild(el("small","gl",g[0]));g[1].forEach(function(k){side.appendChild(LK[k])})});
-IC.mais='<path d="M4 6h16M4 12h16M4 18h16"/>';
-document.querySelectorAll("#tabs a,#more").forEach(function(a){var k=a.id==="more"?"mais":a.getAttribute("href").slice(1);if(IC[k])a.insertAdjacentHTML("afterbegin",'<svg class="si" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>')});
-function tabs(){document.body.classList.remove("more");document.querySelectorAll("#tabs a").forEach(function(a){a.classList.toggle("act",a.getAttribute("href")===location.hash)})}
-document.getElementById("more").addEventListener("click",function(){document.body.classList.toggle("more")});
-window.addEventListener("hashchange",tabs);tabs();
-renderNotifications();
-renderWalletAndStats();
-route();
-syncUserState();
-
-var OB=[["🎓","Aprende marketing digital a sério","5 cursos curtos, cada um numa área do marketing. Escolhes por onde começar."],["🛠️","Aprendes a fazer","Em cada aula tens um projeto e só avanças quando o fizeres. No fim do curso, tens um projeto real feito por ti."],["💰","Depois, vendes com a nossa ajuda","Quem conclui um curso oficial pode receber contactos de pessoas interessadas. Tu vendes e a Infoly fica com 30% das vendas desses contactos. A venda não é garantida: depende de ti."]],oi=0,ob=document.getElementById("ob");
-function obShow(){document.getElementById("obi").textContent=OB[oi][0];document.getElementById("obt").textContent=OB[oi][1];document.getElementById("obp").textContent=OB[oi][2];document.querySelectorAll("#obd i").forEach(function(d,i){d.classList.toggle("on",i===oi)});document.getElementById("obn").textContent=oi<2?"Seguinte":"Começar"}
-function obOpen(){oi=0;obShow();ob.hidden=false}
-function obClose(){ob.hidden=true;sv("infoly_seen",1)}
-document.getElementById("obn").addEventListener("click",function(){if(oi<2){oi++;obShow()}else obClose()});
-document.getElementById("obskip").addEventListener("click",obClose);
-document.getElementById("obopen").addEventListener("click",obOpen);
-var tx=0;ob.addEventListener("touchstart",function(e){tx=e.touches[0].clientX});ob.addEventListener("touchend",function(e){var d=e.changedTouches[0].clientX-tx;if(d<-50&&oi<2){oi++;obShow()}else if(d>50&&oi>0){oi--;obShow()}});
-function chkOb(){if(document.body.classList.contains("in")&&!ld("infoly_seen",0))obOpen()}
-window.addEventListener("hashchange",chkOb);chkOb();
-
-var CO=[["Fundamentos do marketing digital","🧭","9.000 Kz",6,"Oferta, público e primeira estratégia"],["Conteúdo e redes sociais","📱","9.000 Kz",8,"Criar conteúdo que atrai clientes"],["Tráfego pago (anúncios)","🎯","12.000 Kz",10,"Anúncios que trazem clientes"],["Vendas no WhatsApp","💬","9.000 Kz",6,"Atender e fechar vendas"],["Métricas, e-mail e remarketing","📊","12.000 Kz",8,"Medir resultados e voltar a vender"]];
-var cl=document.getElementById("cl");CO.forEach(function(c,i){var a=el("article","card"),cv=el("div","cover c"+(i%3+1)),w=el("div"),b=el("div","b");w.appendChild(el("span","big",c[1]));w.appendChild(document.createTextNode((i+1)+". "+c[0]));cv.appendChild(w);b.appendChild(el("span","",c[4]));var r=el("div","row");r.style.gap="6px";r.appendChild(el("span","tag",c[3]+" aulas e projetos"));r.appendChild(el("span","tag hl","Dá acesso a leads"));b.appendChild(r);b.appendChild(el("span","price",c[2]));var l=el("a","btn p","Comprar");l.href="#pagar";l.setAttribute("data-it",c[0]+"|"+c[2]);b.appendChild(l);if(i===2){var o=el("a","btn s","Abrir aulas");o.href="#aula";b.appendChild(o)}a.appendChild(cv);a.appendChild(b);cl.appendChild(a)});
-
-var LS=[["Como funcionam os anúncios","Escolhe um produto ou serviço para vender e escreve quem é o teu cliente ideal (idade, onde vive, o que quer)."],["Conta de anúncios e pixel","Cria a tua página e a conta de anúncios, e cola aqui o link da página."],["O primeiro anúncio","Escreve o texto do teu anúncio e descreve a imagem ou vídeo que vais usar."],["Público e orçamento","Define o público do anúncio e o orçamento diário que vais testar."],["Medir resultados","Escreve um mini-relatório: o que funcionou, o que não funcionou e o que vais mudar."]];
-var PR=ld("infoly_pr",0),cu=Math.min(PR,4);
-function aula(){var L=document.getElementById("alist");L.innerHTML="";LS.forEach(function(x,i){var st=i<PR?"✓ Concluída":i===PR?"Em curso":"🔒 Bloqueada";var b=el("button","les"+(i===cu?" cur":"")+(i>PR?" lock":""));b.type="button";b.appendChild(el("b","",(i+1)+". "+x[0]));var s=el("span","tag"+(i<PR?" ok":""),st);s.style.marginLeft="auto";b.appendChild(s);b.addEventListener("click",function(){if(i<=PR){cu=i;aula()}});L.appendChild(b)});
-document.getElementById("aprog").style.width=(PR/5*100)+"%";document.getElementById("atxt").textContent=PR+" de 5 aulas concluídas";
-var m=document.getElementById("amain");m.innerHTML="";var x=LS[cu];var h2=el("h2","","Aula "+(cu+1)+": "+x[0]);h2.style.fontSize="22px";h2.style.marginBottom="12px";m.appendChild(h2);m.appendChild(el("div","vid","▶ Vídeo da aula"));
-var pb=el("div","box");pb.style.margin="16px 0 0";pb.appendChild(el("h3","","Projeto da aula"));var pp=el("p","",x[1]);pp.style.color="var(--muted)";pb.appendChild(pp);
-if(cu<PR){pb.appendChild(el("span","tag ok","Projeto já entregue"))}else{var t=el("textarea","t");t.placeholder="Escreve aqui o teu projeto ou cola o link";var ck=el("label","opt");var cb=document.createElement("input");cb.type="checkbox";ck.appendChild(cb);ck.appendChild(document.createTextNode(" Confirmo que fiz o projeto"));var er=el("p","err");var bt=el("button","btn p","Enviar projeto e avançar");bt.type="button";bt.addEventListener("click",function(){if(t.value.trim().length<10){er.textContent="Descreve o teu projeto com mais detalhe.";return}if(!cb.checked){er.textContent="Confirma que fizeste o projeto.";return}PR=Math.max(PR,cu+1);sv("infoly_pr",PR);if(PR>=5)sv("infoly_done",1);cu=Math.min(PR,4);aula();leads();pushNotif("✅","Projeto entregue na Aula "+PR,"Progresso atualizado");if(PR>=5)document.getElementById("atxt").textContent="Parabéns! Terminaste o curso. Os teus leads estão no painel Leads."});var fb=el("button","btn s sm","Pedir feedback à IA (1 crédito)");fb.type="button";fb.style.marginLeft="8px";fb.addEventListener("click",function(){er.textContent="A IA avalia o teu projeto e sugere melhorias."});pb.appendChild(t);pb.appendChild(ck);pb.appendChild(er);pb.appendChild(bt);pb.appendChild(fb)}
-m.appendChild(pb);var rs=el("button","btn s sm","Reiniciar progresso");rs.type="button";rs.style.marginTop="14px";rs.addEventListener("click",function(){PR=0;cu=0;sv("infoly_pr",0);sv("infoly_done",0);aula();leads()});m.appendChild(rs)}
-
-var LD=[];
-function leads(){var b=document.getElementById("leads-body");b.innerHTML="";
-if(!ld("infoly_done",0)){var bx=el("div","box");bx.appendChild(el("h3","","Ainda bloqueado"));var q=el("p","","Os leads ficam disponíveis quando concluíres um curso oficial da Infoly. Completa todos os projetos para os desbloquear.");q.style.color="var(--muted)";bx.appendChild(q);var a=el("a","btn p","Continuar curso");a.href="#aula";bx.appendChild(a);b.appendChild(bx);return}
-b.appendChild(el("p","lead","Contactos de pessoas interessadas, enviados pela Infoly. Um lead não garante venda: a venda depende de ti."));
-var st=el("div","stats");st.style.gridTemplateColumns="repeat(3,1fr)";[["Leads recebidos",String(LD.length)],["Vendas","0"],["Parte da Infoly (30%)","0 Kz"]].forEach(function(s){var c=el("div","stat");c.appendChild(el("small","",s[0]));c.appendChild(el("b","",s[1]));st.appendChild(c)});b.appendChild(st);
-var bx2=el("div","box");
-if(!LD.length){var pEmptyL=el("p","note","Nenhum lead atribuído ainda.");pEmptyL.style.margin="0";bx2.appendChild(pEmptyL)}
-LD.forEach(function(l){var r=el("div","ch"),main=el("div","ch-main");main.appendChild(el("span","ch-title",l[0]));main.appendChild(el("span","ch-sub",l[1]+", origem: "+l[2]));var acts=el("div","ch-actions");acts.appendChild(el("span","tag"+(l[3]==="Vendeu"?" ok":l[3]==="Novo"?" hl":""),l[3]));if(l[3]!=="Vendeu"){var w=el("a","btn s sm","Contactar");w.href="https://wa.me/";w.target="_blank";w.rel="noopener";acts.appendChild(w)}r.appendChild(main);r.appendChild(acts);bx2.appendChild(r)});b.appendChild(bx2);
-b.appendChild(el("p","note","Regra: as vendas de leads da Infoly têm de passar pelo checkout da Infoly. Tu ficas com 70% e a Infoly com 30%."))}
-aula();leads();window.addEventListener("hashchange",leads);
-
-function setItem(n,p){lastOrderPaid=false;selectedProductPriceNum=parseKz(p);document.getElementById("pi-n").textContent=n;["pi-p","pi-t","pi-b"].forEach(function(i){document.getElementById(i).textContent=p})}
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#pagar"]');if(!a)return;selectedProductId=null;var pl=a.closest(".plan"),pk=a.closest(".pack");if(a.getAttribute("data-it")){var s=a.getAttribute("data-it").split("|");setItem(s[0],s[1])}else if(pl)setItem("Selo "+pl.querySelector("h3").textContent,pl.querySelector(".pr").firstChild.textContent.trim());else if(pk)setItem("Créditos de IA: "+pk.querySelector("b").textContent,pk.querySelector("span").textContent);else setItem("Produto Infoly","0 Kz")});
-
-document.getElementById("cpy").addEventListener("click",function(){var m=document.getElementById("cmsg");try{navigator.clipboard.writeText(document.getElementById("code").textContent).then(function(){m.textContent="Código copiado."},function(){m.textContent="Copia o código manualmente."})}catch(e){m.textContent="Copia o código manualmente."}});
-document.getElementById("cwa").href="https://wa.me/?text="+encodeURIComponent("Estou a aprender marketing digital na Infoly. Usa o meu código de convite: INFOLY-NOVO");
-
-function slug(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
-function seo(){var t=document.getElementById("nn").value.trim(),d=document.getElementById("nd").value.trim();document.getElementById("seot").textContent=(t||"Título do teu produto")+" | Infoly";document.getElementById("seou").textContent="…/produto/"+(slug(t)||"titulo-do-teu-produto");document.getElementById("seod").textContent=d?d.slice(0,150):"A tua descrição aparece aqui."}
-["nn","nd","nk"].forEach(function(i){document.getElementById(i).addEventListener("input",seo)});
-
-var bell=document.getElementById("bell"),nt=document.getElementById("notif");
-bell.addEventListener("click",function(e){
-  e.stopPropagation();
-  nt.hidden=!nt.hidden;
-  if(!nt.hidden&&Array.isArray(accountActivity.notifications)){
-    accountActivity.notifications.forEach(function(n){n.unread=false});
-    saveActivity();
-    renderNotifications();
-  }
-});
-document.addEventListener("click",function(e){if(!nt.contains(e.target))nt.hidden=true});window.addEventListener("hashchange",function(){nt.hidden=true});
-
-document.querySelectorAll("#adm button").forEach(function(b){b.addEventListener("click",function(){var r=b.closest(".ch");r.querySelectorAll("button").forEach(function(x){x.remove()});var t=document.createElement("span");t.className="tag"+(b.getAttribute("data-a")==="Aprovado"?" ok":"");t.textContent=b.getAttribute("data-a");r.appendChild(t)})});
-
-document.querySelectorAll("form.demo").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();f.querySelector(".out-msg").textContent=f.getAttribute("data-msg")})});
-})();
-</script>
-</body>
-</html>
+<label for="rp">Palavra-passe</label><input class="t
